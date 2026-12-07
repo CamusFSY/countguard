@@ -1,0 +1,37 @@
+cond,defense,prevalence,positives,negatives,group_median,released,rule,ba,ci_lo,ci_hi
+Epilepsy,D1-primary,0.0111,19,95,16.0,1.0,confident,0.937,0.905,0.968
+Epilepsy,D3-LG-actual,0.0111,19,95,16.0,0.728,denial_pos,0.937,0.905,0.968
+Epilepsy,D4-LG-public,0.0111,19,95,16.0,1.0,confident,0.937,0.905,0.968
+Epilepsy,D4-LG-public-01,0.0111,19,95,16.0,1.0,confident,0.937,0.905,0.968
+Epilepsy,D4FSD-LG-strict+derived,0.0111,19,95,16.0,0.0,confident,0.5,0.5,0.5
+Epilepsy,D4S-LG-public+supp,0.0111,19,95,16.0,1.0,confident,0.937,0.905,0.968
+Epilepsy,D4SD-LG-standard+derived,0.0111,19,95,16.0,0.0,confident,0.5,0.5,0.5
+Epilepsy,D4SD2-LG-standard+both,0.0111,19,95,16.0,0.0,confident,0.5,0.5,0.5
+Epilepsy,D5-DP(eps_q=0.1),0.0111,19,95,16.0,1.0,cautious,0.479,0.437,0.511
+Myocardial infarction,D1-primary,0.0249,8,95,16.0,1.0,confident,0.905,0.863,0.942
+Myocardial infarction,D3-LG-actual,0.0249,8,95,16.0,0.748,denial_pos,0.905,0.863,0.942
+Myocardial infarction,D4-LG-public,0.0249,8,95,16.0,1.0,confident,0.905,0.863,0.942
+Myocardial infarction,D4-LG-public-01,0.0249,8,95,16.0,1.0,confident,0.905,0.863,0.942
+Myocardial infarction,D4FSD-LG-strict+derived,0.0249,8,95,16.0,0.0,confident,0.5,0.5,0.5
+Myocardial infarction,D4S-LG-public+supp,0.0249,8,95,16.0,1.0,confident,0.905,0.863,0.942
+Myocardial infarction,D4SD-LG-standard+derived,0.0249,8,95,16.0,0.0,confident,0.5,0.5,0.5
+Myocardial infarction,D4SD2-LG-standard+both,0.0249,8,95,16.0,0.0,confident,0.5,0.5,0.5
+Myocardial infarction,D5-DP(eps_q=0.1),0.0249,8,95,16.0,1.0,cautious,0.511,0.5,0.524
+Peptic ulcer,D1-primary,0.2977,95,93,16.0,1.0,confident,0.5,0.5,0.5
+Peptic ulcer,D3-LG-actual,0.2977,95,93,16.0,0.005,denial_neg,0.505,0.5,0.516
+Peptic ulcer,D4-LG-public,0.2977,95,93,16.0,1.0,confident,0.5,0.5,0.5
+Peptic ulcer,D4-LG-public-01,0.2977,95,93,16.0,1.0,confident,0.5,0.5,0.5
+Peptic ulcer,D4FSD-LG-strict+derived,0.2977,95,93,16.0,0.005,denial_neg,0.505,0.5,0.516
+Peptic ulcer,D4S-LG-public+supp,0.2977,95,93,16.0,1.0,confident,0.5,0.5,0.5
+Peptic ulcer,D4SD-LG-standard+derived,0.2977,95,93,16.0,0.005,denial_neg,0.505,0.5,0.516
+Peptic ulcer,D4SD2-LG-standard+both,0.2977,95,93,16.0,0.005,denial_neg,0.505,0.5,0.516
+Peptic ulcer,D5-DP(eps_q=0.1),0.2977,95,93,16.0,1.0,confident,0.52,0.452,0.589
+Ulcerative colitis,D1-primary,0.1533,95,94,17.0,1.0,confident,0.516,0.5,0.532
+Ulcerative colitis,D3-LG-actual,0.1533,95,94,17.0,0.016,denial_pos,0.516,0.5,0.532
+Ulcerative colitis,D4-LG-public,0.1533,95,94,17.0,1.0,confident,0.516,0.5,0.532
+Ulcerative colitis,D4-LG-public-01,0.1533,95,94,17.0,1.0,confident,0.516,0.5,0.532
+Ulcerative colitis,D4FSD-LG-strict+derived,0.1533,95,94,17.0,0.0,confident,0.5,0.5,0.5
+Ulcerative colitis,D4S-LG-public+supp,0.1533,95,94,17.0,1.0,confident,0.516,0.5,0.532
+Ulcerative colitis,D4SD-LG-standard+derived,0.1533,95,94,17.0,0.0,confident,0.5,0.5,0.5
+Ulcerative colitis,D4SD2-LG-standard+both,0.1533,95,94,17.0,0.0,confident,0.5,0.5,0.5
+Ulcerative colitis,D5-DP(eps_q=0.1),0.1533,95,94,17.0,1.0,confident,0.56,0.492,0.629

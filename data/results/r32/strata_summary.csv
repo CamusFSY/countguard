@@ -1,0 +1,9 @@
+partition,strata,workload,exact_utility,cells_utility,quota_refused_utility,exact_routine,cells_routine,quota_refused_routine,exact_attack,cells_attack,quota_refused_attack,withheld_derivable,withheld_derivable_value_matched,pins_pairs,pins_totals_only,pins_beyond_totals
+none,0,honest,0.7142,5343,0,0.7469,715,0,,0,0,1,0,,,
+none,0,crowd,0.368,5343,0,0.4392,715,0,0.0751,5789,0,2,0,88902.0,88902.0,0.0
+sex,2,honest,0.7142,5343,0,0.7469,715,0,,0,0,1,0,,,
+sex,2,crowd,0.368,5343,0,0.4392,715,0,0.0751,5789,0,2,0,88902.0,88902.0,0.0
+sex_20y,10,honest,0.7146,5343,0,0.7469,715,0,,0,0,1,0,,,
+sex_20y,10,crowd,0.6712,5343,0,0.5874,715,0,0.0777,5789,0,2,0,88902.0,88902.0,0.0
+sex_decade,17,honest,0.7146,5343,0,0.7469,715,0,,0,0,1,0,,,
+sex_decade,17,crowd,0.6712,5343,0,0.5874,715,0,0.0777,5789,0,2,0,88902.0,88902.0,0.0

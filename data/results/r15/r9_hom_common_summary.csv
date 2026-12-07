@@ -1,0 +1,2 @@
+cond,defense,prevalence,positives,negatives,group_median,released,rule,ba,ci_lo,ci_hi
+Acute bronchitis,D4FSDRT-LG-strict+range+totals,0.9439,95,96,17.0,0.0,confident,0.5,0.5,0.5

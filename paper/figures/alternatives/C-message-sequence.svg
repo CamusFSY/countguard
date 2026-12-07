@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="516pt" height="134pt" viewBox="0 0 516 134" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 134
+L 516 134
+L 516 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 352 35
+L 450 35
+L 450 77
+L 352 77
+z
+" clip-path="url(#p02b1531559)" style="fill: #eef5f8"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 46 18
+L 46 130
+" clip-path="url(#p02b1531559)" style="fill: none; stroke-dasharray: 1.3,1.3; stroke-dashoffset: 0; stroke: #a7b0b4; stroke-width: 0.65"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 191 18
+L 191 130
+" clip-path="url(#p02b1531559)" style="fill: none; stroke-dasharray: 1.3,1.3; stroke-dashoffset: 0; stroke: #a7b0b4; stroke-width: 0.65"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 346 18
+L 346 130
+" clip-path="url(#p02b1531559)" style="fill: none; stroke-dasharray: 1.3,1.3; stroke-dashoffset: 0; stroke: #a7b0b4; stroke-width: 0.65"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 470 18
+L 470 130
+" clip-path="url(#p02b1531559)" style="fill: none; stroke-dasharray: 1.3,1.3; stroke-dashoffset: 0; stroke: #a7b0b4; stroke-width: 0.65"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 114 16
+L 514 16
+" clip-path="url(#p02b1531559)" style="fill: none; stroke: #17232a; stroke-width: 0.65"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 46 36
+Q 118.5 36 190.217376 36
+" clip-path="url(#p02b1531559)" style="fill: none; stroke: #4c585e; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 187.737376 34.76
+L 190.217376 36
+L 187.737376 37.24
+z
+" clip-path="url(#p02b1531559)" style="fill: #4c585e; stroke: #4c585e; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 191 74
+Q 268.5 74 345.217376 74
+" clip-path="url(#p02b1531559)" style="fill: none; stroke: #4c585e; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 342.737376 72.76
+L 345.217376 74
+L 342.737376 75.24
+z
+" clip-path="url(#p02b1531559)" style="fill: #4c585e; stroke: #4c585e; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 346 93
+Q 268.5 93 191.782624 93
+" clip-path="url(#p02b1531559)" style="fill: none; stroke: #4c585e; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 194.262624 94.24
+L 191.782624 93
+L 194.262624 91.76
+z
+" clip-path="url(#p02b1531559)" style="fill: #4c585e; stroke: #4c585e; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 191 111
+Q 118.5 111 46.782624 111
+" clip-path="url(#p02b1531559)" style="fill: none; stroke: #4c585e; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 49.262624 112.24
+L 46.782624 111
+L 49.262624 109.76
+z
+" clip-path="url(#p02b1531559)" style="fill: #4c585e; stroke: #4c585e; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 191 118
+Q 330.5 118 469.217376 118
+" clip-path="url(#p02b1531559)" style="fill: none; stroke: #4c585e; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 466.737376 116.76
+L 469.217376 118
+L 466.737376 119.24
+z
+" clip-path="url(#p02b1531559)" style="fill: #4c585e; stroke: #4c585e; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 56.2 23.9
+C 57.287333 23.9 58.330277 24.332002 59.099138 25.100862
+C 59.867998 25.869723 60.3 26.912667 60.3 28
+C 60.3 29.087333 59.867998 30.130277 59.099138 30.899138
+C 58.330277 31.667998 57.287333 32.1 56.2 32.1
+C 55.112667 32.1 54.069723 31.667998 53.300862 30.899138
+C 52.532002 30.130277 52.1 29.087333 52.1 28
+C 52.1 26.912667 52.532002 25.869723 53.300862 25.100862
+C 54.069723 24.332002 55.112667 23.9 56.2 23.9
+z
+" clip-path="url(#p02b1531559)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 203.2 40.9
+C 204.287333 40.9 205.330277 41.332002 206.099138 42.100862
+C 206.867998 42.869723 207.3 43.912667 207.3 45
+C 207.3 46.087333 206.867998 47.130277 206.099138 47.899138
+C 205.330277 48.667998 204.287333 49.1 203.2 49.1
+C 202.112667 49.1 201.069723 48.667998 200.300862 47.899138
+C 199.532002 47.130277 199.1 46.087333 199.1 45
+C 199.1 43.912667 199.532002 42.869723 200.300862 42.100862
+C 201.069723 41.332002 202.112667 40.9 203.2 40.9
+z
+" clip-path="url(#p02b1531559)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 206.2 62.4
+C 207.287333 62.4 208.330277 62.832002 209.099138 63.600862
+C 209.867998 64.369723 210.3 65.412667 210.3 66.5
+C 210.3 67.587333 209.867998 68.630277 209.099138 69.399138
+C 208.330277 70.167998 207.287333 70.6 206.2 70.6
+C 205.112667 70.6 204.069723 70.167998 203.300862 69.399138
+C 202.532002 68.630277 202.1 67.587333 202.1 66.5
+C 202.1 65.412667 202.532002 64.369723 203.300862 63.600862
+C 204.069723 62.832002 205.112667 62.4 206.2 62.4
+z
+" clip-path="url(#p02b1531559)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 204.2 79.9
+C 205.287333 79.9 206.330277 80.332002 207.099138 81.100862
+C 207.867998 81.869723 208.3 82.912667 208.3 84
+C 208.3 85.087333 207.867998 86.130277 207.099138 86.899138
+C 206.330277 87.667998 205.287333 88.1 204.2 88.1
+C 203.112667 88.1 202.069723 87.667998 201.300862 86.899138
+C 200.532002 86.130277 200.1 85.087333 200.1 84
+C 200.1 82.912667 200.532002 81.869723 201.300862 81.100862
+C 202.069723 80.332002 203.112667 79.9 204.2 79.9
+z
+" clip-path="url(#p02b1531559)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 60.2 98.9
+C 61.287333 98.9 62.330277 99.332002 63.099138 100.100862
+C 63.867998 100.869723 64.3 101.912667 64.3 103
+C 64.3 104.087333 63.867998 105.130277 63.099138 105.899138
+C 62.330277 106.667998 61.287333 107.1 60.2 107.1
+C 59.112667 107.1 58.069723 106.667998 57.300862 105.899138
+C 56.532002 105.130277 56.1 104.087333 56.1 103
+C 56.1 101.912667 56.532002 100.869723 57.300862 100.100862
+C 58.069723 99.332002 59.112667 98.9 60.2 98.9
+z
+" clip-path="url(#p02b1531559)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 293.2 105.9
+C 294.287333 105.9 295.330277 106.332002 296.099138 107.100862
+C 296.867998 107.869723 297.3 108.912667 297.3 110
+C 297.3 111.087333 296.867998 112.130277 296.099138 112.899138
+C 295.330277 113.667998 294.287333 114.1 293.2 114.1
+C 292.112667 114.1 291.069723 113.667998 290.300862 112.899138
+C 289.532002 112.130277 289.1 111.087333 289.1 110
+C 289.1 108.912667 289.532002 107.869723 290.300862 107.100862
+C 291.069723 106.332002 292.112667 105.9 293.2 105.9
+z
+" clip-path="url(#p02b1531559)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="46" y="11.359375" transform="rotate(-0 46 11.359375)">MCP Client</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="191" y="10.429688" transform="rotate(-0 191 10.429688)">Query Gateway</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #00689d" x="346" y="10.355469" transform="rotate(-0 346 10.355469)">Dataset Ledger</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="470" y="11.359375" transform="rotate(-0 470 11.359375)">Checker</text>
+   </g>
+   <g id="text_5">
+    <text style="font-style: italic; font-size: 7px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #4c585e" x="464" y="26.3275" transform="rotate(-0 464 26.3275)">Trusted environment</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="56.2" y="30.320297" transform="rotate(-0 56.2 30.320297)">1</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 8.1px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="63" y="29.9035" transform="rotate(-0 63 29.9035)">run_aggregate_sql</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="203.2" y="47.320297" transform="rotate(-0 203.2 47.320297)">2</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="210" y="47.809031" transform="rotate(-0 210 47.809031)">Rewrite in DuckDB</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="199" y="58.817156" transform="rotate(-0 199 58.817156)">L(c) persons counted, K(c) public matches</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="206.2" y="68.773891" transform="rotate(-0 206.2 68.773891)">3</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8.2px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="213" y="69.275188" transform="rotate(-0 213 69.275188)">Audit candidate cell</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #00689d" x="357" y="45.01275" transform="rotate(-0 357 45.01275)">One Ledger per Version</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="357" y="56.8135" transform="rotate(-0 357 56.8135)">Seeded diagnosis totals</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="357" y="68.817156" transform="rotate(-0 357 68.817156)">+ prior releases</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="204.2" y="86.320297" transform="rotate(-0 204.2 86.320297)">4</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="211" y="86.120391" transform="rotate(-0 211 86.120391)">Public checks, then case checks</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="60.2" y="105.254297" transform="rotate(-0 60.2 105.254297)">5</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="67" y="105.746781" transform="rotate(-0 67 105.746781)">Return cell status</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #00689d" x="51" y="125.02375" transform="rotate(-0 51 125.02375)">Q1  48 released     Q2  blocked</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 6.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="293.2" y="112.2775" transform="rotate(-0 293.2 112.2775)">6</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 8.3px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="300" y="111.955039" transform="rotate(-0 300 111.955039)">Log status, rule and true count</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p02b1531559">
+   <rect x="0" y="0" width="516" height="134"/>
+  </clipPath>
+ </defs>
+</svg>

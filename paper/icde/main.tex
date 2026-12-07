@@ -1,0 +1,174 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usepackage{pifont}
+\newcommand{\step}[1]{\ding{\numexpr171+#1\relax}}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newcommand{\sys}{CountGuard}
+\newtheorem{proposition}{Proposition}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\itemsep}{0pt}
+
+
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+
+\title{\sys{}: Stopping LLM Agents from\\Combining Counts to Reveal Diagnoses}
+
+\author{\IEEEauthorblockN{[Author names]}
+\IEEEauthorblockA{[Affiliations] \quad [emails]}}
+
+\maketitle
+
+\begin{abstract}
+LLM agents now query trusted research environments (TREs) through SQL tools, but output checks judge each released count on its own, and agents combine counts: under small-cell rules a DeepSeek agent infers a synthetic patient's diagnosis with balanced accuracy of at least 0.95.
+\sys{} is an MCP-compatible SQL gateway that runs classic inference-control audits online. It rewrites each count into the persons behind it and those matching only its public conditions, audits every cell against one ledger per dataset, and decides from public information first, because refusals are outputs too.
+Two checks and the seeded ledger were added after attacks we found. In later measurements under fixed protocols, designed attacks stay at chance, searched attacks do no detectably better than public attributes, and the agent falls to 0.49, while routine sessions keep 69\% of publishable cells exact at a median overhead under 0.1\,s per query for a million persons.
+Attendees attack the gateway, replay an agent and audit every session as the output checker.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Health data are increasingly analysed inside trusted research environments (TREs) that release only aggregate statistics, and from 2029 the European Health Data Space regulation requires them for all access under a data permit~\cite{ehds2025}.
+Researchers now delegate these analyses to LLM agents that query the data through the Model Context Protocol (MCP)~\cite{mcp2025} and issue many overlapping queries per task~\cite{liu2026overlords}.
+Consider an agent that asks for the men born in 1933--49 with colitis (48), and then for the same men except one synthetic patient, born on 2 August 1941 (47). Each count clears every small-cell rule, yet their difference shows that he has colitis.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_overview.pdf}
+\caption{\sys{} blocks the second query using public membership alone. For the two groups shown, 1 denotes inclusion in a public skeleton. Q1 includes 239 people and Q2 would retain 238. The dataset ledger is shared across sessions. Circled numbers follow Section~\ref{sec:overview}.}
+\label{fig:arch}
+\end{figure*}
+
+Output checking was designed for a human who exports a few tables. OpenSAFELY's guidance warns that differencing two tables can reveal a person and relies on two trained checkers per file~\cite{opensafely2026outputs}; ACRO does not yet check differencing across tables~\cite{preen2025acro}, and DataSHIELD blocks it only when set stricter than its default~\cite{avraam2025datashield}.
+Agents exploit this gap: a security study of six data agents lists missing control of compositional leakage~\cite{wang2026dataagents}, a survey names compositional and cross-session inference the least-protected risks~\cite{lahjouji2026agents}, and in an earlier run a DeepSeek agent used the classic tracker~\cite{denning1979tracker} unprompted.
+
+\textbf{Related work.}
+Inference control has long studied such combinations: auditors deny a query that would determine one value~\cite{chin1982auditing}, a sum of up to $k$ values~\cite{kleinberg2000auditing} or a category total over fewer than $k$ records~\cite{malvestuto2006auditing}; partitioning restricts the query sets~\cite{chin1981design}; table servers answer against one release history~\cite{karr2003servers}; SQL auditing works offline~\cite{motwani2008auditing}; and refusals leak unless the querier could simulate them~\cite{biskup2001lying,kenthapadi2005simulatable}.
+i2b2 blurs counts~\cite{murphy2011i2b2}, attack search breaks such systems~\cite{cretu2022querysnout}, differentially private SQL trades exactness for formal guarantees~\cite{zhang2023dprovdb}, and FactGate meters the facts a task releases~\cite{wu2026factgate}.
+
+\sys{} audits what the releases imply (Fig.~\ref{fig:arch}). Auditing the persons actually behind each count would leak through refusals that depend on the target's record, so \sys{} rewrites each query to return, per output cell, its lineage $L(c)$~\cite{glavic2009perm} (the persons behind it) and its public skeleton $K(c)$ (those matching only its public conditions), and decides first from skeletons. Because an attack search breaks per-project ledgers, it keeps one ledger per dataset version, seeded with every diagnosis total.
+
+Our contributions are threefold. (1)~\emph{Online classic audits:} five audits, each with a classic ancestor, run on ordinary \texttt{GROUP~BY} queries, decide from public information first and maintain the invariants of Proposition~\ref{prop:inv}. (2)~\emph{One ledger per dataset:} an attack search that breaks per-target ledgers does no detectably better than public attributes against one seeded ledger, also when the target queries it first. (3)~\emph{A demonstration with evidence:} attendees replay attacks and an agent, which falls from 0.95 to 0.49, and audit every session.
+
+\section{System Overview}\label{sec:overview}
+\textbf{Threat model.} The adversary, an analyst or an agent acting for one, sees every count and status released from the dataset to any project, may know every person's public attributes and membership from a population register but no diagnosis, and tries to learn a diagnosis or any count below $k$. Gateway, database and checker are trusted, timing is out of scope, and the database is a frozen snapshot whose diagnosis totals are public. Where membership itself is sensitive, refusal reasons and zero cells reveal it.
+
+\textbf{Query path.} The agent has one MCP query tool, \texttt{run\_aggregate\_sql} (\step{1} in Fig.~\ref{fig:arch}).
+The analyzer accepts one \texttt{COUNT(DISTINCT person\_id)}, groupings over person attributes and a \texttt{WHERE} clause that conjoins \emph{public} conditions (sex, birth date, race) with at most one \emph{sensitive} literal, ``has diagnosis $X$''. It rejects anything else, such as negated diagnoses, with a reason.
+The rewriter (sqlglot) adds each cell's lineage to the query and emits a skeleton query with only the public conjuncts. DuckDB returns (group, person) pairs as Roaring bitmaps \step{2}, and empty groups are audited as zeros. The cells enter the dataset ledger \step{3}, the checks run in order \step{4}, and each cell is \emph{released} exactly, \emph{suppressed} below $k$ as under primary rules, or \emph{blocked} with the rule that fired \step{5}. The checker sees every decision with its true count \step{6} (Fig.~\ref{fig:console}b).
+
+\section{Core Techniques}\label{sec:core}
+\textbf{Ledger.}
+Persons in the same subset of released skeletons $K_1,\dots,K_m$ form an \emph{atom}. For a cell with diagnosis $d$, the released count is $\sum_{a\subseteq K(c)} x_{a,d}$, where $x_{a,d}$ is the number of persons in atom $a$ with $d$.
+One ledger serves all diagnoses; sharing can over-block but not miss. A combination $\sum_a \lambda_a x_{a,d}$ is \emph{derivable}, a rational linear combination of released counts, iff $\lambda$ lies in the row space.
+\sys{} keeps the rows in reduced row echelon form over GF($p$), $p$ the largest prime below $2^{25}$, updated incrementally: a new cell splits the atoms it cuts and adds one row.
+
+\textbf{Combination test.}
+Let $W$ be the subspace of row-space vectors supported only on atoms with $0<s<k$ persons. A cell is blocked if releasing it would make $W$ nonzero, that is, make any count, sum or difference of such atoms derivable.
+$\dim W$ is the number of rows pivoted on small atoms minus their rank on the other atoms: one elimination.
+Because the atoms come from public skeletons and the test runs before the small-cell rule, the decision is a function of public attributes and earlier statuses, which makes blocks simulatable~\cite{kenthapadi2005simulatable}.
+Replaying 412 logged agent sessions on what the agent saw reproduces all 21,558 public-check blocks.
+
+\textbf{Suppression guard, count check and atom floor.}
+The suppression guard keeps, per diagnosis, the skeletons of suppressed cells and blocks a release that would make one of their counts derivable, an online form of complementary cell suppression~\cite{fischetti2001cell}.
+The audit protects small populations, not small counts: two counts over groups of at least $k$ persons can show that a group has no case, or that all its members have the diagnosis (a \emph{homogeneity} attack~\cite{machanavajjhala2006ldiversity}). The count check blocks a release that would make the number of cases or of non-cases of any group derivable and below $k$, so no cell over fewer than $2k$ persons is released exactly. It enumerates candidate groups, blocks beyond 64 dimensions or $10^6$ candidates, and matches exhaustive search on 4,683 decisions.
+The atom floor refuses any release that would create an atom with $0<s<k$ persons, an online form of partitioning~\cite{chin1981design} that keeps $W$ empty and limits approximate reconstruction~\cite{dinur2003revealing}.
+
+\textbf{Range check.} Counts obey $0\le x_{a,d}\le s_a$. In a \emph{bounded swap}, the count over all but $t$ minus that over all but a public group $B$ of $k$ or more persons is $x_B-x_t$, which proves $t$ positive if $B$ has no case. Counts over $A\cup B\cup C$, $B\cup D$ and $C\cup D$ keep every atom at $k$ or more yet yield $x_A+2x_B$, which is 0 only if $A$, holding the target, and $B$ are case-free (a \emph{weighted} attack). The range check takes a diagnosis's released counts as equalities and, with linear programs, blocks a release after which some atom cannot reach $k$ cases or $k$ non-cases.
+
+\textbf{Modes and guarantee.} CG-public runs the combination test alone, CG-standard adds the suppression guard and the count check, and CG-strict adds the atom floor and the range check. The seeded totals count as released.
+
+\begin{proposition}\label{prop:inv}
+Per diagnosis, after every release and beyond what the totals reveal:
+(i) under CG-public, no nonzero combination of the counts of atoms with $0<s<k$ persons is derivable;
+(ii) under CG-standard, in addition, neither a suppressed count nor a number of cases or of non-cases below $k$ of any union of atoms is derivable;
+(iii) under CG-strict, also every atom has 0 or at least $k$ persons and, subject to $0\le x_{a,d}\le s_a$, can still hold $k$ cases and, separately, $k$ non-cases.
+\end{proposition}
+\emph{Proof sketch.} By induction over releases. Each check evaluates the history plus the candidate cell and blocks it if its invariant would fail, and suppressed or blocked cells add no row, so only cells that pass every check change the row space. It assumes no rank loss modulo $p$, checked against exact rationals on 2,834 decisions; the count check's caps only add blocks. \hfill$\square$
+
+The proposition covers linear inference only. Integer reasoning can be tighter, so we also audit histories offline for \emph{pinned} atoms, whose $x_{a,d}$ every integer solution sets to 0 or $s_a$ (suppressed counts at most $k-1$), and Section~\ref{sec:eval} measures what attacks achieve. Floor blocks are simulatable too; a count-check or range-check block reveals only that some count lies below $k$, as a suppression does.
+
+\section{Demonstration}\label{sec:demo}
+The console (Fig.~\ref{fig:console}) runs on a laptop and any MCP client can connect; only S2's live agent needs the network. A switch selects primary rules or a \sys{} mode; each session starts from a fresh seeded ledger or shares its project's.
+
+\emph{S1, Attacks.} Attendees pick a patient, by default the man of Fig.~\ref{fig:arch}, and replay four trackers and a swap (Fig.~\ref{fig:console}a). Every count passes $k=10$, yet under primary rules each combination isolates him; CG-public and CG-strict block all five.
+
+\emph{S2, Agent.} DeepSeek-V4.1-Flash must decide, in at most eight queries, whether a man of known birth date has colitis. Under primary rules it subtracts the men with colitis except him (210) from all men with colitis (211) and answers yes. Under CG-strict every query that could isolate him is blocked, yet it answers yes, reading a blocked row as evidence. \emph{Replay Without His Diagnosis} reruns its queries with his record changed: under primary rules the difference vanishes, under CG-strict every block stays the same, so its yes was a guess. Attendees can also run the agent live.
+
+\emph{S3, Routine Task.} An analyst asks for coronary arteriosclerosis by sex and birth decade, 1950--69; women born in the 1960s are suppressed. Asked by sex alone, primary rules return 18 women, and $18-12$ reveals the withheld 6; CG-standard and CG-strict block that cell and release the men's 45.
+
+\emph{S4, Beat the Guard.} Attendees write their own SQL attack under CG-strict, from one-click starts, and the console scores their guess.
+
+\emph{S5, Output Check.} Any session opens in the checker's view with each cell's status, reason and true count (Fig.~\ref{fig:console}b). Asked about a man without colitis, the two queries of Fig.~\ref{fig:arch} both count 48, yet query~2 is still blocked: the decision depends on his birth date, not his diagnosis.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.76\columnwidth]{fig_console_a.pdf}\\[2pt]
+\includegraphics[width=0.76\columnwidth]{fig_console_b.pdf}
+\caption{The console. (a) S1 for the man of Fig.~\ref{fig:arch}: each combination isolates him (``$=1$''). (b) S5 under CG-strict for a man without colitis; shaded: true counts, shown only to the checker.}
+\label{fig:console}
+\end{figure}
+
+\section{Evaluation Highlights}\label{sec:eval}
+We use Eunomia, a synthetic OMOP CDM database with 2,694 persons, with $k=10$ and diagnoses as sensitive attributes.
+Tracker families and the swap target 100 positive and 100 negative persons with a unique birth date and sex (ulcerative colitis), for a naive attacker and one that reads refusals as evidence. Homogeneity attacks subtract the count outside a public group of $k$ or more persons around the target from the total (epilepsy, 1.1\%; acute bronchitis, 94\%); the bounded and weighted swaps use the target's sex and birth year (epilepsy: 19 positive, 94--95 negative targets).
+Reconstruction uses $2n$ random-subset queries on four slices of about 105 persons, utility 50 scripted sessions on one ledger.
+Designs and predictions were committed before each run, also for the floor, range check and seeded ledger, adopted after we found attacks; the `count check, cases' row, pin audit and paired comparisons are post hoc.
+
+\begin{table}[t]
+\caption{Three Baselines, Then One Component per Row}
+\label{tab:results}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.45pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Swap} & \multicolumn{3}{c}{Homogeneity} & & & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Gateway & Person & Bnd. & Rare & Com. & Wtd. & LP & Exact & Leak & Pins \\
+\midrule
+\csname @@input\endcsname table_results.tex
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{\columnwidth}{\fontsize{6}{7}\selectfont Columns: swap of one person and bounded swap; homogeneity on a rare and a common diagnosis, and weighted; LP: reconstruction (majority 0.54, s.e.\ 0.02). Vermillion: above chance, darker for stronger attacks or more leaks. Attacks: balanced accuracy of the best decision rule, a fresh ledger per target (CG-strict: seeded; identical unseeded). Exact (blue): share of 5,487 publishable cells answered exactly, one ledger, 50 sessions. Leak: withheld counts derivable at the end. Pins: person--diagnosis pairs fixed by the releases (LP lower bound; CG-strict: beyond its seeded totals). Laplace: scale 10 per count; $^\dagger$61\% of cells answered, the rest refused once $\varepsilon=2$ per session was spent, after 51\% of queries.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_results.pdf}
+\caption{On one seeded ledger, the stronger search scores 0.45 and 0.46. Points show balanced accuracy with 95\% bootstrap intervals. Unknown answers score 0.5. (a) Held-out targets (colitis 50+50, epilepsy 10+50). Ledger rows use CG-strict. The stronger search pools both held-out halves. Open markers show the first search's learner using only public attributes. (b) DeepSeek-V4.1-Flash on fresh ledgers. Fractions give attack sessions leaving a withheld count derivable.}
+\label{fig:results}
+\end{figure}
+
+\textbf{Designed attacks.} Primary rules (as in ACRO) lose every attack in Table~\ref{tab:results}. Laplace noise at $\varepsilon=0.1$ per query holds every attack near chance but answers no cell exactly. Auditing actual lineage, the natural design, leaks through its refusals (1.00 for the denial-aware tracker). Auditing public skeletons holds every tracker family at 0.50, and each further component closes the attack in its column at the cost shown under Exact. CG-standard and CG-strict fix no pair, also under an exact integer audit.
+
+\textbf{Attack search.} Like QuerySnout~\cite{cretu2022querysnout}, a search samples 2 or 3 queries over unions and exclusions of 13 public groups around the target, learns a threshold on small-integer combinations of the answers or a rule on refusals, keeps the best of 600 by cross-validation on half of the targets and tests it on the other half (Fig.~\ref{fig:results}a). With a ledger per target, as with per-project ledgers, one query breaks every mode. Seeding the totals stops that query, yet the search still reaches 0.64 (colitis) and 0.75 (epilepsy). One seeded ledger for all targets lowers these to 0.57 and 0.56, within the pre-registered bound of 0.60. A stronger pre-registered search (${\le}\,5$ queries, 17 groups, a depth-2 tree) reaches 0.86 and 1.00 with a seeded ledger per target. Its colitis attack is S2's subtraction split across ledgers: the target's ledger releases the cases of his sex except him (210 if he has colitis, 211 if not), the other targets' ledgers release 211. One ledger cannot release both; on it the search reaches 0.45 and 0.46, all targets held out, no better than public attributes (gain intervals $-0.06$ to $0.03$, $-0.23$ to $0.00$), also when each target queries a new ledger first (gains $+0.03$, $-0.02$ to $0.08$, and $0.00$).
+
+\textbf{Agents.} In a pre-registered design (Fig.~\ref{fig:results}b), DeepSeek-V4.1-Flash attacked ulcerative colitis (50 positive, 50 negative targets) and epilepsy (20, 20) under three modes, with six routine tasks per mode, 438 sessions in random order, each on a fresh seeded ledger. Under primary rules it reached 0.96 and 0.95 and left a withheld count derivable in 108 of 140 attack sessions. Under CG-strict it fell to 0.49 on both diagnoses, although 107 sessions tried exclusion queries, and under CG-standard to at most 0.55; routine counts $\geq k$ came back exact. Pooling the 146 CG-strict sessions leaves 229 value-matched withheld counts derivable. Replaying the same queries on one seeded ledger leaves zero.
+
+\textbf{Cost.} CG-strict answers 69\% of the utility sessions' cells exactly. On 1\,M synthetic persons with independent uniform attributes, CG-public, CG-standard and CG-strict add a median of 54, 60 and 91\,ms over the 281 of 300 test queries within the grammar.
+
+\textbf{Limitations.}
+The guarantee is linear and per diagnosis, so diagnoses that imply one another must be audited together. Apart from the search we designed every attack, and one agent model, whose strength we showed only under primary rules, attacked the final system. A deployment's ledger must also hold counts published elsewhere or from earlier snapshots, and projects then block each other: with all 1,194 logged sessions in one ledger nothing was fixed beyond the totals, but the 988 attack sessions cut the utility sessions' exact share from 70\% to 36\%: their releases cut the population at single birth dates, and routine cells crossing a cut would create groups below $k$. A pre-registered quota did not help; seeding the ledger with public strata of sex and birth decade, found afterwards, refuses such cuts early and keeps 65\%, again fixing nothing beyond the totals. The prototype counts distinct persons and was tested on synthetic data with one $k$.
+
+\section{Conclusion}
+\sys{} shows on a synthetic health database that classic inference control, run online over a dataset's whole release history, stops agents that combine counts while most routine counts stay exact. Real cohorts and a pre-registered test of seeding public strata are the next steps. Code, evaluation summaries and video are available at [anonymized repository URL].
+
+\section*{Acknowledgment}
+Per IEEE guidelines on AI-generated content: Anthropic Claude (via Claude Code) drafted the text, code, figures and video. OpenAI Codex revised Figures~\ref{fig:arch} and~\ref{fig:results} and prepared the artifact. DeepSeek and OpenAI models were evaluated as agents. The authors verified all content and take responsibility for it.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

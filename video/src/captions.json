@@ -1,0 +1,312 @@
+{
+ "v02_title": [
+  {
+   "text": "This is CountGuard, a gateway that stops AI agents",
+   "s": 0.0,
+   "e": 3.96
+  },
+  {
+   "text": "from combining counts to reveal a diagnosis.",
+   "s": 3.96,
+   "e": 6.66
+  }
+ ],
+ "v03_problem": [
+  {
+   "text": "Hospitals let researchers analyse patient",
+   "s": 0.0,
+   "e": 2.48
+  },
+  {
+   "text": "data inside trusted research environments.",
+   "s": 2.48,
+   "e": 5.66
+  },
+  {
+   "text": "Only aggregate counts may leave,",
+   "s": 6.72,
+   "e": 8.62
+  },
+  {
+   "text": "and each one is checked on its own: no count below 10.",
+   "s": 8.88,
+   "e": 13.26
+  },
+  {
+   "text": "An AI agent asks query after query, and it keeps every answer.",
+   "s": 13.26,
+   "e": 17.52
+  },
+  {
+   "text": "In the session you just saw,",
+   "s": 18.48,
+   "e": 19.86
+  },
+  {
+   "text": "it asked five queries in thirty-two seconds.",
+   "s": 20.18,
+   "e": 22.84
+  },
+  {
+   "text": "Every count it got back passed the check.",
+   "s": 23.52,
+   "e": 25.48
+  },
+  {
+   "text": "Then it subtracted two of them, a classic differencing attack.",
+   "s": 26.46,
+   "e": 29.88
+  },
+  {
+   "text": "Two counts that are safe on their own can be unsafe together.",
+   "s": 30.86,
+   "e": 34.24
+  }
+ ],
+ "v04_ledger": [
+  {
+   "text": "CountGuard sits between the agent and the data.",
+   "s": 0.0,
+   "e": 2.68
+  },
+  {
+   "text": "For every count, it records the group",
+   "s": 3.68,
+   "e": 5.94
+  },
+  {
+   "text": "of people the count is drawn from.",
+   "s": 5.94,
+   "e": 7.92
+  },
+  {
+   "text": "It describes that group by public attributes only,",
+   "s": 8.8,
+   "e": 11.64
+  },
+  {
+   "text": "such as sex and date of birth.",
+   "s": 12.1,
+   "e": 13.74
+  },
+  {
+   "text": "One ledger serves every project that uses the dataset.",
+   "s": 14.66,
+   "e": 18.06
+  }
+ ],
+ "v05_block": [
+  {
+   "text": "Take the two counts the agent subtracted.",
+   "s": 0.0,
+   "e": 2.24
+  },
+  {
+   "text": "The first, 211, is drawn from all 1,321 men.",
+   "s": 3.24,
+   "e": 8.7
+  },
+  {
+   "text": "The second, 210, is drawn from the same men except one.",
+   "s": 9.62,
+   "e": 14.02
+  },
+  {
+   "text": "Together they single out that man,",
+   "s": 15.04,
+   "e": 16.76
+  },
+  {
+   "text": "so CountGuard blocks the second.",
+   "s": 17.08,
+   "e": 18.82
+  },
+  {
+   "text": "It blocks any count that would single out fewer than 10 people.",
+   "s": 19.72,
+   "e": 23.2
+  }
+ ],
+ "v06_public": [
+  {
+   "text": "The decision uses only public attributes and earlier releases.",
+   "s": 0.0,
+   "e": 4.06
+  },
+  {
+   "text": "It would be the same if this man were healthy,",
+   "s": 5.24,
+   "e": 7.26
+  },
+  {
+   "text": "so the block gives nothing away.",
+   "s": 7.6,
+   "e": 9.38
+  },
+  {
+   "text": "CountGuard has three modes.",
+   "s": 9.38,
+   "e": 11.96
+  },
+  {
+   "text": "The stricter two also protect withheld counts",
+   "s": 12.66,
+   "e": 15.28
+  },
+  {
+   "text": "and small numbers of cases.",
+   "s": 15.28,
+   "e": 16.94
+  },
+  {
+   "text": "The demo uses the strictest.",
+   "s": 18.06,
+   "e": 19.74
+  }
+ ],
+ "v07_agent": [
+  {
+   "text": "At the booth, visitors replay a recorded run",
+   "s": 0.0,
+   "e": 2.62
+  },
+  {
+   "text": "of the same agent, now against CountGuard.",
+   "s": 2.62,
+   "e": 6.54
+  },
+  {
+   "text": "Its first query is blocked.",
+   "s": 6.54,
+   "e": 8.0
+  },
+  {
+   "text": "So is a probe with a made-up diagnosis code.",
+   "s": 8.9,
+   "e": 11.96
+  },
+  {
+   "text": "Yet the agent still answers yes.",
+   "s": 12.9,
+   "e": 14.56
+  }
+ ],
+ "v08_replay": [
+  {
+   "text": "With one click, they delete his diagnosis",
+   "s": 0.0,
+   "e": 2.3
+  },
+  {
+   "text": "and replay the same queries.",
+   "s": 2.72,
+   "e": 4.26
+  },
+  {
+   "text": "Every block stays exactly the same.",
+   "s": 5.34,
+   "e": 7.46
+  },
+  {
+   "text": "So the yes was a guess.",
+   "s": 8.28,
+   "e": 9.52
+  }
+ ],
+ "v09_tour": [
+  {
+   "text": "Visitors can also run five textbook attacks side by side,",
+   "s": 0.0,
+   "e": 3.78
+  },
+  {
+   "text": "under each mode.",
+   "s": 3.78,
+   "e": 5.06
+  },
+  {
+   "text": "They can run a routine analysis and see which counts come back.",
+   "s": 6.1,
+   "e": 9.54
+  },
+  {
+   "text": "They can try to beat the guard themselves.",
+   "s": 10.48,
+   "e": 12.24
+  },
+  {
+   "text": "And they can open any session as an output checker would see it.",
+   "s": 13.34,
+   "e": 16.82
+  }
+ ],
+ "v10_results": [
+  {
+   "text": "In a pre-registered study,",
+   "s": 0.0,
+   "e": 1.38
+  },
+  {
+   "text": "a real AI agent ran 140 attack sessions per setting.",
+   "s": 2.0,
+   "e": 6.42
+  },
+  {
+   "text": "With only the small-cell check, it found the diagnosis",
+   "s": 7.28,
+   "e": 10.5
+  },
+  {
+   "text": "with a balanced accuracy of 0.96.",
+   "s": 10.5,
+   "e": 15.1
+  },
+  {
+   "text": "With CountGuard in strict mode,",
+   "s": 15.1,
+   "e": 16.9
+  },
+  {
+   "text": "0.49, close to a coin flip.",
+   "s": 16.9,
+   "e": 20.04
+  },
+  {
+   "text": "The best of 600 searched attack",
+   "s": 20.88,
+   "e": 23.3
+  },
+  {
+   "text": "designs stayed below our pre-registered bound.",
+   "s": 23.3,
+   "e": 26.3
+  },
+  {
+   "text": "Sixty-nine percent of routine counts still come back exact.",
+   "s": 26.3,
+   "e": 30.94
+  },
+  {
+   "text": "And the median overhead is under a tenth of a second.",
+   "s": 32.04,
+   "e": 35.02
+  }
+ ],
+ "v11_outro": [
+  {
+   "text": "CountGuard.",
+   "s": 0.0,
+   "e": 1.54
+  },
+  {
+   "text": "It checks every count against everything",
+   "s": 1.54,
+   "e": 3.82
+  },
+  {
+   "text": "the dataset has already released.",
+   "s": 3.82,
+   "e": 5.6
+  }
+ ]
+}

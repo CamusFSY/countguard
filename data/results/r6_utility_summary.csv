@@ -1,0 +1,10 @@
+defense,cells,exact,blocked:audit,blocked:combination,blocked:count-check,blocked:floor,blocked:guard,refused,rejected,released,new,late
+D1-primary,5487,1.0,0,0,0,0,0,0,0,5487,342,44
+D3-LG-actual,5487,0.5243,240,2226,0,0,0,0,144,2877,8,0
+D4-LG-public,5487,0.8914,196,256,0,0,0,0,144,4891,171,29
+D4-LG-public-01,5487,0.9375,199,0,0,0,0,0,144,5144,176,30
+D4FSD-LG-strict+derived,5487,0.7113,0,0,761,557,122,0,144,3903,0,0
+D4S-LG-public+supp,5487,0.8101,172,234,0,0,492,0,144,4445,0,29
+D4SD-LG-standard+derived,5487,0.8588,170,146,135,0,180,0,144,4712,0,0
+D4SD2-LG-standard+both,5487,0.7454,103,90,880,0,180,0,144,4090,0,0
+D5-DP(eps_q=0.1),5487,0.6087,0,0,0,0,0,2147,0,3340,0,0

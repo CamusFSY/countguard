@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+data/raw/
+video/node_modules/
+video/out/
+video/.remotion/
+*.aux
+*.blg
+*.bbl
+*.fls
+*.fdb_latexmk
+*.log
+*.out

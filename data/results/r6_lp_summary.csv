@@ -1,0 +1,10 @@
+defense,accuracy,majority,equations
+D1-primary,0.903,0.537,216.0
+D3-LG-actual,0.558,0.537,3.0
+D4-LG-public,0.56,0.537,5.0
+D4-LG-public-01,0.596,0.537,19.25
+D4FSD-LG-strict+derived,0.484,0.537,4.0
+D4S-LG-public+supp,0.56,0.537,5.0
+D4SD-LG-standard+derived,0.56,0.537,5.0
+D4SD2-LG-standard+both,0.56,0.537,5.0
+D5-DP(eps_q=0.1),0.572,0.537,20.0

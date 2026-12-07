@@ -1,0 +1,3 @@
+defense,integer,pairs_neg,pairs_pos,atoms_pinned,cells,atoms,undecided,totals_only_neg,totals_only_pos,beyond_totals
+D4FSDRT-LG-strict+range+totals,False,0,2694,147,4224,147,0,0,2694,0
+D4FSDRT-LG-strict+range+totals,True,0,2694,147,4224,147,0,0,2694,0

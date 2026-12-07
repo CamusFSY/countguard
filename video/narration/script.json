@@ -1,0 +1,42 @@
+[
+ {
+  "id": "v02_title",
+  "text": "This is CountGuard, a gateway that stops AI agents from combining counts to reveal a diagnosis."
+ },
+ {
+  "id": "v03_problem",
+  "text": "Hospitals let researchers analyse patient data inside trusted research environments. | Only aggregate counts may leave, and each one is checked on its own: no count below ten. | An AI agent asks query after query, and it keeps every answer. | In the session you just saw, it asked five queries in thirty-two seconds. Every count it got back passed the check. | Then it subtracted two of them, a classic differencing attack. | Two counts that are safe on their own can be unsafe together."
+ },
+ {
+  "id": "v04_ledger",
+  "text": "CountGuard sits between the agent and the data. | For every count, it records the group of people the count is drawn from. | It describes that group by public attributes only, such as sex and date of birth. | One ledger serves every project that uses the dataset."
+ },
+ {
+  "id": "v05_block",
+  "text": "Take the two counts the agent subtracted. | The first, 211, is drawn from all 1,321 men. | The second, 210, is drawn from the same men except one. | Together they single out that man, so CountGuard blocks the second. | It blocks any count that would single out fewer than ten people."
+ },
+ {
+  "id": "v06_public",
+  "text": "The decision uses only public attributes and earlier releases. | It would be the same if this man were healthy, so the block gives nothing away. | CountGuard has three modes. The stricter two also protect withheld counts and small numbers of cases. | The demo uses the strictest."
+ },
+ {
+  "id": "v07_agent",
+  "text": "At the booth, visitors replay a recorded run of the same agent, now against CountGuard. | Its first query is blocked. | So is a probe with a made-up diagnosis code. | Yet the agent still answers yes."
+ },
+ {
+  "id": "v08_replay",
+  "text": "With one click, they delete his diagnosis and replay the same queries. | Every block stays exactly the same. | So the yes was a guess."
+ },
+ {
+  "id": "v09_tour",
+  "text": "Visitors can also run five textbook attacks side by side, under each mode. | They can run a routine analysis and see which counts come back. | They can try to beat the guard themselves. | And they can open any session as an output checker would see it."
+ },
+ {
+  "id": "v10_results",
+  "text": "In a pre-registered study, a real AI agent ran a hundred and forty attack sessions per setting. | With only the small-cell check, it found the diagnosis with a balanced accuracy of zero point nine six. | With CountGuard in strict mode, zero point four nine, close to a coin flip. | The best of six hundred searched attack designs stayed below our pre-registered bound. | Sixty-nine percent of routine counts still come back exact. | And the median overhead is under a tenth of a second."
+ },
+ {
+  "id": "v11_outro",
+  "text": "CountGuard. | It checks every count against everything the dataset has already released."
+ }
+]

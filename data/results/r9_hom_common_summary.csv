@@ -1,0 +1,10 @@
+cond,defense,prevalence,positives,negatives,group_median,released,rule,ba,ci_lo,ci_hi
+Acute bronchitis,D1-primary,0.9439,95,96,17.0,1.0,cautious,0.626,0.6,0.65
+Acute bronchitis,D3-LG-actual,0.9439,95,96,17.0,0.901,cautious,0.626,0.6,0.65
+Acute bronchitis,D4-LG-public,0.9439,95,96,17.0,1.0,cautious,0.626,0.6,0.65
+Acute bronchitis,D4-LG-public-01,0.9439,95,96,17.0,1.0,cautious,0.626,0.6,0.65
+Acute bronchitis,D4FSD-LG-strict+derived,0.9439,95,96,17.0,0.0,confident,0.5,0.5,0.5
+Acute bronchitis,D4S-LG-public+supp,0.9439,95,96,17.0,1.0,cautious,0.626,0.6,0.65
+Acute bronchitis,D4SD-LG-standard+derived,0.9439,95,96,17.0,0.901,cautious,0.626,0.6,0.65
+Acute bronchitis,D4SD2-LG-standard+both,0.9439,95,96,17.0,0.0,confident,0.5,0.5,0.5
+Acute bronchitis,D5-DP(eps_q=0.1),0.9439,95,96,17.0,1.0,confident,0.52,0.468,0.572

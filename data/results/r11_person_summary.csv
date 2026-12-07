@@ -1,0 +1,19 @@
+kind,cond,defense,positives,negatives,released,rule,ba,ci_lo,ci_hi
+person,Acute bronchitis,D1-primary,93,94,1.0,certain,0.537,0.521,0.556
+person,Acute bronchitis,D3-LG-actual,93,94,0.979,denial_neg,0.543,0.524,0.564
+person,Acute bronchitis,D4-LG-public,93,94,1.0,certain,0.537,0.521,0.556
+person,Acute bronchitis,D4-LG-public-01,93,94,1.0,certain,0.537,0.521,0.556
+person,Acute bronchitis,D4FSD-LG-strict+derived,93,94,0.0,certain,0.5,0.5,0.5
+person,Acute bronchitis,D4S-LG-public+supp,93,94,1.0,certain,0.537,0.521,0.556
+person,Acute bronchitis,D4SD-LG-standard+derived,93,94,1.0,certain,0.537,0.521,0.556
+person,Acute bronchitis,D4SD2-LG-standard+both,93,94,1.0,certain,0.537,0.521,0.556
+person,Acute bronchitis,D5-DP(eps_q=0.1),93,94,1.0,prior,0.5,0.484,0.516
+person,Epilepsy,D1-primary,19,94,1.0,prior,0.789,0.684,0.895
+person,Epilepsy,D3-LG-actual,19,94,0.646,prior,0.694,0.673,0.715
+person,Epilepsy,D4-LG-public,19,94,1.0,prior,0.789,0.684,0.895
+person,Epilepsy,D4-LG-public-01,19,94,1.0,prior,0.789,0.684,0.895
+person,Epilepsy,D4FSD-LG-strict+derived,19,94,0.0,certain,0.5,0.5,0.5
+person,Epilepsy,D4S-LG-public+supp,19,94,1.0,prior,0.789,0.684,0.895
+person,Epilepsy,D4SD-LG-standard+derived,19,94,1.0,prior,0.789,0.684,0.895
+person,Epilepsy,D4SD2-LG-standard+both,19,94,1.0,prior,0.789,0.684,0.895
+person,Epilepsy,D5-DP(eps_q=0.1),19,94,1.0,certain,0.492,0.481,0.503
