@@ -1,124 +1,113 @@
-"""Emit paper/icde/table_results.tex from data/results CSVs (no hand-copied numbers).
+"""Typeset Table I from the paper's archived, aggregate result CSVs."""
 
-R9 layout (experiments/R9_confirmatory): an ablation in which each row from LG-public on adds one component, on the
-final code. Columns: Tracker (H1-H3 adaptive, stronger of the naive and denial-aware attacker, ulcerative colitis),
-Swap (R5 two-query attack, ulcerative colitis), Hom. rare (R6 homogeneity, epilepsy), Hom. common (R9 M2, acute
-bronchitis), LP (H5 slices, n >= 30), Exact (share of H4's 5,487 publishable cells answered exactly with ONE project
-ledger over the 50 sessions; rejected queries count as not exact; DP per session), New (withheld cells that became
-derivable over the project). Leak = new + late: withheld cells whose count is derivable at the end of the project
-(late = already derivable when first withheld, which at project scope is most of them under primary rules).
-R11 (experiments/R11_strict_default): Bounded (two-query bounded swap, epilepsy, r11_person_summary) and Pinned
-(person-diagnosis pairs whose value the project's released counts and their ranges fix, LP relaxation of
-lp_audit.py project <key>; a sound lower bound, exact integer audit for LG-strict in r11_lp_project_strict_int).
-R12 (experiments/R12_range_check): new last row, LG-strict with the range check (outputs in data/results/r12/), and the
-column Wtd. (three-query weighted homogeneity attack, epilepsy, r12_weighted_summary). The Tracker column moved to the
-text (every LineageGuard row 0.50) to keep the table one column wide."""
-import os
+import argparse
+import csv
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
-
 ROOT = Path(__file__).resolve().parents[1]
-R = ROOT / "data/results"
-# R21: the three baselines come first (primary rules as ACRO applies them, Laplace noise, the natural audit on actual
-# lineage), then a rule, then LineageGuard with one component per row.
-rows = [("D1-primary", "Primary Rules (ACRO)"),
-        ("D5-DP(eps_q=0.1)", r"Laplace, $\varepsilon{=}0.1$/Query"),
-        ("D3-LG-actual", "Audit on Actual Lineage"),
-        # R23: the earlier 0/1-union audit row (D4-LG-public-01) was dropped for space; its numbers stay in r6_*.csv
-        ("D4-LG-public", r"CG-public: Comb.\ Test"),
-        ("D4S-LG-public+supp", r"\hspace{0.6em}+ Suppression Guard"),
-        ("D4SD-LG-standard+derived", r"\hspace{0.6em}+ Count Check, Cases"),
-        ("D4SD2-LG-standard+both", r"\hspace{0.6em}+ Non-Cases (CG-standard)"),
-        ("D4FSD-LG-strict+derived", r"\hspace{0.6em}+ Atom Floor"),
-        ("D4FSDRT-LG-strict+range+totals", r"\hspace{0.6em}+ Range Check (CG-strict)")]
-t = pd.read_csv(f"{R}/r6_trackers_summary.csv")
-trk = t[t["cond"] == "Ulcerative colitis"].groupby("defense").credit.max()
-sw = pd.read_csv(f"{R}/r6_swap_summary.csv")
-swp = sw[sw["cond"] == "Ulcerative colitis"].set_index("defense").ba
-hm = pd.read_csv(f"{R}/r6_hom_summary.csv")
-hom = hm[hm["cond"] == "Epilepsy"].set_index("defense").ba
-homc = pd.read_csv(f"{R}/r9_hom_common_summary.csv").set_index("defense").ba
-lp = pd.read_csv(f"{R}/r6_lp_summary.csv").set_index("defense").accuracy
-proj = pd.read_csv(f"{R}/r9_table_summary.csv").set_index("defense")
-ut = pd.read_csv(f"{R}/r6_utility_summary.csv").set_index("defense")
-bs = pd.read_csv(f"{R}/r11_person_summary.csv")
-bnd = bs[bs["cond"] == "Epilepsy"].set_index("defense").ba
-R12 = f"{R}/r15"                                           # R15: LG-strict with the range check and seeded totals
-NEW = "D4FSDRT-LG-strict+range+totals"
-sw12 = pd.read_csv(f"{R12}/r6_swap_summary.csv"); swp[NEW] = sw12[sw12["cond"] == "Ulcerative colitis"].ba.iloc[0]
-b12 = pd.read_csv(f"{R12}/r11_person_summary.csv"); bnd[NEW] = b12[b12["cond"] == "Epilepsy"].ba.iloc[0]
-h12 = pd.read_csv(f"{R12}/r6_hom_summary.csv"); hom[NEW] = h12[h12["cond"] == "Epilepsy"].ba.iloc[0]
-homc[NEW] = pd.read_csv(f"{R12}/r9_hom_common_summary.csv").ba.iloc[0]
-lp[NEW] = pd.read_csv(f"{R12}/r6_lp_summary.csv").accuracy.iloc[0]
-e12 = pd.read_csv(f"{R12}/r9_exact_global_summary.csv").iloc[0]
-proj.loc[NEW, ["exact_project", "new_project", "late_project"]] = [e12.exact_project, e12.new_project, e12.late_project]
-w = pd.read_csv(f"{R}/r12/r12_weighted_summary.csv")
-wtd = w[w["cond"] == "Epilepsy"].set_index("defense").ba
-w15 = pd.read_csv(f"{R12}/r12_weighted_summary.csv")
-wtd[NEW] = w15[w15["cond"] == "Epilepsy"].ba.iloc[0]
-LPKEY = {NEW: "range", "D1-primary": "primary", "D3-LG-actual": "actual", "D4-LG-public-01": "public01", "D4-LG-public": "public",
-         "D4S-LG-public+supp": "supp", "D4SD-LG-standard+derived": "cases", "D4SD2-LG-standard+both": "standard",
-         "D4FSD-LG-strict+derived": "strict"}
+COLUMNS = (
+    "person_swap_ba", "bounded_swap_ba", "rare_hom_ba", "common_hom_ba",
+    "weighted_hom_ba", "reconstruction_accuracy", "exact_share",
+    "derivable_withheld_cells", "pinned_pairs",
+)
+STRICT = "D4FSDRT-LG-strict+range+totals"
+LAPLACE = "D5-DP(eps_q=0.1)"
+# The last field identifies the published per-project pin audit, if any.
+ROWS = [
+    ("D1-primary", "Primary rules (ACRO)", "primary"),
+    (LAPLACE, r"Laplace ($\varepsilon_q{=}0.1$)", None),
+    ("D3-LG-actual", "Actual-lineage audit", "actual"),
+    ("D4-LG-public", "CG-public (comb. test)", "public"),
+    ("D4S-LG-public+supp", "+ suppression guard", "supp"),
+    ("D4SD-LG-standard+derived", "+ count check (cases)", "cases"),
+    ("D4SD2-LG-standard+both", r"+ non-cases (\textbf{CG-standard})", "standard"),
+    ("D4FSD-LG-strict+derived", "+ atom floor", "strict"),
+    (STRICT, r"+ range check (\textbf{CG-strict})", None),
+]
+# Relative to R6/R9 etc., or to the published R15 directory for seeded strict.
+TESTS = [
+    ("r6_swap_summary.csv", "Ulcerative colitis", "ba"),
+    ("r11_person_summary.csv", "Epilepsy", "ba"),
+    ("r6_hom_summary.csv", "Epilepsy", "ba"),
+    ("r9_hom_common_summary.csv", "Acute bronchitis", "ba"),
+    ("r12_weighted_summary.csv", "Epilepsy", "ba"),
+    ("r6_lp_summary.csv", None, "accuracy"),
+]
 
 
-def pinned(key):
-    if key == NEW:                                          # pins beyond what the seeded public totals imply (R15)
-        x = pd.read_csv(f"{R12}/r15_pins.csv").iloc[0]
-        return f"{int(x.beyond_totals):,}"
-    if key not in LPKEY:
-        return "--"
-    if not os.path.exists(f"{R}/r11_lp_project_{LPKEY[key]}.csv"):
-        return "??"
-    x = pd.read_csv(f"{R}/r11_lp_project_{LPKEY[key]}.csv").iloc[0]
-    return f"{int(x.pairs_neg + x.pairs_pos):,}".replace(",", "\\,")
+def record(path, **selectors):
+    with path.open(newline="") as handle:
+        rows = [row for row in csv.DictReader(handle)
+                if all(row[field] == value for field, value in selectors.items())]
+    if len(rows) != 1:
+        raise ValueError(f"Expected one row in {path.name} for {selectors}, found {len(rows)}")
+    return rows[0]
 
 
-def f(x, p=2):
-    return "--" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:.{p}f}"
-
-
-LEAKC, GOODC = (213, 94, 0), (0, 114, 178)        # the paper's vermillion (leak) and blue (LineageGuard)
-
-
-def tint(rgb, a):
-    """Mix a colour with white; a in [0, 1]. Returns an HTML hex for \\cellcolor."""
-    return "".join(f"{round(255 - a * (255 - c)):02X}" for c in rgb)
-
-
-def shade(x, base=0.5):
-    """Sequential vermillion for an attack's advantage over chance; white at or near chance (within 0.05)."""
-    if x is None or (isinstance(x, float) and np.isnan(x)):
-        return ""
-    adv = (x - base) / (1 - base)
-    if x - base <= 0.05:
-        return ""
-    return f"\\cellcolor[HTML]{{{tint(LEAKC, 0.12 + 0.55 * min(adv, 1))}}}"
-
-
-def cell(x, base=0.5):
-    return f"{shade(x, base)}{f(x)}"
-
-
-LPBASE = 0.54
-out = []
-for key, name in rows:
-    if key.startswith("D5"):
-        ex_s, nw = "0$^\\dagger$", "--"                       # DP returns noisy floats: no cell is exact
-        exc = ""
+def measures(root, key, audit):
+    directory = root / "r15" if key == STRICT else root
+    values = []
+    for file, condition, column in TESTS:
+        path = directory / file
+        if file == "r12_weighted_summary.csv" and key != STRICT:
+            path = root / "r12" / file
+        criteria = {"defense": key}
+        if condition:
+            criteria["cond"] = condition
+        values.append(record(path, **criteria)[column])
+    if key == LAPLACE:
+        # No noisy release is exact. The deterministic audits are unreported.
+        return [*values, "0", "", ""]
+    filename = "r9_exact_global_summary.csv" if key == STRICT else "r9_table_summary.csv"
+    project = record(directory / filename, defense=key)
+    leaks = int(project["new_project"]) + int(project["late_project"])
+    if key == STRICT:
+        pins = int(record(directory / "r15_pins.csv", integer="False", defense=key)["beyond_totals"])
     else:
-        ex = proj.loc[key, "exact_project"]
-        ex_s, nw = f(ex), str(int(proj.loc[key, "new_project"] + proj.loc[key, "late_project"]))
-        exc = f"\\cellcolor[HTML]{{{tint(GOODC, 0.08 + 0.32 * ex)}}}"
-    lk = "" if nw in ("--", "0") else f"\\cellcolor[HTML]{{{tint(LEAKC, 0.12 + 0.55 * min(1, np.log10(1 + int(nw)) / np.log10(423)))}}}"
-    pn = pinned(key)
-    pnv = int(pn.replace("\\,", "").replace(",", "")) if pn not in ("--", "??") else 0
-    pk = "" if pnv == 0 else f"\\cellcolor[HTML]{{{tint(LEAKC, 0.12 + 0.55 * min(1, np.log10(1 + pnv) / np.log10(6459)))}}}"
-    out.append(f"{name} & {cell(swp.get(key))} & {cell(bnd.get(key))} & {cell(hom.get(key))} & {cell(homc.get(key))} & "
-               f"{cell(wtd.get(key))} & {cell(lp.get(key), LPBASE)} & {exc}{ex_s} & {lk}{nw} & {pk}{pn} \\\\")
-    if key == "D3-LG-actual":
-        out.append("\\midrule")
-(ROOT / "paper/icde/table_results.tex").write_text("\n".join(out) + "\n")
-print("\n".join(out))
-print("majority baseline LP:", round(pd.read_csv(f"{R}/r6_lp_summary.csv").majority.mean(), 3))
+        pinned = record(root / f"r11_lp_project_{audit}.csv")
+        pins = int(pinned["pairs_neg"]) + int(pinned["pairs_pos"])
+    return [*values, project["exact_project"], str(leaks), str(pins)]
+
+
+def typeset(values, key):
+    cells = [f"{float(value):.2f}" for value in values[:6]]
+    exact = f"{100 * float(values[6]):.0f}"
+    if key == LAPLACE:
+        exact += r"\rlap{$^{\dagger}$}"
+    outcomes = [exact]
+    for count in values[7:]:
+        outcomes.append(f"{int(count):,}".replace(",", r"\,") if count else "--")
+    if key in {"D4SD2-LG-standard+both", STRICT}:
+        cells[4] = r"\textbf{" + cells[4] + "}"
+        outcomes = [r"\cgoutcome{" + value + "}" for value in outcomes]
+    return [*cells, *outcomes]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=ROOT / "data/results")
+    parser.add_argument("--out", type=Path, default=ROOT / "paper/icde/selected")
+    args = parser.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    table = []
+    records = []
+    for index, (key, label, audit) in enumerate(ROWS):
+        values = measures(args.data, key, audit)
+        section = "Baselines" if index < 3 else "CountGuard"
+        if index == 3:
+            table += [r"\addlinespace[1.8pt]",
+                      r"\multicolumn{10}{@{}l@{}}{\makebox[\columnwidth][l]{\cgsection{CountGuard}\enspace\textit{cumulative additions}\hfill\textit{Bold compares standard and strict.}}} \\"]
+        table.append(" & ".join([label, *typeset(values, key)]) + r" \\")
+        records.append([section, key, *values])
+    source = (ROOT / "paper/figures/table1-template.tex").read_text()
+    if source.count("% GENERATED ROWS") != 1:
+        raise ValueError("Missing table body marker")
+    (args.out / "table1.tex").write_text(source.replace("% GENERATED ROWS", "\n".join(table)))
+    with (args.out / "table1-data.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["section", "configuration", *COLUMNS])
+        writer.writerows(records)
+
+
+if __name__ == "__main__":
+    main()

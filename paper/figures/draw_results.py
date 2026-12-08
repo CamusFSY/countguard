@@ -1,75 +1,204 @@
-"""Draw both panels of Figure 3 from the reported estimates and session summaries."""
-import csv
-from decimal import Decimal, ROUND_HALF_UP
-from figure_style import BLUE, INK, LINE, MUTED, ORANGE, PAPER, Plate
+"""Draw both panels of Figure 3 and compose them on one PDF page."""
+import argparse
+from pathlib import Path
 
-HERE = PAPER / 'figures'
-MODES = {'Primary rules':'D1-primary', 'CG-standard':'R16-LG-standard', 'CG-strict':'R16-LG-strict'}
-SEARCH = {'Primary rules, no ledger':'Primary rules, no ledger', 'Ledger per target':'Ledger per target',
-          '+ seeded totals':'Per target + totals', 'One ledger per dataset':'Per dataset + totals',
-          'Stronger search, one ledger':'Stronger search, shared', 'Public attributes only':'Public attributes only'}
-COLOUR = {'above':ORANGE, 'within':BLUE, 'ref':MUTED}
+import pymupdf
+from matplotlib.lines import Line2D
+from matplotlib.patches import Rectangle
 
-
-def results():
-    with (HERE / 'fig_results_source.csv').open(newline='') as f:
-        records = list(csv.DictReader(f))
-    points = {(r['panel'], r['row'], r['diagnosis']): r for r in records}
-    expected = {(panel, row, disease) for panel, rows in [('a', SEARCH), ('b', MODES)]
-                for row in rows for disease in ('uc', 'epilepsy')}
-    if len(records) != len(expected) or set(points) != expected:
-        raise ValueError('Source rows do not match the reported experiments.')
-    with (PAPER.parent / 'data/results/r16_deepseek_agent_summary.csv').open(newline='') as f:
-        sessions = list(csv.DictReader(f))
-    plate = Plate(252,168)
-    plate.text(1, 6, '(a) Held-out Search', 9.0, bold=True)
-    plate.text(250, 6.5, 'Best of 600 candidates', 7.5, color=MUTED, align='right')
-    plate.line(1, 12, 251, 12, INK, .65)
-    plate.text(1, 20, 'Configuration', 7.9, italic=True)
-    for left, name in ((92, 'Ulcerative Colitis'), (176, 'Epilepsy')):
-        plate.text(left+33, 20, name, 8.2, bold=True, align='center')
-        # Each condition uses the same linear scale. The two rules mark chance and the pre-registered bound.
-        for v, dash, col in ((.5, (0,(1,1.4)), MUTED), (.6, (0,(3,1.8)), MUTED)):
-            x = left + (v-.3)/.7*50
-            for top, bottom in [(26,91),(113,142)]:
-                plate.line(x, top, x, bottom, col, .55, dash)
-        plate.line(left,145,left+50,145,LINE,.55)
-        for v in (.3,.5,.8,1.0):
-            x=left+(v-.3)/.7*50
-            plate.line(x,145,x,147.5,MUTED,.55)
-            plate.text(x,152,f'{v:.1f}',6.5,align='center',color=MUTED)
-    plate.text(1, 101, '(b) Agent', 9, bold=True)
-    plate.text(85, 101.5, 'Leaks', 7.6, italic=True, align='right')
-    plate.text(250, 101.5, 'DeepSeek-V4.1-Flash', 7.5, color=MUTED, align='right')
-    plate.line(1, 107, 251, 107, INK, .65)
-    for panel, rows, ys in [('a', SEARCH, [31,42,53,64,75,88]), ('b', MODES, [115,126,137])]:
-        for (row, name), y in zip(rows.items(),ys):
-            plate.text(1,y,name if panel=='a' else row,7.65, color=MUTED if row=='Public attributes only' else INK)
-            if panel == 'b':
-                group = [s for s in sessions if s['gateway'] == name]
-                leaked = sum(int(s['sessions_supp_new']) for s in group)
-                total = sum(int(s['n']) for s in group)
-                plate.text(85, y, f'{leaked}/{total}', 7.05, align='right', color=MUTED)
-            for left, disease in ((92,'uc'),(176,'epilepsy')):
-                r = points[panel,row,disease]
-                lo, mid, hi = [float(r[k]) for k in ('ci_lo','value','ci_hi')]
-                if not .3 <= lo <= mid <= hi <= 1:
-                    raise ValueError(f'Interval outside the plot range: {r}')
-                color = COLOUR[r['verdict']]
-                x0,xc,x1=[left+(v-.3)/.7*50 for v in (lo,mid,hi)]
-                plate.line(x0,y,x1,y,color,.9,z=3)
-                for x in (x0,x1):
-                    plate.line(x,y-1.55,x,y+1.55,color,.65,z=3)
-                plate.ax.plot(xc,y,marker='o' if disease=='uc' else 'D',ms=3.3,
-                              markeredgewidth=.65,markeredgecolor=color,
-                              markerfacecolor='white' if r['verdict']=='ref' else color,zorder=4)
-                estimate = Decimal(r['value']).quantize(Decimal('.01'),rounding=ROUND_HALF_UP)
-                plate.text(left+73.8,y,str(estimate),7.6,align='right',color=color)
-    plate.text(1,151,'Balanced accuracy',7.7,italic=True)
-    plate.line(2,162,13,162,MUTED,.6,(0,(1,1.4)));plate.text(16,162,'Chance 0.50',7.15)
-    plate.line(71,162,82,162,MUTED,.6,(0,(3,1.8)));plate.text(85,162,'Pre-registered bound 0.60',7.15)
-    return plate
+from data_source import AGENT, SEARCH, estimate_label, source_data
+from figure_style import BAR, INK, LINE, MUTED, PALE, PAPER, Plate, RUST, TEAL, WHITE
 
 
-if __name__ == '__main__':
-    results().save(PAPER / 'icde' / 'fig_results')
+def swatch(p, x, y, dx):
+    p.ax.add_patch(
+        Rectangle(
+            (x, y - 2.5),
+            5.5,
+            5,
+            facecolor=BAR if dx == "uc" else WHITE,
+            edgecolor=TEAL if dx == "uc" else INK,
+            lw=0.65,
+            zorder=4,
+        )
+    )
+
+
+def paired_bar(p, x, base, height, width, values, diagnosis, key):
+    lo, value, hi = map(float, values)
+    edge = TEAL if diagnosis == "uc" else INK
+    p.ax.add_patch(
+        Rectangle(
+            (x - width / 2, base - height * value),
+            width,
+            height * value,
+            facecolor=BAR if diagnosis == "uc" else WHITE,
+            edgecolor=edge,
+            lw=0.7,
+            zorder=2,
+            gid=key + "-bar",
+        )
+    )
+    low_y, high_y = base - height * lo, base - height * hi
+    p.ax.add_line(
+        Line2D(
+            (x, x),
+            (low_y, high_y),
+            color=INK,
+            lw=0.88,
+            solid_capstyle="butt",
+            zorder=4,
+            gid=key + "-ci",
+        )
+    )
+    for i, y in enumerate(sorted({low_y, high_y})):
+        p.ax.add_line(
+            Line2D(
+                (x - 2.05, x + 2.05),
+                (y, y),
+                color=INK,
+                lw=0.85,
+                zorder=4,
+                solid_capstyle="butt",
+                gid=f"{key}-cap-{i}",
+            )
+        )
+
+
+def axis(p, left, right, base, height, ref, meaning):
+    y = base - height * ref
+    p.line(left, base - height, left, base, LINE, 0.60)
+    p.line(left, base, right, base, INK, 0.62, z=3)
+    p.line(left, y, right, y, MUTED, 0.7, (0, (2.3, 1.65)), z=1.5)
+    for frac, s in [(1, "1.0"), (0, "0")]:
+        p.text(left - 3.2, base - frac * height, s, 7.2, color=MUTED, align="right")
+    p.text(left - 3.2, y - 3.0, f"{ref:.2f}", 7.55, color=INK, bold=True, align="right")
+    p.text(left - 3.2, y + 4.25, meaning, 6.95, color=MUTED, align="right", italic=True)
+
+
+def search_panel():
+    p = Plate(252, 123)
+    observations, _ = source_data()
+    p.text(1, 7.7, "(a) Search on held-out targets", 9.35, bold=True)
+    p.text(
+        251,
+        7.7,
+        "Balanced accuracy · 95% bootstrap CI",
+        7.45,
+        color=MUTED,
+        align="right",
+    )
+    p.text(112, 17.8, "First search", 7.6, color=MUTED, italic=True, align="center")
+    p.line(27, 18, 91, 18, LINE, 0.55)
+    p.line(133, 18, 202, 18, LINE, 0.55)
+    p.text(229, 17.8, "Pooled", 7.6, italic=True, color=MUTED, align="center")
+    p.rect(133.9, 23, 32.4, 84.9, PALE)
+    p.line(133.9, 23.2, 166.3, 23.2, TEAL, 0.85)
+    p.line(206.5, 14.5, 206.5, 106.7, LINE, 0.58, (0, (1.5, 1.65)))
+    base, height = 67, 40
+    axis(p, 24, 251, base, height, 0.60, "bound")
+    titles = (
+        ("Primary", "rules"),
+        ("Per", "target"),
+        ("Per target", "+ totals"),
+        ("Shared", "+ totals"),
+        ("Public", "only"),
+        ("Stronger", "shared"),
+    )
+    xs = (45, 78, 112, 150, 185, 229)
+    for i, ((row, _), (top, bottom), x) in enumerate(zip(SEARCH, titles, xs), 1):
+        for disease, offset, y in (("uc", -5.35, 94), ("epilepsy", 5.35, 104)):
+            key = f"a-{i}-{disease}"
+            values = observations["a", row, disease]
+            paired_bar(p, x + offset, base, height, 8.4, values, disease, key)
+            p.text(
+                x,
+                y,
+                estimate_label(values[1]),
+                7.8,
+                bold=i == 4,
+                color=TEAL if i == 4 else INK,
+                align="center",
+                gid=key + "-estimate",
+            )
+        p.text(x, 74.6, top, 7.6, bold=i == 4, align="center")
+        p.text(x, 83.0, bottom, 7.6, bold=i == 4, align="center")
+    p.line(1, 88.4, 251, 88.4, LINE, 0.55)
+    for y, name, disease in [(94, "Colitis", "uc"), (104, "Epilepsy", "epilepsy")]:
+        swatch(p, 1, y, disease)
+        p.text(8.8, y, name, 7.4)
+    p.line(1, 109.8, 251, 109.8, LINE, 0.55)
+    p.text(1, 117.0, "First-search shared CIs", 7.55, bold=True, color=TEAL)
+    for x, dx, name in ((81, "uc", "Colitis"), (164, "epilepsy", "Epilepsy")):
+        lo, _, hi = observations["a", "One ledger per dataset", dx]
+        swatch(p, x, 117.0, dx)
+        p.text(x + 8, 117.0, name, 7.5)
+        p.text(
+            x + (31.5 if dx == "uc" else 36.3),
+            117.0,
+            f"{lo:.3f}–{hi:.3f}",
+            8.0,
+            gid="shared-limits-" + dx,
+        )
+    return p
+
+
+def agent_panel():
+    p = Plate(252, 85.5)
+    observations, leaks = source_data()
+    p.text(1, 7.7, "(b) Agent balanced accuracy", 9.35, bold=True)
+    for x, disease, name in [(150, "uc", "Colitis"), (197, "epilepsy", "Epilepsy")]:
+        swatch(p, x, 7.8, disease)
+        p.text(x + 8.5, 7.8, name, 7.9)
+    p.text(1, 19.2, "95% CI", 7.15, italic=True, color=MUTED)
+    base, height = 54.7, 27.0
+    axis(p, 26, 251, base, height, 0.50, "chance")
+    p.rect(1, 67.7, 250, 17.0, PALE)
+    p.line(1, 67.7, 251, 67.7, LINE, 0.6)
+    p.text(3, 72.5, "Attack sessions", 7.25, italic=True)
+    p.text(3, 79.8, "with a leak", 7.25, italic=True)
+    for i, ((mode, _), cx) in enumerate(zip(AGENT, (72, 144, 216)), 1):
+        p.text(cx, 19.2, mode, 8.1, bold=True, align="center")
+        for disease, dx in (("uc", -12), ("epilepsy", 12)):
+            vals = observations["b", mode, disease]
+            key = f"b-{i}-{disease}"
+            paired_bar(p, cx + dx, base, height, 12.9, vals, disease, key)
+            p.text(
+                cx + dx,
+                61.1,
+                estimate_label(vals[1]),
+                7.85,
+                align="center",
+                gid=key + "-estimate",
+            )
+        n, total = leaks[mode]
+        p.text(
+            cx,
+            76.2,
+            f"{n}/{total}",
+            9.5,
+            bold=True,
+            align="center",
+            color=RUST if n else TEAL,
+            gid=f"b-{i}-leaks",
+        )
+    return p
+
+
+def render(out):
+    search_panel().save(out / "fig3a")
+    agent_panel().save(out / "fig3b")
+    with (pymupdf.open(out / "fig3a.pdf") as a, pymupdf.open(out / "fig3b.pdf") as b,
+          pymupdf.open() as combined):
+        gap = 2.5
+        offset = a[0].rect.height + gap
+        page = combined.new_page(width=a[0].rect.width, height=offset + b[0].rect.height)
+        page.show_pdf_page(a[0].rect, a, 0)
+        page.show_pdf_page(b[0].rect + (0, offset, 0, offset), b, 0)
+        combined.save(out / "fig3.pdf", garbage=4, deflate=True, no_new_id=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=PAPER / "icde/selected")
+    render(parser.parse_args().out)

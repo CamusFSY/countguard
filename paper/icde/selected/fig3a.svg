@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="252pt" height="123pt" viewBox="0 0 252 123" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 123
+L 252 123
+L 252 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 133.9 23
+L 166.3 23
+L 166.3 107.9
+L 133.9 107.9
+z
+" clip-path="url(#p7699edf953)" style="fill: #e8f2ef"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 27 18
+L 91 18
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #9eb6b1; stroke-width: 0.55"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 133 18
+L 202 18
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #9eb6b1; stroke-width: 0.55"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 133.9 23.2
+L 166.3 23.2
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #185a5a; stroke-width: 0.85"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 206.5 14.5
+L 206.5 106.7
+" clip-path="url(#p7699edf953)" style="fill: none; stroke-dasharray: 0.87,0.957; stroke-dashoffset: 0; stroke: #9eb6b1; stroke-width: 0.58"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 24 27
+L 24 67
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #9eb6b1; stroke-width: 0.6"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 1 88.4
+L 251 88.4
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #9eb6b1; stroke-width: 0.55"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 1 109.8
+L 251 109.8
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #9eb6b1; stroke-width: 0.55"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 24 43
+L 251 43
+" clip-path="url(#p7699edf953)" style="fill: none; stroke-dasharray: 1.61,1.155; stroke-dashoffset: 0; stroke: #4c585e; stroke-width: 0.7"/>
+   </g>
+   <g id="a-1-uc-bar">
+    <path d="M 35.45 27
+L 43.85 27
+L 43.85 67
+L 35.45 67
+z
+" clip-path="url(#p7699edf953)" style="fill: #6eaaa3; stroke: #185a5a; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="a-1-epilepsy-bar">
+    <path d="M 46.15 27
+L 54.55 27
+L 54.55 67
+L 46.15 67
+z
+" clip-path="url(#p7699edf953)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="a-2-uc-bar">
+    <path d="M 68.45 27
+L 76.85 27
+L 76.85 67
+L 68.45 67
+z
+" clip-path="url(#p7699edf953)" style="fill: #6eaaa3; stroke: #185a5a; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="a-2-epilepsy-bar">
+    <path d="M 79.15 27
+L 87.55 27
+L 87.55 67
+L 79.15 67
+z
+" clip-path="url(#p7699edf953)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="a-3-uc-bar">
+    <path d="M 102.45 41.4
+L 110.85 41.4
+L 110.85 67
+L 102.45 67
+z
+" clip-path="url(#p7699edf953)" style="fill: #6eaaa3; stroke: #185a5a; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="a-3-epilepsy-bar">
+    <path d="M 113.15 37.2
+L 121.55 37.2
+L 121.55 67
+L 113.15 67
+z
+" clip-path="url(#p7699edf953)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="a-4-uc-bar">
+    <path d="M 140.45 44.2
+L 148.85 44.2
+L 148.85 67
+L 140.45 67
+z
+" clip-path="url(#p7699edf953)" style="fill: #6eaaa3; stroke: #185a5a; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="a-4-epilepsy-bar">
+    <path d="M 151.15 44.8
+L 159.55 44.8
+L 159.55 67
+L 151.15 67
+z
+" clip-path="url(#p7699edf953)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="a-5-uc-bar">
+    <path d="M 175.45 47.4
+L 183.85 47.4
+L 183.85 67
+L 175.45 67
+z
+" clip-path="url(#p7699edf953)" style="fill: #6eaaa3; stroke: #185a5a; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="a-5-epilepsy-bar">
+    <path d="M 186.15 43.4
+L 194.55 43.4
+L 194.55 67
+L 186.15 67
+z
+" clip-path="url(#p7699edf953)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="a-6-uc-bar">
+    <path d="M 219.45 49.2
+L 227.85 49.2
+L 227.85 67
+L 219.45 67
+z
+" clip-path="url(#p7699edf953)" style="fill: #6eaaa3; stroke: #185a5a; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="a-6-epilepsy-bar">
+    <path d="M 230.15 48.8
+L 238.55 48.8
+L 238.55 67
+L 230.15 67
+z
+" clip-path="url(#p7699edf953)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 24 67
+L 251 67
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.62"/>
+   </g>
+   <g id="a-1-uc-ci">
+    <path d="M 39.65 27
+L 39.65 27
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.88"/>
+   </g>
+   <g id="a-1-uc-cap-0">
+    <path d="M 37.6 27
+L 41.7 27
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-1-epilepsy-ci">
+    <path d="M 50.35 27
+L 50.35 27
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.88"/>
+   </g>
+   <g id="a-1-epilepsy-cap-0">
+    <path d="M 48.3 27
+L 52.4 27
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-2-uc-ci">
+    <path d="M 72.65 27
+L 72.65 27
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.88"/>
+   </g>
+   <g id="a-2-uc-cap-0">
+    <path d="M 70.6 27
+L 74.7 27
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-2-epilepsy-ci">
+    <path d="M 83.35 27
+L 83.35 27
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.88"/>
+   </g>
+   <g id="a-2-epilepsy-cap-0">
+    <path d="M 81.3 27
+L 85.4 27
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-3-uc-ci">
+    <path d="M 106.65 43.8
+L 106.65 39
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.88"/>
+   </g>
+   <g id="a-3-uc-cap-0">
+    <path d="M 104.6 39
+L 108.7 39
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-3-uc-cap-1">
+    <path d="M 104.6 43.8
+L 108.7 43.8
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-3-epilepsy-ci">
+    <path d="M 117.35 43.2
+L 117.35 31.2
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.88"/>
+   </g>
+   <g id="a-3-epilepsy-cap-0">
+    <path d="M 115.3 31.2
+L 119.4 31.2
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-3-epilepsy-cap-1">
+    <path d="M 115.3 43.2
+L 119.4 43.2
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-4-uc-ci">
+    <path d="M 144.65 47
+L 144.65 41.2
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.88"/>
+   </g>
+   <g id="a-4-uc-cap-0">
+    <path d="M 142.6 41.2
+L 146.7 41.2
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-4-uc-cap-1">
+    <path d="M 142.6 47
+L 146.7 47
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-4-epilepsy-ci">
+    <path d="M 155.35 48
+L 155.35 41.6
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.88"/>
+   </g>
+   <g id="a-4-epilepsy-cap-0">
+    <path d="M 153.3 41.6
+L 157.4 41.6
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-4-epilepsy-cap-1">
+    <path d="M 153.3 48
+L 157.4 48
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-5-uc-ci">
+    <path d="M 179.65 51
+L 179.65 43.8
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.88"/>
+   </g>
+   <g id="a-5-uc-cap-0">
+    <path d="M 177.6 43.8
+L 181.7 43.8
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-5-uc-cap-1">
+    <path d="M 177.6 51
+L 181.7 51
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-5-epilepsy-ci">
+    <path d="M 190.35 49.4
+L 190.35 38.6
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.88"/>
+   </g>
+   <g id="a-5-epilepsy-cap-0">
+    <path d="M 188.3 38.6
+L 192.4 38.6
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-5-epilepsy-cap-1">
+    <path d="M 188.3 49.4
+L 192.4 49.4
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-6-uc-ci">
+    <path d="M 223.65 51.8
+L 223.65 46.6
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.88"/>
+   </g>
+   <g id="a-6-uc-cap-0">
+    <path d="M 221.6 46.6
+L 225.7 46.6
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-6-uc-cap-1">
+    <path d="M 221.6 51.8
+L 225.7 51.8
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-6-epilepsy-ci">
+    <path d="M 234.35 50.8
+L 234.35 46.2
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.88"/>
+   </g>
+   <g id="a-6-epilepsy-cap-0">
+    <path d="M 232.3 46.2
+L 236.4 46.2
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="a-6-epilepsy-cap-1">
+    <path d="M 232.3 50.8
+L 236.4 50.8
+" clip-path="url(#p7699edf953)" style="fill: none; stroke: #17232a; stroke-width: 0.85"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 1 91.5
+L 6.5 91.5
+L 6.5 96.5
+L 1 96.5
+z
+" clip-path="url(#p7699edf953)" style="fill: #6eaaa3; stroke: #185a5a; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 1 101.5
+L 6.5 101.5
+L 6.5 106.5
+L 1 106.5
+z
+" clip-path="url(#p7699edf953)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 81 114.5
+L 86.5 114.5
+L 86.5 119.5
+L 81 119.5
+z
+" clip-path="url(#p7699edf953)" style="fill: #6eaaa3; stroke: #185a5a; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 164 114.5
+L 169.5 114.5
+L 169.5 119.5
+L 164 119.5
+z
+" clip-path="url(#p7699edf953)" style="fill: #ffffff; stroke: #17232a; stroke-width: 0.65; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.35px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="1" y="9.981984" transform="rotate(-0 1 9.981984)">(a) Search on held-out targets</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.45px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: end; fill: #4c585e" x="251" y="9.517684" transform="rotate(-0 251 9.517684)">Balanced accuracy · 95% bootstrap CI</text>
+   </g>
+   <g id="text_3">
+    <text style="font-style: italic; font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #4c585e" x="112" y="19.616281" transform="rotate(-0 112 19.616281)">First search</text>
+   </g>
+   <g id="text_4">
+    <text style="font-style: italic; font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #4c585e" x="229" y="19.616281" transform="rotate(-0 229 19.616281)">Pooled</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7.2px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: end; fill: #4c585e" x="20.8" y="28.677375" transform="rotate(-0 20.8 28.677375)">1.0</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.2px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: end; fill: #4c585e" x="20.8" y="68.677375" transform="rotate(-0 20.8 68.677375)">0</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 7.55px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: end; fill: #17232a" x="20.8" y="41.777789" transform="rotate(-0 20.8 41.777789)">0.60</text>
+   </g>
+   <g id="text_8">
+    <text style="font-style: italic; font-size: 6.95px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: end; fill: #4c585e" x="20.8" y="48.910941" transform="rotate(-0 20.8 48.910941)">bound</text>
+   </g>
+   <g id="a-1-uc-estimate">
+    <text style="font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="45" y="95.817156" transform="rotate(-0 45 95.817156)">1.00</text>
+   </g>
+   <g id="a-1-epilepsy-estimate">
+    <text style="font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="45" y="105.817156" transform="rotate(-0 45 105.817156)">1.00</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="45" y="76.367" transform="rotate(-0 45 76.367)">Primary</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="45" y="84.770562" transform="rotate(-0 45 84.770562)">rules</text>
+   </g>
+   <g id="a-2-uc-estimate">
+    <text style="font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="78" y="95.817156" transform="rotate(-0 78 95.817156)">1.00</text>
+   </g>
+   <g id="a-2-epilepsy-estimate">
+    <text style="font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="78" y="105.817156" transform="rotate(-0 78 105.817156)">1.00</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="78" y="76.370562" transform="rotate(-0 78 76.370562)">Per</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="78" y="84.763438" transform="rotate(-0 78 84.763438)">target</text>
+   </g>
+   <g id="a-3-uc-estimate">
+    <text style="font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="112" y="95.817156" transform="rotate(-0 112 95.817156)">0.64</text>
+   </g>
+   <g id="a-3-epilepsy-estimate">
+    <text style="font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="112" y="105.817156" transform="rotate(-0 112 105.817156)">0.745</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="112" y="76.363438" transform="rotate(-0 112 76.363438)">Per target</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="112" y="84.770562" transform="rotate(-0 112 84.770562)">+ totals</text>
+   </g>
+   <g id="a-4-uc-estimate">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #185a5a" x="150" y="95.836656" transform="rotate(-0 150 95.836656)">0.57</text>
+   </g>
+   <g id="a-4-epilepsy-estimate">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #185a5a" x="150" y="105.836656" transform="rotate(-0 150 105.836656)">0.555</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="150" y="76.389562" transform="rotate(-0 150 76.389562)">Shared</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="150" y="84.789563" transform="rotate(-0 150 84.789563)">+ totals</text>
+   </g>
+   <g id="a-5-uc-estimate">
+    <text style="font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="185" y="95.817156" transform="rotate(-0 185 95.817156)">0.49</text>
+   </g>
+   <g id="a-5-epilepsy-estimate">
+    <text style="font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="185" y="105.817156" transform="rotate(-0 185 105.817156)">0.59</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="185" y="76.370562" transform="rotate(-0 185 76.370562)">Public</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="185" y="84.767" transform="rotate(-0 185 84.767)">only</text>
+   </g>
+   <g id="a-6-uc-estimate">
+    <text style="font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="229" y="95.817156" transform="rotate(-0 229 95.817156)">0.445</text>
+   </g>
+   <g id="a-6-epilepsy-estimate">
+    <text style="font-size: 7.8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="229" y="105.817156" transform="rotate(-0 229 105.817156)">0.455</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="229" y="76.363438" transform="rotate(-0 229 76.363438)">Stronger</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.6px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: middle; fill: #17232a" x="229" y="84.770562" transform="rotate(-0 229 84.770562)">shared</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.4px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="8.8" y="95.723969" transform="rotate(-0 8.8 95.723969)">Colitis</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.4px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="8.8" y="105.7205" transform="rotate(-0 8.8 105.7205)">Epilepsy</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 7.55px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #185a5a" x="1" y="118.777789" transform="rotate(-0 1 118.777789)">First-search shared CIs</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.5px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="89" y="118.747266" transform="rotate(-0 89 118.747266)">Colitis</text>
+   </g>
+   <g id="shared-limits-uc">
+    <text style="font-size: 8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="112.5" y="118.86375" transform="rotate(-0 112.5 118.86375)">0.500–0.645</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7.5px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="172" y="118.74375" transform="rotate(-0 172 118.74375)">Epilepsy</text>
+   </g>
+   <g id="shared-limits-epilepsy">
+    <text style="font-size: 8px; font-family: 'STIXGeneral', 'Times New Roman', 'Times', serif; text-anchor: start; fill: #17232a" x="200.3" y="118.86375" transform="rotate(-0 200.3 118.86375)">0.475–0.635</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7699edf953">
+   <rect x="0" y="0" width="252" height="123"/>
+  </clipPath>
+ </defs>
+</svg>

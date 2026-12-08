@@ -1,10 +1,14 @@
 panel,row,diagnosis,value,ci_lo,ci_hi,verdict
 b,Primary rules,uc,0.955,0.915,0.99,above
 b,Primary rules,epilepsy,0.95,0.875,1.0,above
+b,CG-public,uc,0.488,0.412,0.575,within
+b,CG-public,epilepsy,0.55,0.438,0.675,within
 b,CG-standard,uc,0.505,0.455,0.555,within
 b,CG-standard,epilepsy,0.55,0.475,0.625,within
 b,CG-strict,uc,0.49,0.435,0.545,within
 b,CG-strict,epilepsy,0.488,0.4,0.575,within
+b,"CG-strict, one ledger",uc,0.45,0.4,0.5,within
+b,"CG-strict, one ledger",epilepsy,0.475,0.375,0.575,within
 a,"Primary rules, no ledger",uc,1.0,1.0,1.0,above
 a,"Primary rules, no ledger",epilepsy,1.0,1.0,1.0,above
 a,Ledger per target,uc,1.0,1.0,1.0,above

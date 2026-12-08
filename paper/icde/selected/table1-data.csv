@@ -1,0 +1,10 @@
+section,configuration,person_swap_ba,bounded_swap_ba,rare_hom_ba,common_hom_ba,weighted_hom_ba,reconstruction_accuracy,exact_share,derivable_withheld_cells,pinned_pairs
+Baselines,D1-primary,0.945,0.789,0.937,0.626,0.811,0.903,1.0,422,6458
+Baselines,D5-DP(eps_q=0.1),0.525,0.492,0.479,0.52,0.511,0.572,0,,
+Baselines,D3-LG-actual,0.92,0.694,0.937,0.626,0.655,0.558,0.1099,0,3166
+CountGuard,D4-LG-public,0.5,0.789,0.937,0.626,0.811,0.56,0.8515,193,6005
+CountGuard,D4S-LG-public+supp,0.5,0.789,0.937,0.626,0.811,0.56,0.6792,7,5695
+CountGuard,D4SD-LG-standard+derived,0.5,0.789,0.5,0.626,0.811,0.56,0.8092,0,5717
+CountGuard,D4SD2-LG-standard+both,0.5,0.789,0.5,0.5,0.811,0.56,0.7093,0,0
+CountGuard,D4FSD-LG-strict+derived,0.5,0.5,0.5,0.5,0.811,0.484,0.6967,0,0
+CountGuard,D4FSDRT-LG-strict+range+totals,0.5,0.5,0.5,0.5,0.5,0.484,0.6949152542372882,0,0
