@@ -1,26 +1,36 @@
 # README visuals
 
-The [editable cover](cover.html) illustrates two successive routine requests on the synthetic Eunomia data. It uses the project's console mark and the Inter and JetBrains Mono fonts distributed with the film. The narrow cover lays out the same ledger beneath the project name. [Font credits](../../video/MUSIC_CREDITS.md)
+| Graphic | Editable source | Evidence |
+| --- | --- | --- |
+| [Release-ledger cover](cover-desktop.webp) | [HTML layout](cover.html) | Two consecutive routine requests on the synthetic Eunomia cohort |
+| [Query path](query-path.svg) | [SVG drawing](query-path.svg) · [Layout script](query_path.py) | The query path and the two roles in [Section II of the paper](../../paper/icde/main.pdf) |
+| [Agent accuracy](accuracy.webp) | [Plotting script](accuracy.py) | Six point estimates and 95% bootstrap limits in the [fresh-session summary](../../data/results/r16_deepseek_agent_summary.csv) |
+| [Exact returns](utility.svg) | [SVG chart](utility.svg) · [Plotting script](utility.py) | [Table I](../../paper/icde/selected/table1-data.csv) and [three confirmation orders](../../data/results/r33/strata_confirm_summary.csv) |
+| [Two console views](console-views.webp) | [HTML layout](console-views.html) · [Recorder](render.py) | [Researcher table excerpt](researcher-excerpt.webp) and [checker table excerpt](checker-excerpt.webp) from the same request |
 
-The accuracy chart reads the six rows in the [fresh-session agent summary](../../data/results/r16_deepseek_agent_summary.csv). Each point and its two interval limits come from that file. Mobile readers see the same axes and values in stacked panels. [Chart source](accuracy.py)
+The two SVG figures retain editable text and shapes. Each has a narrow layout for mobile screens. The cover and console layouts use the Inter and JetBrains Mono fonts already distributed with the film. [Font credits](../../video/MUSIC_CREDITS.md)
 
-## Render the static assets
+The exact-return chart uses the final public, standard, and strict rows of Table I. For the mixed workload it reads `exact_utility_tableI` for the `crowd` rows. The open circle and filled diamond pair the `none` and `sex_20y` settings within each order. All shares use the Table I denominator of 5,487 publishable cells.
 
-From the repository root, use Python 3.12 with the figure dependencies, Pillow and Playwright. The exporter uses installed Chromium when available. Otherwise install the browser with `python -m playwright install chromium`.
+## Render the figures
+
+From the repository root, use Python 3.12. The artwork exporter uses installed Chromium when available. Otherwise install a browser with `python -m playwright install chromium`.
 
 ~~~sh
 python -m pip install -r paper/figures/requirements.txt Pillow playwright
-python docs/readme/render.py
+python docs/readme/query_path.py
 python docs/readme/accuracy.py
+python docs/readme/utility.py
+python docs/readme/render.py
 ~~~
 
-## Record the console replay
+## Record the console
 
-Install the [console dependencies and synthetic data](../../README.md#run-the-console). In one terminal, start the console with its own empty state directory so the example begins with a fresh release history.
+Install the [console dependencies and synthetic data](../../README.md#run-the-console). In one terminal, start the console with its own empty state directory.
 
 ~~~sh
-COUNTGUARD_DATA="$PWD/data/raw/GiBleed_5.3" LG_PROJECT=readme-eunomia-synthetic \
+COUNTGUARD_DATA_DIR="$PWD/data/raw/GiBleed_5.3" LG_PROJECT=readme-eunomia-synthetic \
   LG_MODE=lg-strict LG_STATE_DIR="$(mktemp -d)" python demo/web/server.py
 ~~~
 
-In a second terminal, run `python docs/readme/render.py --record-console`. The recorder uses the local interface on port 8600. It checks the released values and withholding decisions before saving the eight-second WebP. The existing [static screenshot](../../demo/assets/routine-task.png) is the reduced-motion alternative.
+In a second terminal, run `python docs/readme/render.py --record-console`. The recorder checks the two returned groups and their decisions, saves the eight-second replay, then captures selected columns from the running interface. Each still pairs the original header with the second request's two rows. The researcher excerpt shows the group, returned count and decision. The checker excerpt shows the decision and rule. The labels above the excerpts identify the corresponding console tabs. [Full console screenshot](../../demo/assets/routine-task.png)
