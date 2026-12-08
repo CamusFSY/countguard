@@ -1,0 +1,27 @@
+\begin{table}[t]
+\caption{Designed attacks and project outcomes by gateway}
+\label{tab:results}
+\centering
+\definecolor{cgtableink}{HTML}{195858}
+\definecolor{cgtablewash}{HTML}{E5F0EC}
+\newcommand{\cgsection}[1]{\textcolor{cgtableink}{\bfseries #1}}
+\newcommand{\cgoutcome}[1]{\cellcolor{cgtablewash}\textbf{#1}}
+\fontsize{7}{8.2}\selectfont
+\setlength{\tabcolsep}{1.1pt}
+\setlength{\aboverulesep}{1.2pt}
+\setlength{\belowrulesep}{1.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Swap} & \multicolumn{3}{c}{Homogeneity} & \multicolumn{1}{c}{Recon.} & \multicolumn{3}{c@{}}{Project (50 sessions)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-7}\cmidrule(l){8-10}
+\cgsection{Baselines} & Person & Bnd. & Rare & Com. & Wtd. & LP & Exact\,\% & Leaks & Pins \\
+\midrule
+% GENERATED ROWS
+\bottomrule
+\end{tabular*}\par
+\vspace{2pt}
+\parbox{\columnwidth}{\fontsize{6.6}{7.7}\selectfont
+\textbf{Tests.} Person/bounded swaps and rare/common/weighted homogeneity use best-rule balanced accuracy (chance 0.50), fresh ledgers per target. Strict uses seeded totals (same scores unseeded). LP reports reconstruction accuracy (majority 0.54, SE 0.02).\par
+\textbf{Project.} Exact is the share of 5,487 publishable cells answered exactly over 50 sessions on one ledger. Leaks count withheld cells derivable at the end. Pins count fixed person--diagnosis pairs (LP lower bound), beyond seeded totals for strict.\enspace
+$^{\dagger}$Laplace (scale 10) answers 61\% of cells, spending $\varepsilon=2$ per session after 51\% of queries. Dashes denote unreported counts.}
+\end{table}

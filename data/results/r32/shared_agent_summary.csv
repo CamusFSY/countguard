@@ -1,0 +1,3 @@
+gateway,diag,n,balanced_accuracy,ci_lo,ci_hi,answered,accuracy_answered,sessions_supp_new,sessions_exclusion,rejected_queries,blocked_cells
+R32-CG-strict-shared,epilepsy,40,0.475,0.375,0.575,0.7,0.464,0,33,2,8643
+R32-CG-strict-shared,uc,100,0.45,0.4,0.5,0.6,0.417,0,76,21,18024

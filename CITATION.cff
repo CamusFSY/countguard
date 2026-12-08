@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use CountGuard, please cite the accompanying manuscript."
+type: software
+title: CountGuard
+authors:
+  - family-names: Feng
+    given-names: Shuyang
+    affiliation: Shenzhen University
+repository-code: "https://github.com/CamusFSY/countguard"
+preferred-citation:
+  type: unpublished
+  title: "CountGuard: Stopping LLM Agents from Combining Counts to Reveal Diagnoses"
+  authors:
+    - family-names: Feng
+      given-names: Shuyang
+      affiliation: Shenzhen University
+  year: 2026
+  url: "https://github.com/CamusFSY/countguard/blob/main/paper/icde/main.pdf"
