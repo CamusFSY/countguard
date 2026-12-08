@@ -67,13 +67,12 @@ body {
 .name { margin: 13px 0 8px; font: 700 67px/0.98 Display, Inter, sans-serif; letter-spacing: -3.6px; }
 .subject { margin: 0; max-width: 360px; color: #c8e0ce; font-size: 25px; line-height: 1.19; letter-spacing: -.7px; }
 .subject span { display: block; }
-.author {
+.affiliation {
   margin: 26px 0 0;
-  color: #e2eee3;
+  color: #adc8ba;
   font-size: 16px;
   line-height: 1.45;
 }
-.author span { color: #adc8ba; }
 .sheet {
   position: relative;
   isolation: isolate;
@@ -134,7 +133,7 @@ td { height: 49px; padding: 4px 2px; text-align: center; }
   .name { margin: 0; font-size: 44px; letter-spacing: -2.4px; }
   .subject { grid-column: 1 / -1; margin: 8px 0 0; max-width: none; font-size: 18px; letter-spacing: -.35px; }
   .subject span { display: inline; }
-  .author { display: none; }
+  .affiliation { display: none; }
   .cover::before { inset: 50% -5% 0 0; }
   .sheet { padding: 15px 12px 13px 16px; box-shadow: 3px 4px 0 #c4d4bf, 4px 5px 0 #406458, 6px 8px 0 #91aa97; }
   .sheet::before { width: 3px; }
@@ -161,7 +160,7 @@ td { height: 49px; padding: 4px 2px; text-align: center; }
     <div aria-hidden="true" class="mark"></div>
     <h1 class="name">CountGuard</h1>
     <p class="subject"><span>Disclosure control</span> <span>for aggregate SQL</span></p>
-    <p class="author">Shuyang Feng<br><span>Shenzhen University</span></p>
+    <p class="affiliation">Shenzhen University</p>
   </div>
   <section class="sheet" aria-label="Two consecutive requests on a fresh CountGuard strict ledger">
     <div class="sheet-head"><strong class="ledger-title">Release ledger</strong><span class="mode">CG-strict</span></div>
