@@ -31,7 +31,7 @@ python paper/figures/draw_results.py
 python src/make_paper_table.py
 ~~~
 
-The scripts write to `paper/icde/selected`. Each accepts `--out DIRECTORY` to write elsewhere. Figure 1 also accepts `--readme-preview paper/figures/cohort-detail.png` to regenerate the enlarged ledger detail shown on narrow screens. The table generator uses only the Python standard library. To change its typesetting, edit the [table template](table1-template.tex). Row labels and source columns are in the [generator](../../src/make_paper_table.py). Figure 2 uses vector captures from the research console.
+The scripts write to `paper/icde/selected`. Each accepts `--out DIRECTORY` to write elsewhere. Figure 1 also accepts `--readme-preview paper/figures/cohort-detail.png` to regenerate the [enlarged ledger detail](cohort-detail.png). The table generator uses only the Python standard library. To change its typesetting, edit the [table template](table1-template.tex). Row labels and source columns are in the [generator](../../src/make_paper_table.py). Figure 2 uses vector captures from the research console.
 
 ## Read Figure 3
 
