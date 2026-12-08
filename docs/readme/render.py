@@ -33,7 +33,7 @@ def bitmap(png):
 
 def export_covers(browser):
     markup = cover_markup()
-    for width, scale, name in [(1080, 1.5, "cover.webp"), (390, 2, "cover-mobile.webp")]:
+    for width, scale, name in [(1080, 1.5, "cover-desktop.webp"), (390, 2, "cover-mobile.webp")]:
         page = browser.new_page(viewport={"width": width, "height": 620}, device_scale_factor=scale)
         page.set_content(markup)
         page.evaluate("document.fonts.ready")

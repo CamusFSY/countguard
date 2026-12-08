@@ -1,7 +1,7 @@
 <h1 align="center">
   <picture>
     <source media="(max-width: 620px)" srcset="docs/readme/cover-mobile.webp">
-    <img src="docs/readme/cover.webp" width="100%" alt="CountGuard — disclosure control for aggregate SQL. Two successive queries on synthetic health data release the men's total of 45 and block the women's total.">
+    <img src="docs/readme/cover-desktop.webp" width="100%" alt="CountGuard — disclosure control for aggregate SQL. Two successive queries on synthetic health data release the men's total of 45 and block the women's total.">
   </picture>
 </h1>
 
@@ -68,4 +68,4 @@ Open **[the local console](http://127.0.0.1:8600)**. To reproduce the example on
 - [Rebuild the demonstration film from its source](video/README.md)
 - [Edit the cover, redraw the accuracy chart, or record the console replay](docs/readme/README.md)
 
-**Shuyang Feng**, Shenzhen University. *CountGuard: Stopping LLM Agents from Combining Counts to Reveal Diagnoses.* [Manuscript](paper/icde/main.pdf) · [Citation metadata](CITATION.cff)
+*CountGuard: Stopping LLM Agents from Combining Counts to Reveal Diagnoses.* [Manuscript](paper/icde/main.pdf) · [Citation metadata](CITATION.cff)
