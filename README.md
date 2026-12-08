@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-<p align="center"><strong><a href="paper/icde/main.pdf">Paper (PDF)</a> &nbsp;·&nbsp; <a href="paper/video/countguard_demo.mp4?raw=1">Demo film (3:52)</a> &nbsp;·&nbsp; <a href="#run-the-console">Run locally</a> &nbsp;·&nbsp; <a href="paper/figures/README.md">Figures and data</a></strong></p>
+<p align="center"><strong><a href="paper/icde/main.pdf">Paper&nbsp;(PDF)</a> &emsp; <a href="paper/video/countguard_demo.mp4?raw=1">Demo&nbsp;film&nbsp;(3:52)</a> &emsp; <a href="#run-the-console">Run&nbsp;locally</a> &emsp; <a href="paper/figures/README.md">Figures&nbsp;and&nbsp;data</a></strong></p>
 
 A coarser table can reveal a count that a more detailed table withheld. In the example above, the men's counts of 24 and 21 can be added and released. Returning the women's total would expose their suppressed count for the 1960s. **CountGuard** is an MCP-compatible SQL gateway that checks each answer against all earlier releases from the same dataset, including answers returned to other clients. [System diagram (Figure 1)](paper/icde/selected/fig1.pdf)
 
