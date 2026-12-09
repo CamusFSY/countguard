@@ -11,6 +11,20 @@ Why can the console return 45 for men and withhold the total for women? This 12-
 
 The first request releases 24 and 21 for men, which already determine the total of 45. For women, the first request withholds the 1960s count. The second request consults that same release history and withholds the total. [Inspect either result on GitHub](../../README.md#why-does-one-total-get-released-and-the-other-withheld) · [Both recorded replies](../readme/console-record.json)
 
+## The two recorded queries
+
+The same synthetic cohort appears in both figures. Blue tiles count people in a released result. The hatched symbol records a withheld reply.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="../readme/decision-decades-mobile.svg">
+  <img src="../readme/decision-decades.svg" width="100%" alt="The first request returns men’s decade counts of 24 and 21. The women’s first count is 12 and the second is suppressed.">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px)" srcset="../readme/decision-totals-mobile.svg">
+  <img src="../readme/decision-totals.svg" width="100%" alt="The second request returns 45 for men and a blocked status for women.">
+</picture>
+
 ## The workbench in three views
 
 These browser captures follow the same two requests. Select an image to see the original pixels.

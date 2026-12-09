@@ -3,8 +3,9 @@
 | Graphic | Editable source | Evidence |
 | --- | --- | --- |
 | [Live workbench](../../demo/assets/routine-task.png) | [Running UI](../../demo/web/static/) · [Browser recorder](render.py) | [Public responses, capture sizes and screenshot hashes](console-record.json) |
+| [Decade counts](decision-decades.svg) · [Totals by sex](decision-totals.svg) | [Editable vector drawing script](decision_figure.py) | The two [public replies](console-record.json) contain 24, 21 and 12 in the breakdown and 45 in the totals. |
 | [Console gallery](workbench-views.webp) · [Phone layout](workbench-views-mobile.webp) | [Capture and layout script](workbench_views.py) | [Original panels](../project/README.md#the-workbench-in-three-views) |
-| [Project sharing image](../project/social-preview.png) | [Editable SVG](../project/social-preview.svg) | [Matrix crop](../project/assets/matrix-detail.png) from the [mobile workbench](../../demo/assets/routine-task-mobile.png) |
+| [Project sharing image](../project/social-preview.png) | [Editable SVG](../project/social-preview.svg) · [Layout script](decision_figure.py) | The recorded totals for the synthetic Eunomia cohort |
 | [Two workload results](policy-results.png) · [Phone layout](policy-results-mobile.png) | [Executed notebook and Matplotlib plot](../../examples/results.ipynb) | [Fresh agent sessions](../../data/results/r16_deepseek_agent_summary.csv) · [Routine exact-return shares](../../paper/icde/selected/table1-data.csv) |
 | [Query path](query-path.svg) | [SVG drawing](query-path.svg) · [Layout script](query_path.py) | The query path and the two roles in [Section II of the paper](../../paper/icde/main.pdf) |
 | [Agent accuracy](accuracy.webp) | [Plotting script](accuracy.py) | Six point estimates and 95% bootstrap limits in the [fresh-session summary](../../data/results/r16_deepseek_agent_summary.csv) |
@@ -13,6 +14,8 @@
 
 
 The exact-return chart uses the final public, standard, and strict rows of Table I. For the mixed workload it reads `exact_utility_tableI` for the `crowd` rows. The open circle and filled diamond pair the `none` and `sex_20y` settings within each order. All shares use the Table I denominator of 5,487 publishable cells.
+
+In the query diagrams, the blue shades distinguish the two decades. Each tile represents one person in a released aggregate. Hatching has a fixed shape for a withheld value. The project page can animate the 24 and 21 tiles into the group of 45 when the reader selects Q2. The still diagrams also work offline and with reduced motion.
 
 ## Render the scientific figures
 
@@ -26,11 +29,14 @@ python docs/readme/query_path.py
 python docs/readme/accuracy.py
 python docs/readme/utility.py
 python docs/readme/overhead.py
+python docs/readme/decision_figure.py
 ~~~
+
+To export the generated sharing cover to PNG, run `inkscape docs/project/social-preview.svg --export-filename=docs/project/social-preview.png`.
 
 ## Capture the actual product
 
-The homepage gallery follows two requests through the real console. To rearrange the saved lossless crops, run `python docs/readme/workbench_views.py`. To capture them again on a fresh ledger, run `python docs/readme/workbench_views.py --capture http://127.0.0.1:8600` after starting the console as described below. The gallery uses a 414-pixel-wide Chromium viewport at two device pixels per CSS pixel. It checks both public replies against the recording and keeps underlying counts hidden.
+The console gallery in the README’s quick start follows the two requests through the running product. To rearrange the saved lossless crops, run `python docs/readme/workbench_views.py`. To capture them again on a fresh ledger, run `python docs/readme/workbench_views.py --capture http://127.0.0.1:8600` after starting the console as described below. The gallery uses a 414-pixel-wide Chromium viewport at two device pixels per CSS pixel. It checks both public replies against the recording and keeps underlying counts hidden.
 
 The full desktop screenshot in the console guide and the 390 × 844 phone screenshot come from the walkthrough. The recording shows the same two requests as they are submitted and inspected.
 
