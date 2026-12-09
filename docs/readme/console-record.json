@@ -8,7 +8,29 @@
         "height": 752
       },
       "device_scale_factor": 2,
-      "sha256": "7a33d28053dbafa446476319c4ce8e0a58b653a76625a2cc883d5bf8cd7bd5c6"
+      "sha256": "def292f9719499ea5a849215c52795c6df242c09de44e8c07e1d9dd4c01af5f6",
+      "matrix": {
+        "crop": [
+          661,
+          471,
+          2273,
+          1201
+        ],
+        "totals": {
+          "men": [
+            1723,
+            793,
+            2221,
+            943
+          ],
+          "women": [
+            1723,
+            943,
+            2221,
+            1093
+          ]
+        }
+      }
     },
     "output-check.png": {
       "viewport": {
@@ -16,7 +38,7 @@
         "height": 752
       },
       "device_scale_factor": 2,
-      "sha256": "2d844cfbd56ac2bdb2b4a82dd4017c2f4609fd32a8140e7811983ff311e20a5f"
+      "sha256": "bd48d84047762fdca255448ea8cc8ef1bcaaaf3e6308565a90340a507469e696"
     },
     "routine-task-mobile.png": {
       "viewport": {
@@ -24,7 +46,29 @@
         "height": 844
       },
       "device_scale_factor": 2,
-      "sha256": "ccb1173f49953f060799169bd9d687eef37765d909c03c1be15eed253d400260"
+      "sha256": "cb396e5a602381bdb446037acc3293c592bf62f3128c45cc2e4799053e2e1692",
+      "matrix": {
+        "crop": [
+          32,
+          736,
+          748,
+          1316
+        ],
+        "totals": {
+          "men": [
+            518,
+            1003,
+            727,
+            1125
+          ],
+          "women": [
+            518,
+            1125,
+            727,
+            1246
+          ]
+        }
+      }
     }
   },
   "requests": [

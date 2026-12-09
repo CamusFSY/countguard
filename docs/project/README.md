@@ -13,7 +13,7 @@ The first request releases 24 and 21 for men, which already determine the total 
 
 ## The two recorded queries
 
-The same synthetic cohort appears in both figures. Teal tiles count people in a released result. The hatched symbol records a withheld reply.
+Read each row from the earlier decade counts to the requested total. The last column explains the decision on desktop. On a phone, the reason sits directly below its group.
 
 <picture>
   <source media="(max-width: 640px)" srcset="../readme/decision-decades-mobile.svg">
@@ -29,9 +29,9 @@ The same synthetic cohort appears in both figures. Teal tiles count people in a 
 
 These browser captures follow the same two requests. Select an image to see the original pixels.
 
-**Release matrix.** The highlighted row shows which cells belong to the selected total.
+**Release matrix.** The line connects the selected total to its two birth-decade cells.
 
-[![The matrix highlights the women’s row and outlines its withheld total.](assets/view-matrix.webp)](assets/view-matrix.webp)
+[![A line joins the two decade cells to the selected women’s total. The total is marked Blocked.](assets/view-matrix.webp)](assets/view-matrix.webp)
 
 **Selected cell.** The researcher can read why the result was withheld.
 
