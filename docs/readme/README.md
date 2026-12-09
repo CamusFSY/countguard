@@ -3,10 +3,12 @@
 | Graphic | Editable source | Evidence |
 | --- | --- | --- |
 | [Live workbench](../../demo/assets/routine-task.png) | [Running UI](../../demo/web/static/) · [Browser recorder](render.py) | [Public responses, capture sizes and screenshot hashes](console-record.json) |
+| [Console gallery](workbench-views.webp) · [Phone layout](workbench-views-mobile.webp) | [Capture and layout script](workbench_views.py) | [Original panels](../project/README.md#the-workbench-in-three-views) |
 | [Project sharing image](../project/social-preview.png) | [Editable SVG](../project/social-preview.svg) | [Matrix crop](../project/assets/matrix-detail.png) from the [mobile workbench](../../demo/assets/routine-task-mobile.png) |
 | [Two workload results](policy-results.png) · [Phone layout](policy-results-mobile.png) | [Executed notebook and Matplotlib plot](../../examples/results.ipynb) | [Fresh agent sessions](../../data/results/r16_deepseek_agent_summary.csv) · [Routine exact-return shares](../../paper/icde/selected/table1-data.csv) |
 | [Query path](query-path.svg) | [SVG drawing](query-path.svg) · [Layout script](query_path.py) | The query path and the two roles in [Section II of the paper](../../paper/icde/main.pdf) |
 | [Agent accuracy](accuracy.webp) | [Plotting script](accuracy.py) | Six point estimates and 95% bootstrap limits in the [fresh-session summary](../../data/results/r16_deepseek_agent_summary.csv) |
+| [Median query overhead](overhead.svg) · [Phone layout](overhead-mobile.svg) | [Ruler and marker layout](overhead.py) | The three medians reported in the Cost paragraph on [page 4](../../paper/icde/main.pdf#page=4) |
 | [Exact returns](utility.svg) | [SVG chart](utility.svg) · [Plotting script](utility.py) | [Table I](../../paper/icde/selected/table1-data.csv) and [three confirmation orders](../../data/results/r33/strata_confirm_summary.csv) |
 
 
@@ -23,11 +25,14 @@ python -m pip install -r paper/figures/requirements.txt
 python docs/readme/query_path.py
 python docs/readme/accuracy.py
 python docs/readme/utility.py
+python docs/readme/overhead.py
 ~~~
 
 ## Capture the actual product
 
-The repository homepage zooms in on the result matrix. The full desktop screenshot in the console guide and the 390 × 844 phone screenshot come from the same run. Chromium captures both at two device pixels per CSS pixel. The walkthrough records the two requests as they are submitted and inspected.
+The homepage gallery follows two requests through the real console. To rearrange the saved lossless crops, run `python docs/readme/workbench_views.py`. To capture them again on a fresh ledger, run `python docs/readme/workbench_views.py --capture http://127.0.0.1:8600` after starting the console as described below. The gallery uses a 414-pixel-wide Chromium viewport at two device pixels per CSS pixel. It checks both public replies against the recording and keeps underlying counts hidden.
+
+The full desktop screenshot in the console guide and the 390 × 844 phone screenshot come from the walkthrough. The recording shows the same two requests as they are submitted and inspected.
 
 The [desktop crop](../project/assets/matrix-desktop.png) covers 1,614 × 730 source pixels starting at (660, 470). The [phone crop](../project/assets/matrix-detail.png) covers 716 × 608 pixels starting at (32, 736). The project page makes the two total cells selectable so the reader can inspect the matching public JSON. To reproduce the crops from these screenshots, run the following at the repository root.
 

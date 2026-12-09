@@ -11,4 +11,20 @@ Why can the console return 45 for men and withhold the total for women? This 12-
 
 The first request releases 24 and 21 for men, which already determine the total of 45. For women, the first request withholds the 1960s count. The second request consults that same release history and withholds the total. [Inspect either result on GitHub](../../README.md#why-does-one-total-get-released-and-the-other-withheld) · [Both recorded replies](../readme/console-record.json)
 
+## The workbench in three views
+
+These browser captures follow the same two requests. Select an image to see the original pixels.
+
+**Release matrix.** The highlighted row shows which cells belong to the selected total.
+
+[![The matrix highlights the women’s row and outlines its withheld total.](assets/view-matrix.webp)](assets/view-matrix.webp)
+
+**Selected cell.** The researcher can read why the result was withheld.
+
+[![Cell detail for women born in 1950–69. The explanation says the total would reveal a withheld decade count.](assets/view-cell.webp)](assets/view-cell.webp)
+
+**Checker log.** Request Q2 has two decisions. The checker can read both rules with underlying counts hidden.
+
+[![The masked audit table contains Group, Decision and Rule. One row is released exactly and the other is blocked.](assets/view-audit.webp)](assets/view-audit.webp)
+
 [Phone screenshot](../../demo/assets/routine-task-mobile.png) · [Original five-scenario research film](../../paper/video/README.md) · [Project page and sharing materials](homepage-entry.md)
