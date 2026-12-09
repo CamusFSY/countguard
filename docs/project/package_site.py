@@ -1,0 +1,42 @@
+"""Pack the project page with the paper and recording from this checkout."""
+
+from io import BytesIO
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+
+PROJECT = Path(__file__).resolve().parent
+MEDIA = {
+    "../../demo/assets/console-walkthrough.mp4": "assets/console-walkthrough.mp4",
+    "../../paper/icde/main.pdf": "assets/countguard-paper.pdf",
+}
+VISUALS = ("social-preview.png", "assets/matrix-detail.png", "assets/workbench-poster.jpg")
+
+
+def package_site():
+    page = (PROJECT / "index.html").read_text(encoding="utf-8")
+    files = {name: (PROJECT / name).read_bytes() for name in VISUALS}
+    for source, destination in MEDIA.items():
+        if source not in page:
+            raise ValueError(f"Expected a link to {source} in index.html")
+        page = page.replace(source, destination)
+        files[destination] = (PROJECT / source).read_bytes()
+    files["index.html"] = page.encode("utf-8")
+
+    buffer = BytesIO()
+    with ZipFile(buffer, "w") as archive:
+        for name, data in files.items():
+            # Fixed timestamps keep identical materials byte-for-byte reproducible.
+            entry = ZipInfo(name)
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, data, compress_type=ZIP_DEFLATED)
+
+    with NamedTemporaryFile(dir=PROJECT, delete=False) as temp:
+        temp.write(buffer.getvalue())
+    Path(temp.name).replace(PROJECT / "countguard-site.zip")
+
+
+if __name__ == "__main__":
+    package_site()
