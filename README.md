@@ -4,16 +4,26 @@ CountGuard checks the counts returned to analysts and AI agents against a datase
 
 [12-second demo](docs/project/README.md) · [Four-page paper](paper/icde/main.pdf) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
 
-<a href="docs/project/README.md#the-workbench-in-three-views">
+<a href="docs/project/README.md#the-two-recorded-queries">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/readme/workbench-views-mobile.webp">
-    <img src="docs/readme/workbench-views.webp" width="100%" alt="Three captures from one CountGuard run. The matrix returns 45 for men and blocks the women’s total. The selected cell explains the decision. The checker log records the rule with the count hidden.">
+    <source media="(max-width: 640px)" srcset="docs/readme/decision-totals-mobile.svg">
+    <img src="docs/readme/decision-totals.svg" width="100%" alt="The public reply to Q2. The men’s two released counts, 24 and 21, form 45 blue tiles. The women’s total is blocked and appears as a hatched mark with no numeric value.">
   </picture>
 </a>
 
 ## Why does one total get released and the other withheld?
 
-The first query counts people with coronary arteriosclerosis by sex and birth decade in the synthetic Eunomia cohort. The second asks for totals by sex. Expand either reply to see what the researcher received.
+The first query counts people with coronary arteriosclerosis by sex and birth decade in the synthetic Eunomia cohort. The second asks for totals by sex. Each tile in the illustration represents one person in a released count. The two shades trace the counts from the earlier decades. The hatched symbol stands for a withheld value.
+
+<details>
+<summary>See the first query, broken down by birth decade</summary>
+
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/readme/decision-decades-mobile.svg">
+  <img src="docs/readme/decision-decades.svg" width="100%" alt="First public reply. The men’s counts for the 1950s and 1960s are 24 and 21. The women’s counts are 12 and suppressed.">
+</picture>
+
+</details>
 
 <details>
 <summary><strong>45 released</strong> · Inspect the men’s total</summary>
@@ -58,11 +68,11 @@ With primary small-cell rules, at least one withheld count could be inferred in 
   </picture>
 </a>
 
-The notebook adds the two diagnosis groups and checks the routine shares against Table I. Its results are visible on GitHub before you run any code. [Read the notebook](examples/results.ipynb) · [Run in Colab](https://colab.research.google.com/github/CamusFSY/countguard/blob/main/examples/results.ipynb) · [Session data](data/results/r16_deepseek_agent_summary.csv) · [Table I data](paper/icde/selected/table1-data.csv)
+The session marks are grouped by outcome. The notebook adds the two diagnosis cohorts and checks the separate routine-workload shares against Table I. [Read the notebook](examples/results.ipynb) · [Run in Colab](https://colab.research.google.com/github/CamusFSY/countguard/blob/main/examples/results.ipynb) · [Session data](data/results/r16_deepseek_agent_summary.csv) · [Table I data](paper/icde/selected/table1-data.csv)
 
 ### Could the agent predict a diagnosis?
 
-Each policy was tested in 100 colitis sessions and 40 epilepsy sessions. The markers show balanced accuracy, the whiskers are 95% bootstrap confidence intervals, and the dashed line marks chance (0.50).
+Circles show balanced accuracy for ulcerative colitis and diamonds for epilepsy. The whiskers span 95% bootstrap confidence intervals. All six estimates share one scale, with chance marked at 0.50.
 
 <a href="paper/icde/selected/fig3.pdf">
   <picture>
@@ -126,6 +136,13 @@ LG_MODE=lg-strict LG_STATE_DIR="$(mktemp -d)" python demo/web/server.py
 ~~~
 
 Open [the local console](http://127.0.0.1:8600). On a fresh ledger, leave **Coronary arteriosclerosis** selected, click **Run breakdown**, then **Run totals**. Select the women’s total and click **Inspect request** to inspect Q2. [Console guide](demo/README.md)
+
+<a href="docs/project/README.md#the-workbench-in-three-views">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/readme/workbench-views-mobile.webp">
+    <img src="docs/readme/workbench-views.webp" width="100%" alt="Three captures from one CountGuard run. The matrix returns 45 for men and blocks the women’s total. The selected cell explains the decision. The checker log records the rule with the count hidden.">
+  </picture>
+</a>
 
 The short walkthrough shows the current workbench. Figure 2 and the original 3:52 film document the earlier research console and its five scenarios. [Original demonstration film](paper/video/countguard_demo.mp4?raw=1) · [Film chapters](paper/video/README.md)
 

@@ -10,6 +10,10 @@ PROJECT = Path(__file__).resolve().parent
 LINKED_FILES = {
     "../../demo/assets/console-walkthrough.mp4": "assets/console-walkthrough.mp4",
     "../../paper/icde/main.pdf": "assets/countguard-paper.pdf",
+    "../readme/decision-decades.svg": "assets/decision-decades.svg",
+    "../readme/decision-decades-mobile.svg": "assets/decision-decades-mobile.svg",
+    "../readme/decision-totals.svg": "assets/decision-totals.svg",
+    "../readme/decision-totals-mobile.svg": "assets/decision-totals-mobile.svg",
     "../readme/console-record.json": "assets/console-record.json",
     "../readme/policy-results.png": "assets/policy-results.png",
     "../readme/policy-results-mobile.png": "assets/policy-results-mobile.png",

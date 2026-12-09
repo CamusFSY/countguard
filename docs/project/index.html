@@ -12,12 +12,12 @@
   <meta property="og:title" content="CountGuard — disclosure control for aggregate SQL">
   <meta property="og:description" content="Watch a 12-second walkthrough of two real aggregate queries on synthetic health data.">
   <style>
-    :root { color-scheme: light; --ink:#142535; --muted:#435a69; --line:#c9d4d9; --link:#095782; --paper:#fafbfa; }
+    :root { color-scheme: light; --ink:#202639; --muted:#505768; --line:#cccac5; --link:#334b93; --paper:#fcfbf7; }
     * { box-sizing:border-box; }
     body { margin:0; font:16px/1.55 Inter,Arial,Helvetica,sans-serif; background:var(--paper); color:var(--ink); }
     main { max-width:76rem; margin:0 auto; padding:clamp(1.4rem,5.4vw,5.1rem) clamp(1.05rem,4.5vw,4rem) 2.2rem; }
     h1,h2,p,figure { margin:0; }
-    h1 { font-size:clamp(3rem,6.4vw,5.5rem); line-height:1.02; letter-spacing:-.07em; }
+    h1 { font:500 clamp(3.55rem,7.3vw,6.25rem)/.99 Georgia,"STIX Two Text",serif; letter-spacing:-.048em; }
     .subject { color:var(--muted); font-size:clamp(1rem,1.65vw,1.31rem); margin:.4rem 0 1rem; }
     .project { display:grid; grid-template-columns:minmax(15rem,.73fr) minmax(0,1.27fr); gap:clamp(1.5rem,4vw,4rem);
       align-items:start; border-top:1px solid var(--line); padding-top:clamp(1.2rem,3vw,2.4rem); }
@@ -27,7 +27,7 @@
     .document-links { display:inline-flex; gap:.8rem; align-items:center; }
     a { color:var(--link); text-underline-offset:.18em; }
     .actions a { font-weight:600; line-height:1.3; padding-block:.55rem; }
-    #play { text-decoration:none; border-radius:.18rem; background:#154d6c; color:#fff; padding:.7rem .75rem; }
+    #play { text-decoration:none; border-radius:.18rem; background:#344782; color:#fff; padding:.7rem .75rem; }
     :is(a,button,summary,video):focus-visible { outline:3px solid #1682bc; outline-offset:3px; }
     [hidden] { display:none!important; }
     .media { position:relative; }
@@ -68,6 +68,28 @@
     .study-figure figcaption { margin-top:0; font-size:.94rem; }
     .study-figure h3 { color:var(--ink); }
     .study-figure figcaption a { display:inline-block; margin-top:.45rem; }
+    .paper-header { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.93fr); gap:clamp(2rem,5vw,5rem); align-items:center; }
+    .paper-header .body { max-width:38rem; }
+    .paper-header .actions { margin-top:.5rem; }
+    .query-study { border-top:1px solid var(--ink); padding-top:1rem; margin:clamp(1.2rem,3vw,2.3rem) 0 clamp(1.25rem,3vw,2.3rem); }
+    .query-steps { border:0; padding:0; margin:0; min-inline-size:0; display:flex; align-items:baseline; flex-wrap:wrap; gap:.35rem; }
+    .query-steps h2 { flex:1 1 18rem; margin:0 .6rem .4rem 0; letter-spacing:-.035em; font-size:clamp(1.22rem,2.15vw,1.7rem); line-height:1.2; }
+    .sr-only { position:absolute; width:1px; height:1px; margin:-1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
+    .query-steps label { cursor:pointer; font-size:.875rem; font-weight:600; color:var(--muted); padding:.55rem .75rem; border:1px solid var(--line); border-radius:2px; }
+    .query-steps input:checked + label { background:var(--ink); border-color:var(--ink); color:var(--paper); }
+    .query-steps input:focus-visible + label { outline:3px solid var(--link); outline-offset:2px; }
+    .frames { flex:0 0 100%; min-width:0; border:1px solid var(--line); margin-top:.65rem; }
+    .query-frame { display:none; position:relative; }
+    .query-frame picture,.query-frame img { display:block; width:100%; height:auto; }
+    .query-frame object { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; pointer-events:none; }
+    #step-decades:checked ~ .frames #frame-decades,#step-totals:checked ~ .frames #frame-totals { display:block; }
+    .figure-note { color:var(--muted); font-size:.88rem; margin-top:.5rem; }
+    .study-figure { grid-template-columns:minmax(13rem,.34fr) minmax(0,1fr); }
+    @media(max-width:760px) {
+      .paper-header { grid-template-columns:1fr; gap:.5rem; }
+      .paper-header .subject { margin-bottom:0; }
+      .query-steps h2 { flex:0 0 100%; }
+    }
     @media(max-width:760px) {
       .project,.records,.console-views,.study-figure { grid-template-columns:1fr; }
       .project { gap:1.45rem; }
@@ -89,19 +111,49 @@
 </head>
 <body>
 <main>
-  <header>
-    <h1>CountGuard</h1>
-    <p class="subject">Disclosure control for aggregate SQL</p>
-  </header>
-  <div class="project">
+  <header class="paper-header">
     <div>
-      <p class="lead">Why release one total and withhold the other?</p>
-      <p class="body">A database can withhold a small count in one table and give it away in the next. CountGuard checks each new SQL count against what the dataset has already released to analysts and AI agents.</p>
+      <h1>CountGuard</h1>
+      <p class="subject">Disclosure control for aggregate SQL</p>
+    </div>
+    <div>
+      <p class="body">A new total can reveal a count withheld in an earlier table. CountGuard checks each query against what the same dataset has already released to analysts and AI agents.</p>
       <nav class="actions" aria-label="Project resources">
         <a id="play" href="../../demo/assets/console-walkthrough.mp4">Watch demo · 12 s</a>
         <span class="document-links"><a href="../../paper/icde/main.pdf" type="application/pdf" aria-label="Paper (PDF, four pages)">Paper</a>
           <a href="https://github.com/CamusFSY/countguard">Code</a></span>
       </nav>
+    </div>
+  </header>
+  <section class="query-study" id="release-history" aria-labelledby="query-title">
+    <fieldset class="query-steps">
+      <legend class="sr-only">Choose the recorded query</legend>
+      <h2 id="query-title">Why release one total and withhold the other?</h2>
+      <input class="sr-only" type="radio" name="query" id="step-decades" aria-controls="frame-decades">
+      <label for="step-decades">Q1 · By decade</label>
+      <input class="sr-only" type="radio" name="query" id="step-totals" aria-controls="frame-totals" checked>
+      <label for="step-totals">Q2 · Totals</label>
+      <div class="frames">
+        <div class="query-frame" id="frame-decades">
+          <picture>
+            <source media="(max-width:640px)" srcset="../readme/decision-decades-mobile.svg" width="384" height="476">
+            <img src="../readme/decision-decades.svg" width="960" height="365" alt="Q1 returns counts of 24 and 21 for men. For women it returns 12 and a suppressed status.">
+          </picture>
+        </div>
+        <div class="query-frame" id="frame-totals">
+          <picture>
+            <source media="(max-width:640px)" srcset="../readme/decision-totals-mobile.svg" width="384" height="476">
+            <img src="../readme/decision-totals.svg" width="960" height="365" alt="Q2 combines decades. The 24 and 21 form a released total of 45 for men. The women’s total is marked blocked and has no numeric reply.">
+          </picture>
+        </div>
+      </div>
+    </fieldset>
+    <p class="figure-note">Both queries count coronary arteriosclerosis in the synthetic Eunomia cohort. Switch queries to follow the same two groups. <a href="../readme/console-record.json">Recorded replies</a></p>
+  </section>
+  <div class="project" id="recorded-console">
+    <div>
+      <h2 class="lead">The recorded console</h2>
+      <p class="body">Select either total in the release matrix to read the public reply. The checker’s log records the rule applied to each result.</p>
     </div>
     <figure>
       <div class="media" id="demo">
@@ -177,22 +229,22 @@
     <figure>
       <a class="policy-chart" href="https://github.com/CamusFSY/countguard/blob/main/examples/results.ipynb">
         <picture>
-          <source media="(max-width:640px)" srcset="../readme/policy-results-mobile.png" width="807" height="765">
-          <img src="../readme/policy-results.png" width="1632" height="401" alt="Under primary rules, CG-standard and CG-strict, a withheld count was derivable in 108, 0 and 0 of 140 fresh agent sessions. On the routine workload, 100.0%, 70.9% and 69.5% of publishable cells were returned exactly. Open the notebook to recompute the results.">
+          <source media="(max-width:640px)" srcset="../readme/policy-results-mobile.png" width="680" height="871">
+          <img src="../readme/policy-results.png" width="1700" height="510" alt="Under primary rules, CG-standard and CG-strict, a withheld count was derivable in 108, 0 and 0 of 140 fresh agent sessions. On the routine workload, 100.0%, 70.9% and 69.5% of publishable cells were returned exactly. Open the notebook to recompute the results.">
         </picture>
       </a>
-      <figcaption>The agent study started each session with a fresh release history. The separate routine study let 50 sessions share one history. <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/data/results/r16_deepseek_agent_summary.csv">Session data</a> · <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/paper/icde/selected/table1-data.csv">Table I data</a></figcaption>
+      <figcaption>Each mark is one fresh agent session, grouped by outcome. In the separate routine study, 50 sessions shared one release history. <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/data/results/r16_deepseek_agent_summary.csv">Session data</a> · <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/paper/icde/selected/table1-data.csv">Table I data</a></figcaption>
     </figure>
     <figure class="study-figure">
       <figcaption>
         <h3>Could the agent predict a diagnosis?</h3>
-        Each policy was tested in 100 colitis and 40 epilepsy sessions. Whiskers show 95% bootstrap intervals for balanced accuracy. Chance is 0.50.
+        Circles mark colitis and diamonds mark epilepsy. Whiskers show 95% bootstrap intervals for balanced accuracy. All estimates share the same scale.
         <br><a href="../../paper/icde/main.pdf#page=3">Figure 3B in the paper</a>
       </figcaption>
       <a class="visual" href="../../paper/icde/main.pdf#page=3">
         <picture>
-          <source media="(max-width:640px)" srcset="../readme/accuracy-mobile.webp" width="736" height="656">
-          <img loading="lazy" src="../readme/accuracy.webp" width="1680" height="408" alt="Under CG-strict, balanced accuracy was 0.490 for colitis and 0.488 for epilepsy. Both intervals cross chance.">
+          <source media="(max-width:640px)" srcset="../readme/accuracy-mobile.webp" width="680" height="867">
+          <img loading="lazy" src="../readme/accuracy.webp" width="1700" height="556" alt="Under CG-strict, balanced accuracy was 0.490 for colitis and 0.488 for epilepsy. Both intervals cross chance.">
         </picture>
       </a>
     </figure>
@@ -212,6 +264,49 @@
   </section>
 </main>
 <script>
+  const steps = document.querySelector('.query-steps');
+  const totals = document.getElementById('frame-totals');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let motionLayer;
+
+  function clearMotion() {
+    motionLayer?.remove();
+    motionLayer = null;
+  }
+
+  // Radios always switch between the two saved replies. On an explicit return
+  // to Q2, move the 45 already-released units into their total.
+  steps.addEventListener('change', event => {
+    clearMotion();
+    if (event.target.id !== 'step-totals' || reducedMotion.matches || location.protocol === 'file:') return;
+    const layer = document.createElement('object');
+    layer.type = 'image/svg+xml';
+    layer.data = totals.querySelector('img').currentSrc;
+    layer.tabIndex = -1;
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.visibility = 'hidden';
+    motionLayer = layer;
+    layer.addEventListener('load', () => {
+      if (layer !== motionLayer) return;
+      const drawing = layer.contentDocument?.documentElement;
+      const units = drawing?.querySelectorAll('[data-from]');
+      if (!units?.length || !units[0].animate) { clearMotion(); return; }
+      drawing.style.width = drawing.style.height = '100%';
+      const animations = Array.from(units, tile => tile.animate(
+        [{transform:'matrix(' + tile.getAttribute('data-from') + ')'}, {transform:'none'}],
+        {duration:700, easing:'cubic-bezier(.35,0,.18,1)', fill:'both'}
+      ));
+      layer.style.visibility = 'visible';
+      Promise.allSettled(animations.map(a => a.finished)).then(() => {
+        if (layer === motionLayer) clearMotion();
+      });
+    }, {once:true});
+    layer.addEventListener('error', () => { if (motionLayer === layer) clearMotion(); }, {once:true});
+    totals.append(layer);
+  });
+  reducedMotion.addEventListener('change', clearMotion);
+  window.addEventListener('resize', clearMotion);
+
   const video = document.getElementById('demo-player');
   const poster = document.getElementById('poster');
   const matrixCaption = document.getElementById('matrix-caption');
