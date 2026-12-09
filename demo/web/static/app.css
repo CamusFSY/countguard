@@ -856,6 +856,14 @@ video {
   .audit-table th,
   .audit-table td {
     padding: 0.48rem 0.3rem;
+    overflow-wrap: normal;
+  }
+  .audit-table tbody th,
+  .audit-table tr > :nth-child(2) {
+    white-space: nowrap;
+  }
+  .audit-table td:nth-child(3) {
+    overflow-wrap: anywhere;
   }
   .audit-table .decision-mark {
     font-size: 0.74rem;

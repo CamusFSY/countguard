@@ -22,7 +22,7 @@ A total can reveal a count withheld by an earlier query. CountGuard checks each 
 
 Extract the archive into a directory on a static website, such as `/projects/countguard/`. It includes the page, original recording, paper, public response JSON and images. A visitor can select **45** or **Blocked** in the captured matrix to inspect the corresponding reply. The same rows are accessible with the keyboard beneath the image. The page runs on a static host.
 
-Link to the directory from a project listing, append `#blocked-reply` to open the withheld total, or use `#evaluation` for the study results. The evaluation figure links to the [executed notebook](../../examples/results.ipynb). The [mobile thumbnail](assets/matrix-detail.png) and [desktop matrix](assets/matrix-desktop.png) are crops of the [recorded workbench](../readme/console-record.json).
+Link to the directory from a project listing. Use `#blocked-reply` for the withheld total, `#workbench` for the two roles’ views of that decision, and `#evaluation` for the three research figures. The figures link to the [executed notebook](../../examples/results.ipynb) and the relevant pages of the paper. The [mobile thumbnail](assets/matrix-detail.png) and [desktop matrix](assets/matrix-desktop.png) are crops of the [recorded workbench](../readme/console-record.json).
 
 Use `video/mp4` for the recording and `application/pdf` for the paper. Once the public address is known, set the page’s canonical URL and `og:url`, and point `og:image` to the hosted `social-preview.png`.
 

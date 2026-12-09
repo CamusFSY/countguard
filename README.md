@@ -1,19 +1,19 @@
 # CountGuard
 
-A database can withhold a small count in one table and reveal it in the next. CountGuard provides disclosure control for aggregate SQL by checking each new result against what the same dataset has already released to analysts and AI agents.
+CountGuard checks the counts returned to analysts and AI agents against a dataset’s release history. A new total can reveal a value withheld in an earlier table.
 
 [12-second demo](docs/project/README.md) · [Four-page paper](paper/icde/main.pdf) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
 
-## Why does one total get released and the other withheld?
-
-The first request counts people with coronary arteriosclerosis by sex and birth decade. The second asks for totals by sex. Here is the result in the running console on the synthetic Eunomia cohort.
-
-<a href="docs/project/README.md">
+<a href="docs/project/README.md#the-workbench-in-three-views">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/project/assets/matrix-detail.png">
-    <img src="docs/project/assets/matrix-desktop.png" width="100%" alt="The live console shows 24, 21 and a total of 45 for men. For women it shows 12, a suppressed count and a blocked total. Open the recorded walkthrough.">
+    <source media="(max-width: 640px)" srcset="docs/readme/workbench-views-mobile.webp">
+    <img src="docs/readme/workbench-views.webp" width="100%" alt="Three captures from one CountGuard run. The matrix returns 45 for men and blocks the women’s total. The selected cell explains the decision. The checker log records the rule with the count hidden.">
   </picture>
 </a>
+
+## Why does one total get released and the other withheld?
+
+The first query counts people with coronary arteriosclerosis by sex and birth decade in the synthetic Eunomia cohort. The second asks for totals by sex. Expand either reply to see what the researcher received.
 
 <details>
 <summary><strong>45 released</strong> · Inspect the men’s total</summary>
@@ -45,7 +45,7 @@ The earlier reply withheld the count for the 1960s. Publishing the total would r
 
 </details>
 
-[Full workbench](demo/assets/routine-task.png?v=workbench) · [Both recorded replies](docs/readme/console-record.json) · [Checker view](demo/assets/output-check.png)
+[Full workbench](demo/assets/routine-task.png?v=workbench) · [Both recorded replies](docs/readme/console-record.json) · [Full-size console views](docs/project/README.md#the-workbench-in-three-views)
 
 ## What the paper measured
 
@@ -60,15 +60,21 @@ With primary small-cell rules, at least one withheld count could be inferred in 
 
 The notebook adds the two diagnosis groups and checks the routine shares against Table I. Its results are visible on GitHub before you run any code. [Read the notebook](examples/results.ipynb) · [Run in Colab](https://colab.research.google.com/github/CamusFSY/countguard/blob/main/examples/results.ipynb) · [Session data](data/results/r16_deepseek_agent_summary.csv) · [Table I data](paper/icde/selected/table1-data.csv)
 
+### Could the agent predict a diagnosis?
+
+Each policy was tested in 100 colitis sessions and 40 epilepsy sessions. The markers show balanced accuracy, the whiskers are 95% bootstrap confidence intervals, and the dashed line marks chance (0.50).
+
+<a href="paper/icde/selected/fig3.pdf">
+  <picture>
+    <source media="(max-width: 620px)" srcset="docs/readme/accuracy-mobile.webp">
+    <img src="docs/readme/accuracy.webp" width="100%" alt="Balanced accuracy for colitis and epilepsy falls from 0.955 and 0.950 under primary rules to 0.490 and 0.488 under CG-strict. Both strict-mode intervals include chance.">
+  </picture>
+</a>
+
 <details>
-<summary>Diagnosis predictions and 95% confidence intervals (Figure 3)</summary>
+<summary>Read the six estimates and their 95% intervals (Figure 3B)</summary>
 
-How often could an agent infer the correct diagnosis? For each policy, DeepSeek-V4.1-Flash ran **100 colitis sessions** and **40 epilepsy sessions** on synthetic Eunomia data. Each session started on a fresh ledger. Markers show balanced accuracy, whiskers show 95% bootstrap confidence intervals, and the dashed line marks chance (0.50). Unknown or missing predictions received half credit.
-
-<picture>
-  <source media="(max-width: 620px)" srcset="docs/readme/accuracy-mobile.webp">
-  <img src="docs/readme/accuracy.webp" width="100%" alt="Balanced accuracy for colitis and epilepsy falls from 0.955 and 0.950 under primary rules to 0.490 and 0.488 under CG-strict. Both strict-mode intervals include chance. The full data table follows.">
-</picture>
+DeepSeek-V4.1-Flash started each session with a fresh release history. Unknown or missing predictions received half credit.
 
 | Policy | Ulcerative colitis | Epilepsy |
 | --- | ---: | ---: |
@@ -93,6 +99,17 @@ The routine workload compares three release policies. A separate experiment repl
 Both panels use the 5,487 publishable cells in the routine workload as their denominator. Each pair in the mixed workload compares the same order under two ledger initializations. [Table I data](paper/icde/selected/table1-data.csv) · [Three confirmation orders](data/results/r33/strata_confirm_summary.csv)
 
 </details>
+
+### How much time did checking add?
+
+<a href="paper/icde/main.pdf#page=4">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/readme/overhead-mobile.svg">
+    <img src="docs/readme/overhead.svg" width="100%" alt="Median added time per supported query was 54 ms for CG-public, 60 ms for CG-standard, and 91 ms for CG-strict. The ruler runs from zero to 100 milliseconds.">
+  </picture>
+</a>
+
+The benchmark used one million synthetic people with independently sampled uniform attributes. The medians cover the 281 of 300 queries supported by the SQL grammar. [Benchmark description, p. 4](paper/icde/main.pdf#page=4)
 
 ## Run the console
 

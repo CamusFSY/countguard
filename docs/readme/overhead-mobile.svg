@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="366" height="204" viewBox="0 0 366 204" role="img" aria-labelledby="title desc">
+<title id="title">Median extra time per query</title>
+<desc id="desc">CG-public 54 milliseconds, CG-standard 60 milliseconds, CG-strict 91 milliseconds. One million synthetic people, 281 supported queries out of 300.</desc>
+<style>text{font-family:Inter,Arial,sans-serif;fill:#f0f5f6}.value{font-weight:700;font-size:28px}.policy{font-size:15px}.tick{font-size:12px;fill:#c1d0d6}</style>
+<rect width="100%" height="100%" fill="#132b3e"/>
+<path d="M22 91H344" stroke="#adc1c7" stroke-width="1.4"/>
+<path d="M22 93v9" stroke="#a4bac3"/>
+<text class="tick" text-anchor="middle" x="22" y="118">0</text>
+<path d="M38.1 93v4" stroke="#a4bac3"/>
+<path d="M54.2 93v4" stroke="#a4bac3"/>
+<path d="M70.3 93v4" stroke="#a4bac3"/>
+<path d="M86.4 93v4" stroke="#a4bac3"/>
+<path d="M102.5 93v9" stroke="#a4bac3"/>
+<text class="tick" text-anchor="middle" x="102.5" y="118">25</text>
+<path d="M118.6 93v4" stroke="#a4bac3"/>
+<path d="M134.7 93v4" stroke="#a4bac3"/>
+<path d="M150.8 93v4" stroke="#a4bac3"/>
+<path d="M166.9 93v4" stroke="#a4bac3"/>
+<path d="M183 93v9" stroke="#a4bac3"/>
+<text class="tick" text-anchor="middle" x="183" y="118">50</text>
+<path d="M199.1 93v4" stroke="#a4bac3"/>
+<path d="M215.2 93v4" stroke="#a4bac3"/>
+<path d="M231.3 93v4" stroke="#a4bac3"/>
+<path d="M247.4 93v4" stroke="#a4bac3"/>
+<path d="M263.5 93v9" stroke="#a4bac3"/>
+<text class="tick" text-anchor="middle" x="263.5" y="118">75</text>
+<path d="M279.6 93v4" stroke="#a4bac3"/>
+<path d="M295.7 93v4" stroke="#a4bac3"/>
+<path d="M311.8 93v4" stroke="#a4bac3"/>
+<path d="M327.9 93v4" stroke="#a4bac3"/>
+<path d="M344 93v9" stroke="#a4bac3"/>
+<text class="tick" text-anchor="middle" x="344" y="118">100 ms</text>
+<path d="M195.88 91V66H164.88" fill="none" stroke="#91d4ed" stroke-width="1.5"/>
+<circle cx="195.88" cy="91" r="5.8" fill="#91d4ed" stroke="#132b3e" stroke-width="1.5"/>
+<text class="value" text-anchor="middle" x="164.88" y="34">54 ms</text>
+<text class="policy" text-anchor="middle" x="164.88" y="54">CG-public</text>
+<path d="M215.2 91V141H231.2" fill="none" stroke="#f1cc89" stroke-width="1.5"/>
+<path d="M215.2 84l7 7-7 7-7-7Z" fill="#f1cc89" stroke="#132b3e" stroke-width="1.5"/>
+<text class="value" text-anchor="middle" x="231.2" y="171">60 ms</text>
+<text class="policy" text-anchor="middle" x="231.2" y="190">CG-standard</text>
+<path d="M315.02 91V66H308.02" fill="none" stroke="#a6dfc6" stroke-width="1.5"/>
+<rect x="309.32" y="85.3" width="11.4" height="11.4" fill="#a6dfc6" stroke="#132b3e" stroke-width="1.5"/>
+<text class="value" text-anchor="middle" x="308.02" y="34">91 ms</text>
+<text class="policy" text-anchor="middle" x="308.02" y="54">CG-strict</text>
+</svg>

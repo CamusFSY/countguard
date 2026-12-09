@@ -13,10 +13,14 @@ LINKED_FILES = {
     "../readme/console-record.json": "assets/console-record.json",
     "../readme/policy-results.png": "assets/policy-results.png",
     "../readme/policy-results-mobile.png": "assets/policy-results-mobile.png",
+    "../readme/accuracy.webp": "assets/accuracy.webp",
+    "../readme/accuracy-mobile.webp": "assets/accuracy-mobile.webp",
+    "../readme/overhead.svg": "assets/overhead.svg",
+    "../readme/overhead-mobile.svg": "assets/overhead-mobile.svg",
 }
 VISUALS = (
     "social-preview.png", "assets/matrix-detail.png", "assets/matrix-desktop.png",
-    "assets/workbench-poster.jpg",
+    "assets/workbench-poster.jpg", "assets/view-cell.webp", "assets/view-audit.webp",
 )
 
 

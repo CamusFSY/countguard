@@ -55,8 +55,21 @@
     .policy-chart,.policy-chart picture,.policy-chart img { display:block; width:100%; }
     .policy-chart { margin-top:.35rem; }
     .policy-chart img { height:auto; }
+    .workbench-gallery,.study-figure { border-top:1px solid var(--line); }
+    .workbench-gallery { margin-top:clamp(1.6rem,4vw,3.25rem); padding-top:1.05rem; }
+    .workbench-gallery h2 { font-size:1.24rem; letter-spacing:-.028em; margin-bottom:.7rem; }
+    .console-views { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.2rem,3vw,2.5rem); }
+    .console-views h3,.study-figure h3 { font-size:1.06rem; line-height:1.25; letter-spacing:-.015em; margin:0 0 .65rem; }
+    .console-views a,.study-figure a.visual { display:block; }
+    .console-views img,.study-figure img { display:block; width:100%; height:auto; }
+    .console-views img { border:1px solid var(--line); }
+    .study-figure { display:grid; grid-template-columns:minmax(13.5rem,.43fr) minmax(0,1fr); align-items:center;
+      gap:clamp(1rem,3vw,2.8rem); margin-top:1.4rem; padding-top:1.4rem; }
+    .study-figure figcaption { margin-top:0; font-size:.94rem; }
+    .study-figure h3 { color:var(--ink); }
+    .study-figure figcaption a { display:inline-block; margin-top:.45rem; }
     @media(max-width:760px) {
-      .project,.records { grid-template-columns:1fr; }
+      .project,.records,.console-views,.study-figure { grid-template-columns:1fr; }
       .project { gap:1.45rem; }
       .evidence,.replies { margin-top:1.6rem; }
       .records { gap:0; }
@@ -138,6 +151,24 @@
       </details>
     </div>
   </section>
+  <section class="workbench-gallery" id="workbench" aria-labelledby="workbench-title">
+    <div class="reply-heading">
+      <h2 id="workbench-title">Two views of the withheld total</h2>
+      <a href="https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md#the-workbench-in-three-views">Full-size console views</a>
+    </div>
+    <div class="console-views">
+      <figure>
+        <h3>The researcher’s explanation</h3>
+        <a href="assets/view-cell.webp"><img width="764" height="290" loading="lazy" src="assets/view-cell.webp" alt="The selected Q2 cell explains that returning the total would reveal the withheld count for the 1960s."></a>
+        <figcaption>Selecting the cell in the matrix opens the reason returned to the researcher.</figcaption>
+      </figure>
+      <figure>
+        <h3>The checker’s record</h3>
+        <a href="assets/view-audit.webp"><img width="764" height="242" loading="lazy" src="assets/view-audit.webp" alt="Q2 audit table. The men’s total was released exactly and the women’s total was blocked. The underlying counts are hidden."></a>
+        <figcaption>The same request in the checker log, with underlying counts hidden.</figcaption>
+      </figure>
+    </div>
+  </section>
   <section class="evidence" id="evaluation" aria-labelledby="results-title">
     <div class="reply-heading">
       <h2 id="results-title">What the evaluation measured</h2>
@@ -151,6 +182,32 @@
         </picture>
       </a>
       <figcaption>The agent study started each session with a fresh release history. The separate routine study let 50 sessions share one history. <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/data/results/r16_deepseek_agent_summary.csv">Session data</a> · <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/paper/icde/selected/table1-data.csv">Table I data</a></figcaption>
+    </figure>
+    <figure class="study-figure">
+      <figcaption>
+        <h3>Could the agent predict a diagnosis?</h3>
+        Each policy was tested in 100 colitis and 40 epilepsy sessions. Whiskers show 95% bootstrap intervals for balanced accuracy. Chance is 0.50.
+        <br><a href="../../paper/icde/main.pdf#page=3">Figure 3B in the paper</a>
+      </figcaption>
+      <a class="visual" href="../../paper/icde/main.pdf#page=3">
+        <picture>
+          <source media="(max-width:640px)" srcset="../readme/accuracy-mobile.webp" width="736" height="656">
+          <img loading="lazy" src="../readme/accuracy.webp" width="1680" height="408" alt="Under CG-strict, balanced accuracy was 0.490 for colitis and 0.488 for epilepsy. Both intervals cross chance.">
+        </picture>
+      </a>
+    </figure>
+    <figure class="study-figure">
+      <figcaption>
+        <h3>How much time did checking add?</h3>
+        The benchmark used one million synthetic people with independent uniform attributes. It reports the median over the 281 of 300 queries supported by the grammar.
+        <br><a href="../../paper/icde/main.pdf#page=4">Benchmark description, p. 4</a>
+      </figcaption>
+      <a class="visual" href="../../paper/icde/main.pdf#page=4">
+        <picture>
+          <source media="(max-width:640px)" srcset="../readme/overhead-mobile.svg" width="366" height="204">
+          <img loading="lazy" src="../readme/overhead.svg" width="840" height="198" alt="Median added time per query on a shared scale from zero to 100 ms. CG-public 54 ms, CG-standard 60 ms, CG-strict 91 ms.">
+        </picture>
+      </a>
     </figure>
   </section>
 </main>
