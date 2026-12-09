@@ -13,7 +13,7 @@ The first request releases 24 and 21 for men, which already determine the total 
 
 ## The two recorded queries
 
-The same synthetic cohort appears in both figures. Blue tiles count people in a released result. The hatched symbol records a withheld reply.
+The same synthetic cohort appears in both figures. Teal tiles count people in a released result. The hatched symbol records a withheld reply.
 
 <picture>
   <source media="(max-width: 640px)" srcset="../readme/decision-decades-mobile.svg">

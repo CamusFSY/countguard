@@ -25,12 +25,14 @@ LINKED_FILES = {
 VISUALS = (
     "social-preview.png", "assets/matrix-detail.png", "assets/matrix-desktop.png",
     "assets/workbench-poster.jpg", "assets/view-cell.webp", "assets/view-audit.webp",
+    "assets/type/countguard-400.woff", "assets/type/countguard-600.woff",
 )
 
 
 def package_site():
     page = (PROJECT / "index.html").read_text(encoding="utf-8")
     files = {name: (PROJECT / name).read_bytes() for name in VISUALS}
+    files["assets/type/LICENSE-Inter.txt"] = (PROJECT.parents[1] / "video/public/fonts/LICENSE-Inter.txt").read_bytes()
     for source, destination in LINKED_FILES.items():
         if source not in page:
             raise ValueError(f"Expected a link to {source} in index.html")

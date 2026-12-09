@@ -7,7 +7,7 @@ CountGuard checks the counts returned to analysts and AI agents against a datase
 <a href="docs/project/README.md#the-two-recorded-queries">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/readme/decision-totals-mobile.svg">
-    <img src="docs/readme/decision-totals.svg" width="100%" alt="The public reply to Q2. The men’s two released counts, 24 and 21, form 45 blue tiles. The women’s total is blocked and appears as a hatched mark with no numeric value.">
+    <img src="docs/readme/decision-totals.svg" width="100%" alt="The public reply to Q2. The men’s two released counts, 24 and 21, form 45 teal tiles. The women’s total is blocked and appears as a hatched mark with no numeric value.">
   </picture>
 </a>
 
