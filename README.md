@@ -4,18 +4,20 @@ CountGuard checks each new SQL count against what the same dataset has already r
 
 [12-second demo](docs/project/README.md) · [System overview](#system-overview) · [Four-page paper](paper/icde/main.pdf) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
 
+<a name="why-does-one-total-get-released-and-the-other-withheld"></a>
+
+## Two questions about the same patients
+
+An analyst counts patients with coronary arteriosclerosis in the synthetic Eunomia cohort. First they ask how many men and women were born in the 1950s and in the 1960s. Then they ask for a single total across those decades for each sex.
+
 <a href="docs/project/README.md#the-two-recorded-queries">
   <picture>
-    <source media="(max-width: 640px)" srcset="docs/readme/decision-totals-mobile.svg">
-    <img src="docs/readme/decision-totals.svg" width="100%" alt="The men’s two published counts add to 45. Only 12 was released for women. Giving their total would expose the suppressed 1960s count, so CountGuard blocks it.">
+    <source media="(max-width: 760px)" srcset="docs/readme/hidden-total-mobile.svg">
+    <img src="docs/readme/hidden-total.svg" width="100%" alt="The first query finds that 12 women with coronary arteriosclerosis were born in the 1950s and withholds the 1960s count. The second asks for the combined total. An analyst could subtract 12 from that total to recover the hidden count, so CountGuard blocks it. For men, both counts are public and CountGuard returns 24 + 21 = 45.">
   </picture>
 </a>
 
-## Why does one total get released and the other withheld?
-
-Both queries count people with coronary arteriosclerosis in the synthetic Eunomia cohort. The first splits each group by birth decade. The second asks for the same people across both decades.
-
-For men, **24 + 21 = 45**. Anyone with the first reply already knows the total. For women, the first reply gives **12** for the 1950s and withholds the 1960s count. Returning the total would let the reader subtract 12 and recover that count.
+For women, **total − 12** would give away how many were born in the 1960s, so CountGuard withholds the total. For men, both decade counts were already public, so CountGuard returns **24 + 21 = 45**.
 
 <details>
 <summary>See the first query, broken down by birth decade</summary>

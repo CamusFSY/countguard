@@ -9,7 +9,7 @@ Why can the console return 45 for men and withhold the total for women? This 12-
 
 [Original MP4](../../demo/assets/console-walkthrough.mp4?raw=1) · [Paper](../../paper/icde/main.pdf) · [Run the console](../../README.md#run-the-console)
 
-The first request releases 24 and 21 for men, which already determine the total of 45. For women, the first request withholds the 1960s count. The second request consults that same release history and withholds the total. [Inspect either result on GitHub](../../README.md#why-does-one-total-get-released-and-the-other-withheld) · [Both recorded replies](../readme/console-record.json)
+For women, the first reply gives 12 for those born in the 1950s and withholds the 1960s count. If the second reply gave a total, subtracting 12 would reveal that missing count. CountGuard blocks the women’s total and returns 45 for men, whose counts of 24 and 21 are already public. [The two queries explained](../../README.md#two-questions-about-the-same-patients) · [Both recorded replies](../readme/console-record.json)
 
 ## The two recorded queries
 

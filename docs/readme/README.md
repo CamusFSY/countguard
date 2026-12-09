@@ -2,6 +2,7 @@
 
 | Graphic | Editable source | Evidence |
 | --- | --- | --- |
+| [Why block the women’s total?](hidden-total.svg) · [Phone layout](hidden-total-mobile.svg) | [Homepage figure script](hidden_total.py) | Two [recorded public replies](console-record.json) on the same synthetic cohort |
 | [Live workbench](../../demo/assets/routine-task.png) | [Running UI](../../demo/web/static/) · [Browser recorder](render.py) | [Public responses, capture sizes and screenshot hashes](console-record.json) |
 | [Decade counts](decision-decades.svg) · [Totals by sex](decision-totals.svg) | [Editable vector drawing script](decision_figure.py) | The two [public replies](console-record.json) contain 24, 21 and 12 in the breakdown and 45 in the totals. |
 | [Console gallery](workbench-views.webp) · [Phone layout](workbench-views-mobile.webp) | [Capture and layout script](workbench_views.py) | [Original panels](../project/README.md#the-workbench-in-three-views) |
@@ -32,6 +33,7 @@ python docs/readme/accuracy.py
 python docs/readme/utility.py
 python docs/readme/overhead.py
 python docs/readme/decision_figure.py
+python docs/readme/hidden_total.py
 ~~~
 
 To export the sharing cover with its embedded fonts at 1,280 × 640, run `python docs/readme/decision_figure.py --cover-png` with Playwright and Chromium installed.
