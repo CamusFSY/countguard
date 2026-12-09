@@ -4,12 +4,11 @@ from math import ceil
 from pathlib import Path
 import re
 
-from web_style import DOT, INK, MUTED, PAPER, RULE, TEAL, svg_type
+from web_style import INK, MUTED, PAPER, RULE, svg_type
 
 HERE = Path(__file__).resolve().parent
 MANUSCRIPT = HERE.parents[1] / "paper/icde/main.tex"
 NAMES = ("CG-public", "CG-standard", "CG-strict")
-COLORS = (MUTED, DOT, TEAL)
 
 
 def reported_medians():
@@ -37,7 +36,7 @@ def draw(values, mobile):
         '<title id="title">Median extra time per query</title>',
         '<desc id="desc">' + ", ".join(f"{name} {value} milliseconds" for name, value in zip(NAMES, values)) + '. One million synthetic people, 281 supported queries out of 300.</desc>',
         svg_type(),
-        f'<style>text{{fill:{INK}}}.value{{fill:{TEAL};font-weight:600;font-size:28px}}'
+        f'<style>text{{fill:{INK}}}.value{{fill:{INK};font-weight:600;font-size:28px}}'
         f'.policy{{font-size:14px}}.tick{{font-size:12px;fill:{MUTED}}}</style>',
         f'<rect width="100%" height="100%" fill="{PAPER}"/>',
         f'<path d="M{margin} {y}H{width-margin}" stroke="{MUTED}" stroke-width="1.4"/>',
@@ -50,7 +49,7 @@ def draw(values, mobile):
             label = f"{limit * i / 20:g}" + (" ms" if i == 20 else "")
             svg.append(f'<text class="tick" text-anchor="middle" x="{x:g}" y="{y+27}">{label}</text>')
 
-    for i, (name, value, color) in enumerate(zip(NAMES, values, COLORS, strict=True)):
+    for i, (name, value) in enumerate(zip(NAMES, values, strict=True)):
         x = position(value)
         # Opposite sides of one shared ruler keep the two nearby medians distinct.
         below = i == 1
@@ -58,14 +57,14 @@ def draw(values, mobile):
         elbow = 141 if below else 66
         value_y, policy_y = (171, 190) if below else (34, 54)
         route = f"M{x:g} {y}V{elbow}H{label_x:g}"
-        svg.append(f'<path d="{route}" fill="none" stroke="{color}" stroke-width="1.5"/>')
+        svg.append(f'<path d="{route}" fill="none" stroke="{MUTED}" stroke-width="1.5"/>')
         if i == 0:
             mark = f'<circle cx="{x:g}" cy="{y}" r="5.8"'
         elif i == 1:
             mark = f'<path d="M{x:g} {y-7}l7 7-7 7-7-7Z"'
         else:
             mark = f'<rect x="{x-5.7:g}" y="{y-5.7}" width="11.4" height="11.4"'
-        svg.append(mark + f' fill="{color}" stroke="{PAPER}" stroke-width="1.5"/>')
+        svg.append(mark + f' fill="{INK}" stroke="{PAPER}" stroke-width="1.5"/>')
         svg.append(f'<text class="value" text-anchor="middle" x="{label_x:g}" y="{value_y}">{value} ms</text>')
         svg.append(f'<text class="policy" text-anchor="middle" x="{label_x:g}" y="{policy_y}">{name}</text>')
     svg.append("</svg>")

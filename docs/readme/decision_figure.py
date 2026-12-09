@@ -1,20 +1,16 @@
-"""Draw two views of the public console replies as editable vector figures."""
+"""Draw the two recorded replies side by side with their public release history."""
 
 import argparse
 from html import escape
 import json
-from math import ceil, log, sqrt
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-from web_style import AMBER, DOT, FAMILY, INK, MUTED, PAPER, RULE, RUST, SAGE, TEAL, svg_type
+from web_style import AMBER, FAMILY, INK, MUTED, PAPER, RULE, RUST, TEAL, WASH, svg_type
 
 HERE = Path(__file__).resolve().parent
-# The top, right and front faces of each decade share one paper hue.
-EARLY = (DOT, TEAL, "#276869")
-LATE = (SAGE, "#447d78", "#538d86")
-GROUPS = ((8507, "Men"), (8532, "Women"))
 DECADES = (1950, 1960)
+GROUPS = ((8507, "Men"), (8532, "Women"))
 
 
 def label(x, y, content, size=16, *, color=INK, weight=400, anchor="start"):
@@ -22,214 +18,175 @@ def label(x, y, content, size=16, *, color=INK, weight=400, anchor="start"):
             f'font-size="{size:g}" font-weight="{weight}" fill="{color}">{escape(str(content))}</text>')
 
 
-def polygon(points, fill, stroke=None):
-    coords = " ".join(f"{x:.2f},{y:.2f}" for x, y in points)
-    edge = f' stroke="{stroke}" stroke-width=".8" stroke-linejoin="round"' if stroke else ""
-    return f'<polygon points="{coords}" fill="{fill}"{edge}/>'
+def rule(x, y, end, color=RULE):
+    return f'<path d="M{x:g} {y:g}H{end:g}" fill="none" stroke="{color}"/>'
 
 
-def surface(cols, rows, width, center):
-    """Return a common oblique projection centered on the printed field."""
-    u = width / (cols + rows)
-    v = u * .46
-    cx, cy = center
-
-    def project(col, row):
-        return (cx + (col - row - (cols - rows) / 2) * u,
-                cy + (col + row - (cols + rows) / 2) * v)
-    return project
+def arrow(x, y, width):
+    return (f'<path d="M{x:g} {y:g}h{width}m-5 -4 5 4-5 4" fill="none" '
+            f'stroke="{MUTED}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-def outline(project, x, y, width, height):
-    return [project(x, y), project(x + width, y), project(x + width, y + height), project(x, y + height)]
-
-
-def raised(top, depth, face, right, front, edge=None):
-    lowered = [(x, y + depth) for x, y in top]
-    return (polygon([top[1], top[2], lowered[2], lowered[1]], right)
-            + polygon([top[2], top[3], lowered[3], lowered[2]], front)
-            + polygon(top, face, edge))
-
-
-def tile_field(count, center, pitch, group, first_decade=None):
-    """One visible tile for each person in a released count."""
-    if count == 0:
-        return '<g class="tile-field" data-count="0"/>'
-    def cost(cols):
-        rows = ceil(count / cols)
-        return abs(log(cols / rows / 1.65)) + 4 * (cols * rows - count) / count
-    cols = min(range(1, min(count, 3 * ceil(sqrt(count))) + 1), key=cost)
-    rows = ceil(count / cols)
-    width = pitch * (cols + rows)
-    project = surface(cols, rows, width, center)
-    faces = [f'<g class="tile-field" data-count="{count}">']
-    for index in sorted(range(count), key=lambda i: i // rows + i % rows):
-        col, row = index // rows, index % rows
-        top = outline(project, col + .055, row + .055, .89, .89)
-        later = first_decade is not None and index >= first_decade
-        if first_decade is not None:
-            shift = 1 if later else -1
-            top = [(x + shift * width * .024, y + shift * width * .013) for x, y in top]
-        decade = group[1] if len(group) == 2 else DECADES[int(later)]
-        ordinal = index - first_decade if later else index
-        key = f"{group[0]}-{decade}-{ordinal}"
-        colors = LATE if decade == DECADES[1] else EARLY
-        faces.append(f'<g class="unit" data-position="{key}">' + raised(top, pitch * .31, *colors) + '</g>')
-    return "".join(faces) + "</g>"
-
-
-def seal(center, width):
-    """A constant redaction symbol. Its geometry has no count input."""
-    project = surface(7, 5, width, center)
-    top = outline(project, 0, 0, 7, 5)
-    edges = raised(top, width * .032, AMBER, "#ae6848", "#c88d69", RUST)
-    hatch = polygon(top, "url(#hatch)")
-    # A single ink band is the print convention for a missing numeric reply.
-    band = polygon(outline(project, 1.25, 2.10, 4.50, .80), RUST)
-    return '<g class="redaction">' + edges + hatch + band + '</g>'
-
-
-def mark(row, center, pitch, stamp_width, first_decade=None):
-    if row["status"] == "released":
-        return tile_field(row["count"], center, pitch, row["group"], first_decade)
-    if row["status"] not in ("suppressed", "blocked") or "count" in row:
-        raise ValueError("A masked public reply must contain only its status and reason.")
-    return seal(center, stamp_width)
-
-
-def group_panel(rows, earlier, sex, name, first_query, x, y, width, mobile):
-    parts = [label(x, y, name, 18, weight=600)]
-    center = x + width / 2
-    pitch = width * (.040 if mobile else .048)
-    stamp_width = width * (.43 if mobile else .46)
-    if first_query:
-        for i, decade in enumerate(DECADES):
-            row = rows[sex, decade]
-            cx = x + width * (.245 if i == 0 else .755)
-            parts.append(mark(row, (cx, y + (57 if mobile else 86)), pitch, stamp_width))
-            value = row.get("count", row["status"].capitalize())
-            color = TEAL if row["status"] == "released" else RUST
-            parts.append(label(cx, y + (119 if mobile else 167), value, 27 if isinstance(value, int) else 20,
-                               color=color, weight=600, anchor="middle"))
-            parts.append(label(cx, y + (140 if mobile else 191), f"{decade}s", 13, color=MUTED, anchor="middle"))
-    else:
-        row = rows[sex,]
-        previous = [earlier[sex, decade] for decade in DECADES]
-        released = row["status"] == "released"
-        split = None
-        if released and all(r["status"] == "released" for r in previous):
-            if sum(r["count"] for r in previous) != row["count"]:
-                raise ValueError("The released total must match its two recorded components.")
-            split = previous[0]["count"]
-        art_width = width * (.56 if mobile else .70)
-        art_center = (x + width * .70, y + 65) if mobile else (center, y + 81)
-        parts.append(mark(row, art_center, pitch, stamp_width, split))
-        if split is not None and not mobile:
-            for j, prior in enumerate(previous):
-                side = -1 if j == 0 else 1
-                lx = center + side * width * .47
-                ly = y + 41
-                end_x = center + side * art_width * .22
-                end_y = art_center[1] + (-13 if j == 0 else 3)
-                anchor = "start" if j == 0 else "end"
-                parts.append(label(lx, ly, f'{prior["group"][1]}s · {prior["count"]}', 13,
-                                   color=MUTED, anchor=anchor))
-                parts.append(f'<path d="M{lx:.1f} {ly+6:.1f}h{(-side)*43}L{end_x:.1f} {end_y:.1f}" fill="none" stroke="{RULE}"/>')
-                parts.append(f'<circle cx="{end_x:.1f}" cy="{end_y:.1f}" r="2.8" fill="{INK}" stroke="{PAPER}"/>')
-        elif not released and not mobile:
-            periods = ", ".join(f'{r["group"][1]}s' for r in previous if r["status"] == "suppressed")
-            lx, ly = center + width * .47, y + 41
-            ex, ey = center + stamp_width * .18, art_center[1] - 8
-            callout = f"{periods} · suppressed" if periods else "Blocked reply"
-            parts.append(label(lx, ly, callout, 13,
-                               color=MUTED, anchor="end"))
-            parts.append(f'<path d="M{lx:.1f} {ly+6:.1f}h-43L{ex:.1f} {ey:.1f}" fill="none" stroke="{RUST}"/>')
-            parts.append(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="2.8" fill="{RUST}" stroke="{PAPER}"/>')
-        value = str(row.get("count", row["status"].capitalize()))
-        text_y = y + (80 if mobile else 199)
-        parts.append(label(x, text_y, value, (46 if released else 32) if mobile else (61 if released else 46),
-                           color=TEAL if released else RUST, weight=600))
-        caption = "Exact total" if released else "No numeric reply"
-        if mobile:
-            if split is not None:
-                caption = f'{split} + {previous[1]["count"]} released'
-            parts.append(label(x, text_y + 23, caption, 13, color=MUTED))
+def dots(x, y, count, group, decade, origins, *, merge=False):
+    """Keep the identity of each public unit when two columns join in the total."""
+    parts = [f'<g class="dot-field" data-count="{count}" aria-hidden="true">']
+    for ordinal in range(count):
+        cx = x + (ordinal // 3) * 5
+        cy = y + (ordinal % 3) * 5
+        key = f"{group}-{decade}-{ordinal}"
+        motion = ""
+        if merge:
+            ox, oy = origins[key]
+            motion = f' data-from="1,0,0,1,{ox-cx:g},{oy-cy:g}"'
         else:
-            parts.append(label(x + (99 if released else 198), text_y - 3, caption, 16, color=MUTED))
+            origins[key] = (cx, cy)
+        parts.append(f'<g class="unit" data-position="{key}"{motion}><circle cx="{cx:g}" cy="{cy:g}" '
+                     f'r="1.85" fill="{TEAL}"/></g>')
+    return "".join(parts) + "</g>"
+
+
+def redaction(x, y):
+    # This mark describes a decision. Its size is independent of the hidden count.
+    return (f'<g class="redaction" aria-hidden="true"><rect x="{x:g}" y="{y:g}" width="30" height="8" '
+            f'fill="{AMBER}" stroke="{RUST}" stroke-width=".7"/><rect x="{x:g}" y="{y:g}" '
+            'width="30" height="8" fill="url(#hatch)"/></g>')
+
+
+def checked_rows(record):
+    first, second = record["requests"]
+    if record["policy"] != "CG-strict" or (first["query"], second["query"]) != (1, 2):
+        raise ValueError("Expected the two recorded CG-strict replies.")
+    by_decade = {tuple(r["group"]): r for r in first["rows"]}
+    by_sex = {tuple(r["group"]): r for r in second["rows"]}
+    cases = []
+    for group, name in GROUPS:
+        earlier = [by_decade[group, decade] for decade in DECADES]
+        total = by_sex[group,]
+        for row in [*earlier, total]:
+            if (row["status"] == "released") != ("count" in row):
+                raise ValueError("Only a released public reply can carry a count.")
+        if total["status"] == "released":
+            if any(r["status"] != "released" for r in earlier) or sum(r["count"] for r in earlier) != total["count"]:
+                raise ValueError("The released total must match the published operands.")
+        elif ([r["status"] for r in earlier] != ["released", "suppressed"] or
+              total["status"] != "blocked" or "would reveal" not in total.get("reason", "")):
+            raise ValueError("Expected one withheld decade count followed by a blocked total.")
+        cases.append((group, name, earlier, total))
+    if [case[3]["status"] for case in cases] != ["released", "blocked"]:
+        raise ValueError("This comparison describes one released total and one blocked total.")
+    return cases
+
+
+def explanation(first, released, earlier, mobile):
+    if first:
+        if released:
+            return ["Both decade counts are public."]
+        return (["The 1960s count is below the release threshold."] if mobile else
+                ["The 1960s count is below", "the release threshold."])
+    if released:
+        return (["Both decade counts were already public."] if mobile else
+                ["Both decade counts", "were already public."])
+    known = earlier[0]["count"]
+    return ([f"Subtracting {known} from the total would reveal", "the withheld 1960s count."] if mobile else
+            [f"Subtracting {known} from the total", "would reveal the 1960s count."])
+
+
+def case_row(case, index, first, mobile, origins):
+    group, name, earlier, total = case
+    released = total["status"] == "released"
+    if mobile:
+        top = 67 + 179 * index
+        a, b, result, right = 19, 121, 244, 365
+        group_y, heading_y, value_y = top + 17, top + 43, top + 84
+        reason_x, reason_y = 19, top + 130
+        dot_y = value_y + 12
+    else:
+        top = 93 + 107 * index
+        a, b, result, right = 146, 300, 489, 650
+        group_y, value_y = top + 48, top + 49
+        reason_x, reason_y = 679, top + 37
+        dot_y = value_y + 15
+
+    parts = [label(19 if mobile else 29, group_y, name, 18 if mobile else 20, weight=600)]
+    if not first:
+        band_top = top + 23 if mobile else top + 7
+        band_height = 89 if mobile else 84
+        fill, edge = (WASH, TEAL) if released else (AMBER, RUST)
+        parts.append(f'<rect x="{result}" y="{band_top}" width="{right-result}" height="{band_height}" fill="{fill}"/>')
+        parts.append(f'<path d="M{result+1} {band_top}v{band_height}" stroke="{edge}" stroke-width="2"/>')
+    rx = result + (11 if mobile else 14)
+    if mobile:
+        for x, heading in [(a, "1950s"), (b, "1960s"), (rx, "Total")]:
+            parts.append(label(x, heading_y, heading, 13, color=MUTED))
+
+    for x, row, decade in zip((a, b), earlier, DECADES, strict=True):
+        if row["status"] == "released":
+            parts.append(label(x, value_y, row["count"], 35 if mobile else 40, weight=600, color=TEAL))
+            if first:
+                parts.append(dots(x + 2, dot_y, row["count"], group, decade, origins))
+        else:
+            parts.append(label(x, value_y-2, "Suppressed", 16 if mobile else 22, weight=600, color=RUST))
+            parts.append(redaction(x, dot_y - 2))
+    if first:
+        parts.append(label(rx, value_y-2, "Not asked", 16 if mobile else 21, color=MUTED))
+    else:
+        parts.append(label(87 if mobile else 239, value_y-5, "+", 21, color=MUTED))
+        parts.append(arrow(219 if mobile else 445, value_y-11, 16 if mobile else 25))
+        if released:
+            parts.append(label(rx, value_y, total["count"], 38 if mobile else 43, weight=600, color=TEAL))
+            parts.append(label(rx+(54 if mobile else 68), value_y-4, "Released",
+                               12 if mobile else 15, weight=600, color=TEAL))
+            dot_x = rx + 2
+            for decade, row in zip(DECADES, earlier, strict=True):
+                count = row["count"]
+                parts.append(dots(dot_x, dot_y, count, group, decade, origins, merge=True))
+                dot_x += ((count + 2) // 3) * 5 + 3
+        else:
+            parts.append(label(rx, value_y-1, "Blocked", 24 if mobile else 33, weight=600, color=RUST))
+            parts.append(label(rx, dot_y+8, "No count returned", 12 if mobile else 14, color=RUST))
+    for i, line in enumerate(explanation(first, released, earlier, mobile)):
+        parts.append(label(reason_x, reason_y+20*i, line, 15 if mobile else 16, color=INK))
     return parts
 
 
-def draw(request, earlier, mobile):
-    first = request["query"] == 1
-    rows = {tuple(row["group"]): row for row in request["rows"]}
-    width = 384 if mobile else 960
-    height = 476 if mobile else 365
-    inset = 18 if mobile else 34
-    title = "Counts by birth decade" if first else "Totals by sex"
-    description = ("The men's decade counts are 24 and 21. The women's counts are 12 and suppressed."
-                   if first else "The men's total is 45. The women's total is blocked.")
-    pieces = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        f'<title id="title">Q{request["query"]}. {title}</title>',
-        f'<desc id="desc">{description} Each teal tile represents one person in a released count. Hatching encodes a withheld reply and has no numerical scale.</desc>',
-        svg_type(),
-        '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(29)"><path d="M0 0V7" stroke="#ae6848" stroke-width="1.45"/></pattern></defs>',
-        f'<rect width="{width}" height="{height}" fill="{PAPER}"/>',
-        label(inset, 37 if mobile else 46, f'Q{request["query"]}', 15, color=MUTED),
-        label(inset + (38 if mobile else 51), 38 if mobile else 48, title, 22 if mobile else 28, weight=600),
-    ]
+def draw(cases, first, mobile, origins):
+    width, height = (384, 476) if mobile else (960, 365)
+    title = "Counts by birth decade" if first else "One total is already known"
+    men, women = cases
+    details = (f"The first query releases {men[2][0]['count']} and {men[2][1]['count']} for men. "
+               f"For women it releases {women[2][0]['count']} and suppresses the 1960s count.")
+    if not first:
+        details += f" The men's total of {men[3]['count']} adds two published counts. The women's total would expose the withheld count."
+    margin = 19 if mobile else 29
+    pieces = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+              f'<title id="title">{title}</title><desc id="desc">{details}</desc>', svg_type(),
+              f'<defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="{RUST}" stroke-width="1"/></pattern></defs>',
+              f'<rect width="{width}" height="{height}" fill="{PAPER}"/>',
+              label(margin, 32 if mobile else 36, title, 24 if mobile else 29, weight=600)]
+    if mobile and not first:
+        pieces.extend([label(19, 54, "Earlier reply", 13, color=MUTED),
+                       arrow(203, 49, 22), label(255, 54, "New query", 13, color=MUTED)])
     if not mobile:
-        pieces.append(label(width - inset, 45, "Eunomia  /  CG-strict", 14, color=MUTED, anchor="end"))
-    head_rule = 55 if mobile else 68
-    pieces.append(f'<path d="M{inset} {head_rule}H{width-inset}" stroke="{RULE}"/>')
-    for i, (sex, name) in enumerate(GROUPS):
-        if mobile:
-            x, y = inset, 83 + i * 172
-            if i:
-                pieces.append(f'<path d="M{inset} {y-22}H{width-inset}" stroke="{RULE}"/>')
-            panel_width = width - 2 * inset
-        else:
-            x, y, panel_width = inset + 480 * i, 103, 410
-        pieces.extend(group_panel(rows, earlier, sex, name, first, x, y, panel_width, mobile))
-    if not mobile:
-        pieces.append(f'<path d="M475 90V311" stroke="{RULE}"/>')
-    legend_y = height - (43 if mobile else 23)
-    pieces.append(f'<path d="M{inset} {legend_y-20}H{width-inset}" stroke="{RULE}"/>')
-    pieces.append(f'<rect x="{inset}" y="{legend_y-9}" width="10" height="10" fill="{DOT}"/>')
-    pieces.append(label(inset + 18, legend_y, "One tile = one person counted", 14 if mobile else 13, color=MUTED))
-    hatch_x = inset if mobile else 364
-    hatch_y = legend_y + (23 if mobile else 0)
-    pieces.append(f'<rect x="{hatch_x}" y="{hatch_y-9}" width="13" height="10" fill="{AMBER}" stroke="{RUST}"/><rect x="{hatch_x}" y="{hatch_y-9}" width="13" height="10" fill="url(#hatch)"/>')
-    pieces.append(label(hatch_x + 21, hatch_y, "Hatching = value withheld", 14 if mobile else 13, color=MUTED))
-    pieces.append("</svg>")
-    stage = "decades" if first else "totals"
+        if not first:
+            pieces.extend([label(146, 58, "Earlier reply", 13, color=MUTED),
+                           label(503, 58, "New query", 13, color=MUTED)])
+        pieces.append(label(width-margin, 35, "Eunomia  /  CG-strict", 14, color=MUTED, anchor="end"))
+        for x, value in [(29, "Group"), (146, "Born in the 1950s"), (300, "Born in the 1960s"),
+                         (503, "Total"), (679, "Why")]:
+            pieces.append(label(x, 78, value, 14, color=MUTED, weight=600))
+    for y in ((61, 232, 415) if mobile else (88, 196, 303)):
+        pieces.append(rule(margin, y, width-margin))
+    for i, case in enumerate(cases):
+        pieces.extend(case_row(case, i, first, mobile, origins))
+    legend_y = 440 if mobile else 338
+    pieces.extend([f'<circle cx="{margin+2}" cy="{legend_y-4}" r="2" fill="{TEAL}"/>',
+                   label(margin+12, legend_y, "One dot = one person counted", 13, color=MUTED)])
+    key_x = margin if mobile else 400
+    key_y = legend_y+22 if mobile else legend_y
+    pieces.extend([redaction(key_x,key_y-8),label(key_x+39,key_y,"Suppressed = count withheld",13,color=MUTED),'</svg>'])
+    basename = "decision-decades" if first else "decision-totals"
     device = "-mobile" if mobile else ""
-    (HERE / f"decision-{stage}{device}.svg").write_text("\n".join(pieces) + "\n", encoding="utf-8")
-
-
-def add_motion_coordinates(mobile):
-    """Map positions in the two count drawings for the project page's optional transition."""
-    svg_ns = "http://www.w3.org/2000/svg"
-    device = "-mobile" if mobile else ""
-    first = ET.parse(HERE / f"decision-decades{device}.svg")
-    path = HERE / f"decision-totals{device}.svg"
-    last = ET.parse(path)
-
-    def tile_geometry(tile):
-        face = tile.findall(f"{{{svg_ns}}}polygon")[-1]
-        points = [tuple(map(float, p.split(","))) for p in face.get("points").split()]
-        x, y = points[0]
-        return x, y, max(px for px, _ in points) - min(px for px, _ in points)
-
-    tiles = './/*[@data-position]'
-    origins = {node.get("data-position"): tile_geometry(node) for node in first.findall(tiles)}
-    for node in last.findall(tiles):
-        ox, oy, size = origins[node.get("data-position")]
-        x, y, target_size = tile_geometry(node)
-        scale = size / target_size
-        node.set("data-from", f"{scale:.6f},0,0,{scale:.6f},{ox-scale*x:.4f},{oy-scale*y:.4f}")
-    ET.register_namespace("", svg_ns)
-    path.write_text(ET.tostring(last.getroot(), encoding="unicode") + "\n", encoding="utf-8")
+    (HERE / f"{basename}{device}.svg").write_text("\n".join(pieces)+"\n", encoding="utf-8")
 
 
 def sharing_cover():
@@ -269,15 +226,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cover-png", action="store_true", help="also export the sharing cover in Chromium")
     args = parser.parse_args()
-    record = json.loads((HERE / "console-record.json").read_text(encoding="utf-8"))
-    if record["policy"] != "CG-strict" or [r["query"] for r in record["requests"]] != [1, 2]:
-        raise ValueError("Expected the two published CG-strict requests.")
-    earlier = {tuple(row["group"]): row for row in record["requests"][0]["rows"]}
-    for request in record["requests"]:
-        for mobile in (False, True):
-            draw(request, earlier, mobile)
+    cases = checked_rows(json.loads((HERE / "console-record.json").read_text(encoding="utf-8")))
     for mobile in (False, True):
-        add_motion_coordinates(mobile)
+        origins = {}
+        draw(cases, True, mobile, origins)
+        draw(cases, False, mobile, origins)
+    ET.register_namespace("", "http://www.w3.org/2000/svg")
     sharing_cover()
     if args.cover_png:
         render_sharing_png()

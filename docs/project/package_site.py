@@ -8,6 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 PROJECT = Path(__file__).resolve().parent
 LINKED_FILES = {
+    "../../demo/web/static/palette.css": "assets/palette.css",
     "../../demo/assets/console-walkthrough.mp4": "assets/console-walkthrough.mp4",
     "../../paper/icde/main.pdf": "assets/countguard-paper.pdf",
     "../readme/decision-decades.svg": "assets/decision-decades.svg",
@@ -23,7 +24,7 @@ LINKED_FILES = {
     "../readme/overhead-mobile.svg": "assets/overhead-mobile.svg",
 }
 VISUALS = (
-    "social-preview.png", "assets/matrix-detail.png", "assets/matrix-desktop.png",
+    "social-preview.png", "assets/matrix-geometry.css", "assets/matrix-detail.png", "assets/matrix-desktop.png",
     "assets/workbench-poster.jpg", "assets/view-cell.webp", "assets/view-audit.webp",
     "assets/type/countguard-400.woff", "assets/type/countguard-600.woff",
 )

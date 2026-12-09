@@ -1,19 +1,21 @@
 # CountGuard
 
-CountGuard checks the counts returned to analysts and AI agents against a dataset’s release history. A new total can reveal a value withheld in an earlier table.
+CountGuard checks each new SQL count against what the same dataset has already released. If a total would let an analyst or AI agent recover a hidden diagnosis count, CountGuard withholds it.
 
 [12-second demo](docs/project/README.md) · [Four-page paper](paper/icde/main.pdf) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
 
 <a href="docs/project/README.md#the-two-recorded-queries">
   <picture>
     <source media="(max-width: 640px)" srcset="docs/readme/decision-totals-mobile.svg">
-    <img src="docs/readme/decision-totals.svg" width="100%" alt="The public reply to Q2. The men’s two released counts, 24 and 21, form 45 teal tiles. The women’s total is blocked and appears as a hatched mark with no numeric value.">
+    <img src="docs/readme/decision-totals.svg" width="100%" alt="The men’s two published counts add to 45. Only 12 was released for women. Giving their total would expose the suppressed 1960s count, so CountGuard blocks it.">
   </picture>
 </a>
 
 ## Why does one total get released and the other withheld?
 
-The first query counts people with coronary arteriosclerosis by sex and birth decade in the synthetic Eunomia cohort. The second asks for totals by sex. Each tile in the illustration represents one person in a released count. The two shades trace the counts from the earlier decades. The hatched symbol stands for a withheld value.
+Both queries count people with coronary arteriosclerosis in the synthetic Eunomia cohort. The first splits each group by birth decade. The second asks for the same people across both decades.
+
+For men, **24 + 21 = 45**. Anyone with the first reply already knows the total. For women, the first reply gives **12** for the 1950s and withholds the 1960s count. Returning the total would let the reader subtract 12 and recover that count.
 
 <details>
 <summary>See the first query, broken down by birth decade</summary>
@@ -68,11 +70,11 @@ With primary small-cell rules, at least one withheld count could be inferred in 
   </picture>
 </a>
 
-The session marks are grouped by outcome. The notebook adds the two diagnosis cohorts and checks the separate routine-workload shares against Table I. [Read the notebook](examples/results.ipynb) · [Run in Colab](https://colab.research.google.com/github/CamusFSY/countguard/blob/main/examples/results.ipynb) · [Session data](data/results/r16_deepseek_agent_summary.csv) · [Table I data](paper/icde/selected/table1-data.csv)
+The left scale counts sessions. The right scale shows a percentage of publishable cells. The notebook recomputes both measures from the archived results. [Read the notebook](examples/results.ipynb) · [Run in Colab](https://colab.research.google.com/github/CamusFSY/countguard/blob/main/examples/results.ipynb) · [Session data](data/results/r16_deepseek_agent_summary.csv) · [Table I data](paper/icde/selected/table1-data.csv)
 
 ### Could the agent predict a diagnosis?
 
-Circles show balanced accuracy for ulcerative colitis and diamonds for epilepsy. The whiskers span 95% bootstrap confidence intervals. All six estimates share one scale, with chance marked at 0.50.
+Under CG-strict, balanced accuracy was 0.490 for ulcerative colitis and 0.488 for epilepsy. Both 95% bootstrap intervals include chance (0.50). Circles and diamonds identify the two diagnoses.
 
 <a href="paper/icde/selected/fig3.pdf">
   <picture>
@@ -111,6 +113,8 @@ Both panels use the 5,487 publishable cells in the routine workload as their den
 </details>
 
 ### How much time did checking add?
+
+Median overhead rose from **54 ms** under CG-public to **60 ms** under CG-standard and **91 ms** under CG-strict.
 
 <a href="paper/icde/main.pdf#page=4">
   <picture>

@@ -11,10 +11,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="CountGuard — disclosure control for aggregate SQL">
   <meta property="og:description" content="Watch a 12-second walkthrough of two real aggregate queries on synthetic health data.">
+  <link rel="stylesheet" href="../../demo/web/static/palette.css">
+  <link rel="stylesheet" href="assets/matrix-geometry.css">
   <style>
     @font-face { font-family:"CountGuard Sans"; src:url("assets/type/countguard-400.woff") format("woff"); font-weight:400; font-display:swap; }
     @font-face { font-family:"CountGuard Sans"; src:url("assets/type/countguard-600.woff") format("woff"); font-weight:600; font-display:swap; }
-    :root { color-scheme:light; --ink:#17232a; --muted:#4c585e; --line:#9eb6b1; --link:#185a5a; --paper:#fff; --accent:#185a5a; --on-accent:#fff; }
+    :root { color-scheme:light; --ink:var(--cg-ink); --muted:var(--cg-muted); --line:var(--cg-rule); --link:var(--cg-teal); --paper:var(--cg-paper); --accent:var(--cg-teal); --on-accent:var(--cg-paper); }
     * { box-sizing:border-box; }
     body { margin:0; font:16px/1.55 "CountGuard Sans",Arial,sans-serif; font-variant-numeric:tabular-nums; background:var(--paper); color:var(--ink); }
     main { max-width:76rem; margin:0 auto; padding:clamp(1.4rem,5.4vw,5.1rem) clamp(1.05rem,4.5vw,4rem) 2.2rem; }
@@ -37,11 +39,9 @@
     .poster,.poster picture,.poster img { display:block; width:100%; }
     .poster { position:relative; }
     .poster img { height:auto; }
-    /* Cell bounds in the two original console captures. */
-    .cell-link { position:absolute; left:65.90%; width:30.87%; height:20.52%; }
-    .men { top:44.16%; }
-    .women { top:64.68%; }
-    .cell-link:is(:hover,:focus-visible) { outline:2px solid #a5dcd0; outline-offset:-3px; background:rgb(191 231 220 / 12%); }
+    .cell-link { position:absolute; }
+    .cell-link:is(:hover,:focus-visible) { outline:2px solid var(--cg-teal); outline-offset:-3px; }
+    .cell-link.women:is(:hover,:focus-visible) { outline-color:var(--cg-rust); }
     video { display:block; width:100%; height:auto; background:var(--ink); aspect-ratio:1184 / 752; border:1px solid var(--line); }
     figcaption { color:var(--muted); margin-top:.5rem; font-size:.88rem; }
     #restore { background:transparent; color:var(--link); font:inherit; text-decoration:underline; text-underline-offset:.18em; border:0; padding:.35rem 0; cursor:pointer; }
@@ -101,11 +101,6 @@
       .records details + details { border-top:0; }
       .reply-heading { margin-bottom:.55rem; }
     }
-    @media(max-width:600px) {
-      .cell-link { left:67.86%; width:29.15%; height:19.96%; }
-      .men { top:43.88%; }
-      .women { top:63.84%; }
-    }
     @media(prefers-color-scheme:dark) {
       :root { color-scheme:dark; --paper:#142324; --ink:#eff5f2; --muted:#c0ceca; --line:#637e79; --link:#a9dad1; --accent:#a9dad1; --on-accent:#102d2c; }
     }
@@ -119,7 +114,7 @@
       <p class="subject">Disclosure control for aggregate SQL</p>
     </div>
     <div>
-      <p class="body">A new total can reveal a count withheld in an earlier table. CountGuard checks each query against what the same dataset has already released to analysts and AI agents.</p>
+      <p class="body">CountGuard checks each new SQL count against earlier releases. If a total would expose a hidden diagnosis count, the analyst or AI agent receives a withheld reply.</p>
       <nav class="actions" aria-label="Project resources">
         <a id="play" href="../../demo/assets/console-walkthrough.mp4">Watch demo · 12 s</a>
         <span class="document-links"><a href="../../paper/icde/main.pdf" type="application/pdf" aria-label="Paper (PDF, four pages)">Paper</a>
@@ -130,7 +125,7 @@
   <section class="query-study" id="release-history" aria-labelledby="query-title">
     <fieldset class="query-steps">
       <legend class="sr-only">Choose the recorded query</legend>
-      <h2 id="query-title">Why release one total and withhold the other?</h2>
+      <h2 id="query-title">Can the second query reveal a hidden count?</h2>
       <input class="sr-only" type="radio" name="query" id="step-decades" aria-controls="frame-decades">
       <label for="step-decades">Q1 · By decade</label>
       <input class="sr-only" type="radio" name="query" id="step-totals" aria-controls="frame-totals" checked>
@@ -145,12 +140,12 @@
         <div class="query-frame" id="frame-totals">
           <picture>
             <source media="(max-width:640px)" srcset="../readme/decision-totals-mobile.svg" width="384" height="476">
-            <img src="../readme/decision-totals.svg" width="960" height="365" alt="Q2 combines decades. The 24 and 21 form a released total of 45 for men. The women’s total is marked blocked and has no numeric reply.">
+            <img src="../readme/decision-totals.svg" width="960" height="365" alt="The men’s published counts of 24 and 21 already give 45. Only 12 was published for women. The total would reveal the suppressed 1960s count and is blocked.">
           </picture>
         </div>
       </div>
     </fieldset>
-    <p class="figure-note">Both queries count coronary arteriosclerosis in the synthetic Eunomia cohort. Switch queries to follow the same two groups. <a href="../readme/console-record.json">Recorded replies</a></p>
+    <p class="figure-note">The first query counts people with coronary arteriosclerosis by birth decade. The second asks for totals across the same two decades in the synthetic Eunomia cohort. <a href="../readme/console-record.json">Recorded replies</a></p>
   </section>
   <div class="project" id="recorded-console">
     <div>
@@ -161,8 +156,8 @@
       <div class="media" id="demo">
         <div id="poster" class="poster">
           <picture>
-            <source media="(max-width:600px)" srcset="assets/matrix-detail.png" width="716" height="608">
-            <img src="assets/matrix-desktop.png" width="1614" height="730" alt="The recorded console matrix shows 24, 21 and 45 for men. For women it shows 12, a suppressed count and a blocked total.">
+            <source media="(max-width:600px)" srcset="assets/matrix-detail.png">
+            <img src="assets/matrix-desktop.png" alt="The recorded console matrix shows 24, 21 and 45 for men. For women it shows 12, a suppressed count and a blocked total.">
           </picture>
           <a class="cell-link men" href="#released-reply" aria-label="Inspect the released men’s total of 45"></a>
           <a class="cell-link women" href="#blocked-reply" aria-label="Inspect the blocked women’s total"></a>
@@ -196,7 +191,7 @@
       </details>
       <details id="blocked-reply">
         <summary>Women’s total · Blocked</summary>
-        <p>The earlier reply withheld the 1960s count. The 363 people in this reply form the public group. The diagnosis count is withheld.</p>
+        <p>The first reply released 12 for the 1950s. Subtracting 12 from the total would reveal the 1960s count. The 363 in the public response describes the size of the group.</p>
         <pre><code>{
   "group": [8532],
   "status": "blocked",
@@ -213,12 +208,12 @@
     <div class="console-views">
       <figure>
         <h3>The researcher’s explanation</h3>
-        <a href="assets/view-cell.webp"><img width="764" height="290" loading="lazy" src="assets/view-cell.webp" alt="The selected Q2 cell explains that returning the total would reveal the withheld count for the 1960s."></a>
+        <a href="assets/view-cell.webp"><img width="764" height="326" loading="lazy" src="assets/view-cell.webp" alt="The selected Q2 cell explains that returning the total would reveal the withheld count for the 1960s."></a>
         <figcaption>Selecting the cell in the matrix opens the reason returned to the researcher.</figcaption>
       </figure>
       <figure>
         <h3>The checker’s record</h3>
-        <a href="assets/view-audit.webp"><img width="764" height="242" loading="lazy" src="assets/view-audit.webp" alt="Q2 audit table. The men’s total was released exactly and the women’s total was blocked. The underlying counts are hidden."></a>
+        <a href="assets/view-audit.webp"><img width="764" height="246" loading="lazy" src="assets/view-audit.webp" alt="Q2 audit table. The men’s total was released exactly and the women’s total was blocked. The underlying counts are hidden."></a>
         <figcaption>The same request in the checker log, with underlying counts hidden.</figcaption>
       </figure>
     </div>
@@ -235,12 +230,12 @@
           <img src="../readme/policy-results.png" width="1700" height="510" alt="Under primary rules, CG-standard and CG-strict, a withheld count was derivable in 108, 0 and 0 of 140 fresh agent sessions. On the routine workload, 100.0%, 70.9% and 69.5% of publishable cells were returned exactly. Open the notebook to recompute the results.">
         </picture>
       </a>
-      <figcaption>Each mark is one fresh agent session, grouped by outcome. In the separate routine study, 50 sessions shared one release history. <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/data/results/r16_deepseek_agent_summary.csv">Session data</a> · <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/paper/icde/selected/table1-data.csv">Table I data</a></figcaption>
+      <figcaption>A hidden count was inferable in 108 of 140 sessions under primary rules and in 0 of 140 under each CountGuard policy tested here. In the separate routine study, CG-strict returned 69.5% of publishable cells exactly. <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/data/results/r16_deepseek_agent_summary.csv">Session data</a> · <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/paper/icde/selected/table1-data.csv">Table I data</a></figcaption>
     </figure>
     <figure class="study-figure">
       <figcaption>
         <h3>Could the agent predict a diagnosis?</h3>
-        Circles mark colitis and diamonds mark epilepsy. Whiskers show 95% bootstrap intervals for balanced accuracy. All estimates share the same scale.
+        Under CG-strict, both 95% bootstrap intervals include chance (0.50). The circles show colitis and the diamonds show epilepsy.
         <br><a href="../../paper/icde/main.pdf#page=3">Figure 3B in the paper</a>
       </figcaption>
       <a class="visual" href="../../paper/icde/main.pdf#page=3">
@@ -253,7 +248,7 @@
     <figure class="study-figure">
       <figcaption>
         <h3>How much time did checking add?</h3>
-        The benchmark used one million synthetic people with independent uniform attributes. It reports the median over the 281 of 300 queries supported by the grammar.
+        Median overhead was 54, 60 and 91 ms across the three policies. The benchmark covered 281 supported queries on one million synthetic people.
         <br><a href="../../paper/icde/main.pdf#page=4">Benchmark description, p. 4</a>
       </figcaption>
       <a class="visual" href="../../paper/icde/main.pdf#page=4">
@@ -294,8 +289,8 @@
       const units = drawing?.querySelectorAll('[data-from]');
       if (!units?.length || !units[0].animate) { clearMotion(); return; }
       drawing.style.width = drawing.style.height = '100%';
-      const animations = Array.from(units, tile => tile.animate(
-        [{transform:'matrix(' + tile.getAttribute('data-from') + ')'}, {transform:'none'}],
+      const animations = Array.from(units, dot => dot.animate(
+        [{transform:'matrix(' + dot.getAttribute('data-from') + ')'}, {transform:'none'}],
         {duration:700, easing:'cubic-bezier(.35,0,.18,1)', fill:'both'}
       ));
       layer.style.visibility = 'visible';

@@ -8,7 +8,7 @@ import shutil
 
 from PIL import Image, ImageDraw, ImageFont
 
-from web_style import FONT_SOURCE, PAPER, RULE, TEAL
+from web_style import FONT_SOURCE, INK, PAPER, RULE
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -80,7 +80,7 @@ def compose(panels, mobile):
         pen.line((margin, left_height, width - margin, left_height), fill=RULE, width=2)
     else:
         pen.line((left, margin, left, height - margin), fill=RULE, width=2)
-    pen.text((margin, margin), "Researcher view", font=title, fill=TEAL, anchor="lt")
+    pen.text((margin, margin), "Researcher view", font=title, fill=INK, anchor="lt")
     # Vertically center the matrix within its own panel below the heading.
     y_matrix = margin + section_heading + (panel_height - left_height) // 2
     art.paste(matrix, (margin, y_matrix))
@@ -88,7 +88,7 @@ def compose(panels, mobile):
     x = margin if mobile else left + margin
     y = left_height + margin if mobile else margin + (height - right_height) // 2
     for label, panel in (("Selected cell", cell), ("Checker log", audit)):
-        pen.text((x, y), label, font=title, fill=TEAL, anchor="lt")
+        pen.text((x, y), label, font=title, fill=INK, anchor="lt")
         y += section_heading
         art.paste(panel, (x, y))
         pen.rectangle((x - 1, y - 1, x + panel.width, y + panel.height), outline=RULE, width=1)

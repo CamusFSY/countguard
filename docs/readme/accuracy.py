@@ -7,7 +7,7 @@ from pathlib import Path
 from matplotlib.figure import Figure
 from PIL import Image
 
-from web_style import INK, MUTED, PAPER, RULE, TEAL, WASH, plot_font
+from web_style import INK, MUTED, PAPER, RULE, WASH, plot_font
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "data/results/r16_deepseek_agent_summary.csv"
@@ -31,7 +31,7 @@ def render(data, mobile):
         sample_sizes[code], = {int(data[key, code]["n"]) for key, _ in POLICIES}
     x0, x1 = (88, 249) if mobile else (315, 660)
     x_mid = (x0 + x1) / 2
-    text(inset, 24, "Diagnosis prediction", 26, emphasis=True)
+    text(inset, 24, "Diagnosis prediction", 25, emphasis=True)
     text(inset, 48, f'{sample_sizes["uc"]} colitis and {sample_sizes["epilepsy"]} epilepsy sessions per policy',
          13, color=MUTED)
     top, bottom = (94, 445) if mobile else (92, 265)
@@ -64,15 +64,15 @@ def render(data, mobile):
             text(inset if mobile else 157, y, disease, 14, color=MUTED)
             ax.hlines(y, x0, x1, color=WASH, lw=.6, zorder=0)
             xp, xl, xh = [x0 + a*(x1-x0) for a in (score, low, high)]
-            ax.hlines(y, xl, xh, color=TEAL, lw=1.9)
-            ax.vlines((xl, xh), y-3.5, y+3.5, color=TEAL, lw=1.1)
-            ax.plot(xp, y, marker=shape, ms=5.5, mec=TEAL, mew=1.3,
-                    mfc=TEAL if code=="uc" else PAPER, zorder=3)
+            ax.hlines(y, xl, xh, color=INK, lw=1.9)
+            ax.vlines((xl, xh), y-3.5, y+3.5, color=INK, lw=1.1)
+            ax.plot(xp, y, marker=shape, ms=5.5, mec=INK, mew=1.3,
+                    mfc=INK if code=="uc" else PAPER, zorder=3)
             if mobile:
-                text(width-inset, y-5, f"{score:.3f}", 18, align="right", emphasis=True, color=TEAL)
+                text(width-inset, y-5, f"{score:.3f}", 18, align="right", emphasis=True, color=INK)
                 text(width-inset, y+10, f"[{low:.3f}, {high:.3f}]", 12.5, align="right", color=MUTED)
             else:
-                text(754, y, f"{score:.3f}", 21, align="right", emphasis=True, color=TEAL)
+                text(754, y, f"{score:.3f}", 21, align="right", emphasis=True, color=INK)
                 text(width-inset, y, f"[{low:.3f}, {high:.3f}]", 14, align="right")
     ax.hlines(bottom+4, x0, x1, color=RULE, lw=.75)
     for v in (0, .5, 1):
