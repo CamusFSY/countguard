@@ -137,7 +137,7 @@
       <p class="body">CountGuard checks each new SQL count against earlier releases. If a total would expose a hidden diagnosis count, the analyst or AI agent receives a withheld reply.</p>
       <nav class="actions" aria-label="Project resources">
         <a id="play" href="../../demo/assets/console-walkthrough.mp4">Watch demo · 12 s</a>
-        <a href="#five-scenarios">Five demo scenarios</a>
+        <a href="tour.html">Five step-by-step demos</a>
         <span class="document-links"><a href="../../paper/icde/main.pdf" type="application/pdf" aria-label="Paper (PDF, four pages)">Paper</a>
           <a href="https://github.com/CamusFSY/countguard">Code</a></span>
       </nav>
@@ -185,9 +185,9 @@
   <section class="tour" id="five-scenarios" aria-labelledby="tour-title">
     <div class="reply-heading">
       <h2 id="tour-title">Five scenarios in the paper</h2>
-      <nav aria-label="Illustrated tour on GitHub">
-        <a href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md">Full guide</a> ·
-        <a href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.zh-CN.md" lang="zh-CN">中文导览</a>
+      <nav aria-label="Step-by-step tour languages">
+        <a href="tour.html">Step through the examples</a> ·
+        <a href="tour.zh-CN.html" lang="zh-CN">中文逐步演示</a>
       </nav>
     </div>
     <p>S1–S5 appear in the <a href="https://github.com/CamusFSY/countguard/blob/main/paper/video/README.md">research film</a>. You can also run the routine analysis and the output check in the current workbench.</p>
@@ -195,7 +195,7 @@
       <summary>S1 · Can individually publishable counts reveal a diagnosis together?</summary>
       <figure>
         <figcaption>In five recorded query histories, checking only the size of each count allowed a diagnosis to be inferred in all five. CG-public and CG-strict each blocked the revealing combination in every history.
-          <small>Attacks · Research-console recording, 2:40–2:46</small></figcaption>
+          <small>Attacks · Research-console recording, 2:40–2:46 · <a href="tour.html#s1">Follow this example</a></small></figcaption>
         <img width="413" src="assets/scenario-comparison.webp" alt="Original policy results. Primary Rules 5 of 5, CG-public 0 of 5, CG-strict 0 of 5.">
       </figure>
     </details>
@@ -203,7 +203,7 @@
       <summary>S2 · Does a refusal support the agent’s “yes”?</summary>
       <figure>
         <figcaption>The agent cited a blocked reply as evidence that a patient had colitis. Removing the diagnosis and replaying the same queries left five of six replies unchanged, including every block.
-          <small>Agent · Research-console recording, 2:09–2:40</small></figcaption>
+          <small>Agent · Research-console recording, 2:09–2:40 · <a href="tour.html#s2">Follow this example</a></small></figcaption>
         <img width="320" src="assets/scenario-replay.webp" alt="Replay panel showing that five of six answers and every block remained the same.">
       </figure>
     </details>
@@ -211,7 +211,7 @@
       <summary>S3 · Why suppress a small count and block a larger total?</summary>
       <figure>
         <figcaption>Fewer than 10 women born in the 1960s had the diagnosis. The two-decade total was at least 12. Publishing it would reveal the protected count because the analyst could subtract the 12 already released for the 1950s.
-          <small>Routine Task · Current workbench view. Research film, 2:46–2:50</small></figcaption>
+          <small>Routine Task · Current workbench view. Research film, 2:46–2:50 · <a href="tour.html#s3">Follow this example</a></small></figcaption>
         <img width="382" src="assets/view-matrix.webp" alt="The women’s row shows 12, Suppressed and Blocked. The men’s two public counts add to 45.">
       </figure>
     </details>
@@ -219,7 +219,7 @@
       <summary>S4 · What happens when a visitor makes a prediction?</summary>
       <figure>
         <figcaption>The visitor chose “He Has It” from the public replies. The console scored that prediction against the synthetic record. In the filmed round the visitor had seen a block and guessed wrong.
-          <small>Beat the Guard · Research-console recording, 2:50–2:53</small></figcaption>
+          <small>Beat the Guard · Research-console recording, 2:50–2:53 · <a href="tour.html#s4">Follow this example</a></small></figcaption>
         <img width="320" src="assets/scenario-guess.webp" alt="Original prediction panel showing a positive guess scored wrong.">
       </figure>
     </details>
@@ -227,7 +227,7 @@
       <summary>S5 · How can the trusted checker verify a decision?</summary>
       <figure>
         <figcaption>The log ties each public result to its rule. Here the men’s total was released exactly and the women’s total was blocked to protect an earlier cell. Inside the trusted environment, the checker can also inspect the underlying count.
-          <small>Output Check · Current workbench view. Research film, 2:53–2:58</small></figcaption>
+          <small>Output Check · Current workbench view. Research film, 2:53–2:58 · <a href="tour.html#s5">Follow this example</a></small></figcaption>
         <img width="480" src="assets/view-audit.webp" alt="Checker log showing the separate rule and decision for each total.">
       </figure>
     </details>

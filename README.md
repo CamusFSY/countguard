@@ -19,7 +19,7 @@ Suppose the members of a small group are known. Publishing that every member has
 
 For women born in the 1960s, **Suppressed** means the case count fell below 10. The women’s total is already at least 12. It is **Blocked** because **total − 12** would disclose that earlier count. The same rules release the men’s **24 + 21 = 45** because both counts are already public.
 
-This routine task is **S3** in the paper. The illustrated tour also covers policy comparisons, an agent replay, a prediction game, and the trusted checker. [Five-scenario guide](docs/project/scenarios.md) · [五个场景的中文导览](docs/project/scenarios.zh-CN.md)
+This example is **S3** in the paper. [Walk through all five examples](#walk-through-all-five-demos) · [五个场景的中文讲解](docs/project/scenarios.zh-CN.md)
 
 <details>
 <summary>See the first query, broken down by birth decade</summary>
@@ -62,6 +62,74 @@ The earlier reply withheld the count for the 1960s. Publishing the total would r
 </details>
 
 [Full workbench](demo/assets/routine-task.png?v=workbench) · [Both recorded replies](docs/readme/console-record.json) · [Full-size console views](docs/project/README.md#the-workbench-in-three-views)
+
+<!-- five-demos -->
+
+## Walk through all five demos
+
+Open a question for a three-step example. Each guide also includes the source screen and film time. [English guide](docs/project/scenarios.md) · [中文逐步讲解](docs/project/scenarios.zh-CN.md)
+
+<details>
+<summary><strong>S1 · Attacks</strong> — Can two large counts give someone away?</summary>
+
+<picture>
+  <source media="(max-width:760px)" srcset="docs/project/assets/walkthroughs/s1-en-phone.webp">
+  <img src="docs/project/assets/walkthroughs/s1-en-wide.webp" width="100%" alt="Can two large counts give someone away? 10 or more · 5 of 5 · 0 of 5 If you know who is in each report, the change in counts can tell you about the few people who differ. Each score covers five sets of queries.">
+</picture>
+
+[Read the three steps and see the source screen](docs/project/scenarios.md#s1-attacks)
+
+</details>
+
+<details>
+<summary><strong>S2 · Agent</strong> — The agent says “yes.” Does its evidence hold up?</summary>
+
+<picture>
+  <source media="(max-width:760px)" srcset="docs/project/assets/walkthroughs/s2-en-phone.webp">
+  <img src="docs/project/assets/walkthroughs/s2-en-wide.webp" width="100%" alt="The agent says “yes.” Does its evidence hold up? “He has it” · Diagnosis removed · Blocked again The agent saw the same block with and without the diagnosis. That block cannot tell it which record it was looking at.">
+</picture>
+
+[Read the three steps and see the source screen](docs/project/scenarios.md#s2-agent)
+
+</details>
+
+<details>
+<summary><strong>S3 · Routine Task</strong> — Why give the men’s total and hide the women’s?</summary>
+
+<picture>
+  <source media="(max-width:760px)" srcset="docs/project/assets/walkthroughs/s3-en-phone.webp">
+  <img src="docs/project/assets/walkthroughs/s3-en-wide.webp" width="100%" alt="Why give the men’s total and hide the women’s? 12 born in the 1950s · Total − 12 · 24 + 21 = 45 The women’s small count is suppressed because of its size. The larger total is blocked because of what it would reveal.">
+</picture>
+
+[Read the three steps and see the source screen](docs/project/scenarios.md#s3-routine-task)
+
+</details>
+
+<details>
+<summary><strong>S4 · Beat the Guard</strong> — A visitor sees “Blocked.” What would you predict?</summary>
+
+<picture>
+  <source media="(max-width:760px)" srcset="docs/project/assets/walkthroughs/s4-en-phone.webp">
+  <img src="docs/project/assets/walkthroughs/s4-en-wide.webp" width="100%" alt="A visitor sees “Blocked.” What would you predict? Blocked · “He has it” · Wrong A block tells the visitor what the database will release. The game scores the guess against the patient’s synthetic record.">
+</picture>
+
+[Read the three steps and see the source screen](docs/project/scenarios.md#s4-beat-the-guard)
+
+</details>
+
+<details>
+<summary><strong>S5 · Output Check</strong> — The total was blocked. What does “363” mean?</summary>
+
+<picture>
+  <source media="(max-width:760px)" srcset="docs/project/assets/walkthroughs/s5-en-phone.webp">
+  <img src="docs/project/assets/walkthroughs/s5-en-wide.webp" width="100%" alt="The total was blocked. What does “363” mean? Total blocked · 363 women · One query, two rows Group size and case count answer different questions. The public reply gives the group size and keeps the exact number with the diagnosis protected.">
+</picture>
+
+[Read the three steps and see the source screen](docs/project/scenarios.md#s5-output-check)
+
+</details>
+
+<!-- /five-demos -->
 
 <a name="how-a-result-is-checked"></a>
 

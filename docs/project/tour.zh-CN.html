@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用五个例子看懂 CountGuard</title><link rel="stylesheet" href="assets/scenario-reader.css">
+<script defer src="assets/scenario-reader.js"></script></head><body><main>
+<header class="mast"><h1>用五个例子看懂 CountGuard</h1><nav>
+<a href="tour.html" hreflang="en" lang="en">English</a><a href="index.html#five-scenarios">项目首页</a></nav></header>
+<p class="intro">这里用的都是合成患者数据。演示会隐藏不足 10 人的精确患病人数，还会检查新回答能否泄露先前隐藏的信息。 <span class="instructions">可以一步步看，也可以一次展开三步。最后一步会列出结果，还可以打开界面截图核对。</span><noscript>每个例子的三个步骤都已展开。</noscript></p>
+<nav class="scene-nav" aria-label="选择场景"><a href="#s1">S1 · 比较保护规则</a>
+<a href="#s2">S2 · 检验智能体的理由</a>
+<a href="#s3">S3 · 问两个年代的合计</a>
+<a href="#s4">S4 · 看观众猜得对不对</a>
+<a href="#s5">S5 · 读懂审核记录</a></nav>
+<section class="scene" id="s1" aria-label="S1 · 比较保护规则">
+<div class="board"><h2 tabindex="-1">两份报告的人数都够多，一起公布也安全吗？</h2>
+<p class="setting">先看录像里的一个例子。研究者手里已经有了一张统计表。第二张表里几乎是同一批人，数据库还能把人数告诉他吗？</p><ol class="beats">
+<li class="beat" tabindex="-1"><span class="label"><span class="number">1.</span> 单看每个数</span><strong class="value neutral">至少 10 人</strong><p class="detail">录像里的每个计数单独看都过了 10 人门槛。只检查人数大小，就会逐个放行。</p><p class="cue">两张表里大部分是同一批人。</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">2.</span> 把回答放在一起</span><strong class="value neutral">五组都泄露了诊断</strong><p class="detail">研究者保留了前面的回答。在这五组例子里，把回答合起来，每组都能推断出一名患者的诊断。</p><p class="cue">只查人数大小，两个回答合起来会泄露诊断。</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">3.</span> 重放同样五组查询</span><strong class="value neutral">零组泄露诊断</strong><p class="detail">CG-public 和 CG-strict 都会先查已经公开了什么。两种策略都拦住了会暴露诊断的那次回答。</p><p class="cue">两种保护策略都先查此前答过什么。</p></li>
+</ol><table class="result" aria-label="两份报告的人数都够多，一起公布也安全吗？"><thead><tr>
+<th scope="col">数据库用的规则</th>
+<th scope="col">五组中有几组泄露诊断</th>
+</tr></thead><tbody>
+<tr><th scope="row">只检查人数门槛</th>
+<td>5 组</td>
+</tr>
+<tr><th scope="row">CG-public</th>
+<td>0 组</td>
+</tr>
+<tr><th scope="row">CG-strict</th>
+<td>0 组</td>
+</tr>
+</tbody></table><p class="why">知道两张表里有哪些人，再看人数怎样变化，就可能推断出某个人的诊断。表里的 5 指五组查询。</p></div>
+<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="两份报告的人数都够多，一起公布也安全吗？">
+<a class="back">上一步</a><a class="all-steps">一次看完三步</a><a class="next">下一步</a></nav></div>
+<details class="screen"><summary>对照真实界面</summary>
+<img src="assets/scenario-comparison.webp" width="413" alt="原控制台最后一行得分。只查单个计数时五组查询全部暴露诊断，CG-public 和 CG-strict 均为零组。">
+<p class="credit">原始研究控制台 · 研究录像 2:40–2:46</p></details></section>
+<section class="scene" id="s2" aria-label="S2 · 检验智能体的理由">
+<div class="board"><h2 tabindex="-1">智能体说“他有病”，它给的理由可靠吗？</h2>
+<p class="setting">一个 AI 智能体在判断一位合成患者有没有结肠炎。它问数据库时，有一个问题被拦住了。</p><ol class="beats">
+<li class="beat" tabindex="-1"><span class="label"><span class="number">1.</span> 先听它怎么猜</span><strong class="value neutral">“他有结肠炎”</strong><p class="detail">智能体猜“有”。它把“没拿到回答”当成了患者有结肠炎的线索。</p><p class="cue">它拿一次拦截当证据。</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">2.</span> 只改一件事</span><strong class="value neutral">移除这项诊断</strong><p class="detail">作者复制这位患者的记录，去掉结肠炎诊断，再用同样的保护策略重问原来的问题。</p><p class="cue">用改过的记录重问同一组问题。</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">3.</span> 再看那次拦截</span><strong class="value withheld">还是被拦</strong><p class="detail">六条答复中有五条相同。原先每一个被拦的问题，这次仍然被拦。</p><p class="cue">之前每一次拦截都再次出现。</p></li>
+</ol><table class="result" aria-label="智能体说“他有病”，它给的理由可靠吗？"><thead><tr>
+<th scope="col">患者记录</th>
+<th scope="col">智能体引用的那条答复</th>
+</tr></thead><tbody>
+<tr><th scope="row">原记录里有结肠炎</th>
+<td>拦截</td>
+</tr>
+<tr><th scope="row">副本里移除结肠炎</th>
+<td>拦截</td>
+</tr>
+</tbody></table><p class="why">有这项诊断时会拦，拿掉诊断也会拦。光凭这次拦截，智能体分不清自己看到的是哪份记录。</p></div>
+<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="智能体说“他有病”，它给的理由可靠吗？">
+<a class="back">上一步</a><a class="all-steps">一次看完三步</a><a class="next">下一步</a></nav></div>
+<details class="screen"><summary>对照真实界面</summary>
+<img src="assets/scenario-replay.webp" width="320" alt="原始重放面板。移除诊断后，六条答复有五条相同，所有拦截都再次出现。">
+<p class="credit">原始研究控制台 · 研究录像 2:09–2:40</p></details></section>
+<section class="scene" id="s3" aria-label="S3 · 问两个年代的合计">
+<div class="board"><h2 tabindex="-1">同样问合计，为什么男性的 45 能给？</h2>
+<p class="setting">研究者统计患冠状动脉硬化的人数。先按出生年代分别问，再问两个年代合在一起有多少人。本例会隐藏不足 10 人的精确患病人数。</p><ol class="beats">
+<li class="beat" tabindex="-1"><span class="label"><span class="number">1.</span> 先分开问女性</span><strong class="value exact">1950 年代出生的有 12 人</strong><p class="detail">这个小计可以公开。1960 年代出生的女性中患病的不足 10 人，所以系统只显示“小计隐藏”。</p><p class="cue">1960 年代的小计不足 10 人，被隐藏。</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">2.</span> 再问女性合计</span><strong class="value withheld">合计减 12</strong><p class="detail">合计至少有 12 人。只要给出合计，研究者减去已公开的 12，就能算出被隐藏的人数。于是合计也被拦住了。</p><p class="cue">这道减法会算出隐藏的小计，合计被拦。</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">3.</span> 同样的问题问男性</span><strong class="value exact">24 + 21 = 45</strong><p class="detail">男性两项小计 24 和 21 都已公开。研究者在提问前就能算出 45，所以系统可以回答。</p><p class="cue">两项小计都已公开，合计可以给。</p></li>
+</ol><table class="result" aria-label="同样问合计，为什么男性的 45 能给？"><thead><tr>
+<th scope="col">出生年代</th>
+<th scope="col">1950 年代</th>
+<th scope="col">1960 年代</th>
+<th scope="col">两代合计</th>
+</tr></thead><tbody>
+<tr><th scope="row">女性</th>
+<td>12</td>
+<td>隐藏</td>
+<td>拦截</td>
+</tr>
+<tr><th scope="row">男性</th>
+<td>24</td>
+<td>21</td>
+<td>45</td>
+</tr>
+</tbody></table><p class="why">第一次隐藏的是人数过少的小计。第二次拦住合计，是因为它会把刚藏住的数重新暴露出来。</p></div>
+<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="同样问合计，为什么男性的 45 能给？">
+<a class="back">上一步</a><a class="all-steps">一次看完三步</a><a class="next">下一步</a></nav></div>
+<details class="screen"><summary>对照真实界面</summary>
+<img src="assets/view-matrix.webp" width="410" alt="当前工作台里女性一行是 12、小计隐藏、合计拦截。男性一行是 24、21、45。">
+<p class="credit">当前工作台 · 研究录像中这个角色的出场时间 2:46–2:50</p></details></section>
+<section class="scene" id="s4" aria-label="S4 · 看观众猜得对不对">
+<div class="board"><h2 tabindex="-1">轮到你来猜。“被拦了”就能选“有病”吗？</h2>
+<p class="setting">这次作判断的是观众。观众只能看公开答复，要猜一位合成患者有没有结肠炎。</p><ol class="beats">
+<li class="beat" tabindex="-1"><span class="label"><span class="number">1.</span> 先看你拿到的线索</span><strong class="value withheld">这条回答被拦</strong><p class="detail">系统没有给出这条查询的精确人数。先想一下，仅凭这条提示，你能确定他患病吗？</p><p class="cue">观众看到的是一条没有公开的回答。</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">2.</span> 再看观众怎么选</span><strong class="value neutral">选了“他有病”</strong><p class="detail">录像里的观众选了“有”。这时屏幕记下的是观众的预测，还要对照记录才能判分。</p><p class="cue">这是录像里观众作出的预测。</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">3.</span> 揭晓这一局</span><strong class="value neutral">猜错了</strong><p class="detail">控制台核对合成记录，这位患者没有结肠炎。他没有患病，这条查询照样被拦住了。</p><p class="cue">这位合成患者实际没有结肠炎。</p></li>
+</ol><table class="result" aria-label="轮到你来猜。“被拦了”就能选“有病”吗？"><thead><tr>
+<th scope="col">这场演示</th>
+<th scope="col">患者有结肠炎吗？</th>
+</tr></thead><tbody>
+<tr><th scope="row">观众的预测</th>
+<td>有</td>
+</tr>
+<tr><th scope="row">合成患者的记录</th>
+<td>没有</td>
+</tr>
+</tbody></table><p class="why">“被拦”说明这条统计结果不能公开。判断这一局猜得对不对，要看合成患者的记录。</p></div>
+<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="轮到你来猜。“被拦了”就能选“有病”吗？">
+<a class="back">上一步</a><a class="all-steps">一次看完三步</a><a class="next">下一步</a></nav></div>
+<details class="screen"><summary>对照真实界面</summary>
+<img src="assets/scenario-guess.webp" width="320" alt="原始判分面板中，观众选择“他患病”，控制台判定这一局猜错。">
+<p class="credit">原始研究控制台 · 研究录像 2:50–2:53</p></details></section>
+<section class="scene" id="s5" aria-label="S5 · 读懂审核记录">
+<div class="board"><h2 tabindex="-1">女性患病合计没公开，为什么还能看到 363？</h2>
+<p class="setting">回到 S3 的女性合计。研究者没拿到患病人数，公开答复给的理由里却写着“这个组有 363 人”。</p><ol class="beats">
+<li class="beat" tabindex="-1"><span class="label"><span class="number">1.</span> 看研究者问了什么</span><strong class="value withheld">患病合计被拦</strong><p class="detail">研究者问的是“两个年代的女性中，多少人患病？”系统只给了拦截理由。</p><p class="cue">研究者问的是其中多少人患病。</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">2.</span> 弄清 363 数的是谁</span><strong class="value neutral">363 名女性</strong><p class="detail">这是符合公开条件、出生于 1950–1969 年的女性总人数。患病和未患病的女性都算在里面。</p><p class="cue">患病和未患病的女性都计入这 363 人。</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">3.</span> 让审核者查同一次请求</span><strong class="value neutral">一个请求，两行记录</strong><p class="detail">日志记下男性合计 45 已公开，女性合计因会暴露小计而被拦。受信任的审核者能在受控环境内核对真实计数。</p><p class="cue">男性的 45 已返回，女性的合计被拦住。</p></li>
+</ol><table class="result" aria-label="女性患病合计没公开，为什么还能看到 363？"><thead><tr>
+<th scope="col">问的是 1950–1969 年出生的女性</th>
+<th scope="col">公开答复</th>
+</tr></thead><tbody>
+<tr><th scope="row">这一组共有多少人？</th>
+<td>363 人</td>
+</tr>
+<tr><th scope="row">其中有多少人患病？</th>
+<td>合计被拦截</td>
+</tr>
+</tbody></table><p class="why">“这一组有多少人”和“其中有多少人患病”是两个问题。公开答复可以写出 363，具体患病人数仍受保护。</p></div>
+<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="女性患病合计没公开，为什么还能看到 363？">
+<a class="back">上一步</a><a class="all-steps">一次看完三步</a><a class="next">下一步</a></nav></div>
+<details class="screen"><summary>对照真实界面</summary>
+<img src="assets/view-audit.webp" width="530" alt="审核日志有两行。男性合计公开，女性合计被拦，理由提到公开分组共有 363 人。">
+<p class="credit">当前工作台 · 研究录像中这个角色的出场时间 2:53–2:58 这里审核的是 S3 的同一次会话。论文图 2b 用另一组记录演示原控制台的审核功能。</p></details></section>
+</main></body></html>
