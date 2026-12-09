@@ -1,145 +1,103 @@
-"""Export the README artwork and, optionally, record the local synthetic console."""
-
+"""Capture the running CountGuard console and record its brief walkthrough."""
 import argparse
-import base64
-from io import BytesIO
+import hashlib
 import json
-import mimetypes
 from pathlib import Path
-import re
 import shutil
+import subprocess
+import tempfile
+from time import monotonic
 
-from PIL import Image
 from playwright.sync_api import sync_playwright
 
-from console_figure import make_svg
+
+ROOT = Path(__file__).resolve().parents[2]
+ASSETS = ROOT / "demo/assets"
+DESKTOP = {"width": 1184, "height": 752}
+MOBILE = {"width": 390, "height": 844}
+SEQUENCE = [
+    ("Run breakdown", [(8507, 1950, "released", 24), (8507, 1960, "released", 21),
+                       (8532, 1950, "released", 12), (8532, 1960, "suppressed", None)]),
+    ("Run totals", [(8507, "released", 45), (8532, "blocked", None)]),
+]
 
 
-HERE = Path(__file__).resolve().parent
+def capture(page, filename):
+    """Save a full viewport, exactly as drawn by the browser."""
+    page.mouse.move(0, 0)
+    page.evaluate("document.fonts.ready")
+    page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+    png = page.screenshot(path=ASSETS / filename, animations="disabled")
+    return {"viewport": page.viewport_size, "device_scale_factor": 2,
+            "sha256": hashlib.sha256(png).hexdigest()}
 
 
-def artwork_markup(filename):
-    """Inline the cover fonts and mark for offline export."""
-    def inline_asset(match):
-        path = HERE / match["path"]
-        media_type = mimetypes.guess_type(path.name)[0]
-        encoded = base64.b64encode(path.read_bytes()).decode("ascii")
-        return f'{match["prefix"]}data:{media_type};base64,{encoded}"'
-
-    return re.sub(r'(?P<prefix>url\("|src="|srcset=")(?P<path>[^"]+)"', inline_asset, (HERE / filename).read_text())
-
-
-def bitmap(png):
-    with Image.open(BytesIO(png)) as image:
-        return image.convert("RGB")
-
-
-def export_artboard(browser, template, selector, desktop, mobile):
-    markup = artwork_markup(template)
-    for width, scale, name in [(1080, 1.5, desktop), (390, 2, mobile)]:
-        page = browser.new_page(viewport={"width": width, "height": 620}, device_scale_factor=scale)
-        page.set_content(markup)
-        page.evaluate("document.fonts.ready")
-        art = page.locator(selector).screenshot(animations="disabled")
-        bitmap(art).save(HERE / name, lossless=True, method=6)
-        page.close()
-
-
-def capture_researcher(page, *, mobile):
-    """Save the native screen and locate the blocked row in that exact image."""
-    page.set_viewport_size({"width": 390 if mobile else 760, "height": 1000})
-    page.evaluate("window.scrollTo(0, 0)")
-    clip = page.evaluate("""mobile => {
-      const box = document.querySelector("#result-panel").getBoundingClientRect();
-      const end = document.querySelector("#mode").getBoundingClientRect().bottom;
-      return mobile
-        ? {x: Math.floor(box.x), y: Math.floor(box.y), width: Math.ceil(box.width), height: Math.ceil(box.bottom)-Math.floor(box.y)}
-        : {x: 0, y: 0, width: innerWidth, height: Math.ceil(end)+16};
-    }""", mobile)
-    row = page.locator("#result td.blocked").evaluate("""e => {
-      const r = e.closest("tr").getBoundingClientRect();
-      return {left: r.left, right: r.right, middle: r.y + r.height/2};
-    }""")
-    file = HERE / "client-result-mobile.png" if mobile else HERE.parents[1] / "demo/assets/routine-task.png"
-    page.screenshot(path=file, clip=clip, animations="disabled")
-    return {"width": clip["width"], "height": clip["height"],
-            "blocked_midpoint": round((row["middle"] - clip["y"]) / clip["height"], 6),
-            "blocked_left": round((row["left"] - clip["x"]) / clip["width"], 6),
-            "blocked_right": round((row["right"] - clip["x"]) / clip["width"], 6)}
-
-
-def capture_decisions(page):
-    page.get_by_role("link", name="Output check").click()
-    log = page.locator("#decisions table")
-    log.locator("tbody tr").nth(5).wait_for()
-    if log.locator("th").all_text_contents() != ["Query", "Group", "True count", "Decision", "Rule"]:
-        raise RuntimeError("The checker log columns have changed.")
-    # Extract only identifiers, public statuses and rules used in the illustration.
-    entries = log.locator("tbody tr").evaluate_all("""rows => rows
-      .filter(tr => tr.cells[3].classList.contains('suppressed') || tr.cells[3].classList.contains('blocked'))
-      .map(tr => ({query: Number(tr.cells[0].textContent), group: tr.cells[1].textContent,
-                   decision: tr.cells[3].textContent, rule: tr.cells[4].textContent}))""")
-    observed = [(r["query"], r["group"], r["decision"]) for r in entries]
-    if observed != [(1, "Women, 1960s", "suppressed"), (2, "Women", "blocked")]:
-        raise RuntimeError(f"The expected two log entries have changed: {observed!r}")
-    return entries
-
-
-def export_console_plate(browser):
-    capture = json.loads((HERE / "console-record.json").read_text())
-    for mobile in (False, True):
-        svg, width, height = make_svg(capture, mobile)
-        page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=2)
-        page.set_content('<style>body{margin:0}svg{display:block}</style>' + svg)
-        page.evaluate("document.fonts.ready")
-        png = page.locator("svg").screenshot(animations="disabled")
-        name = "console-views-mobile.webp" if mobile else "console-views.webp"
-        bitmap(png).save(HERE / name, lossless=True, method=6)
-        page.close()
-
-
-def record_console(browser):
-    page = browser.new_page(viewport={"width": 880, "height": 620}, device_scale_factor=2)
-    page.goto("http://127.0.0.1:8600", wait_until="networkidle")
-    if page.request.get("http://127.0.0.1:8600/api/checker").json():
-        raise RuntimeError("Start the synthetic console with a fresh ledger before recording.")
-    if page.locator("#diagnosis option:checked").inner_text() != "Coronary arteriosclerosis":
-        raise RuntimeError("The recording expects the paper's routine diagnosis.")
-
-    run = page.get_by_role("button", name="Run count")
-    frames = [bitmap(page.screenshot(animations="disabled"))]
-    for grouping, expected in [
-        ("decade", [("released", 24), ("released", 21), ("released", 12), ("suppressed", None)]),
-        ("sex", [("released", 45), ("blocked", None)]),
-    ]:
-        page.locator("#group").select_option(grouping)
+def record(browser, url, temporary):
+    context = browser.new_context(viewport=DESKTOP, device_scale_factor=2,
+                                  record_video_dir=temporary, record_video_size=DESKTOP)
+    page = context.new_page()
+    started = monotonic()
+    page.goto(url, wait_until="networkidle")
+    if page.request.get(url + "/api/checker?include_true=false").json():
+        raise RuntimeError("Start the synthetic demo with a fresh state directory before recording.")
+    page.get_by_role("button", name="Run breakdown").wait_for()
+    page.evaluate("document.fonts.ready")
+    beginning = monotonic() - started
+    page.wait_for_timeout(1200)
+    requests = []
+    for number, (button, expected) in enumerate(SEQUENCE, start=1):
         with page.expect_response(lambda response: response.url.endswith("/api/task")) as reply:
-            run.click()
-        rows = reply.value.json()["rows"]
-        if [(row["status"], row.get("count")) for row in rows] != expected:
-            raise RuntimeError(f"Unexpected public results for the {grouping!r} view.")
-        page.locator(f'#result td.{expected[-1][0]}').wait_for()
-        frames.append(bitmap(page.screenshot(animations="disabled")))
+            page.get_by_role("button", name=button).click()
+        data = reply.value.json()
+        rows = data["rows"]
+        actual = [(*r["group"], r["status"], r.get("count")) for r in rows]
+        if data["query"] != number or actual != expected:
+            raise RuntimeError(f"Unexpected public decision for routine request {number}.")
+        if any("true" in r or ("count" in r and r["status"] != "released") for r in rows):
+            raise RuntimeError("A withheld value appeared in a researcher response.")
+        requests.append({"query": number, "rows": rows})
+        page.locator("#matrix-table .value." + expected[-1][-2]).wait_for()
+        page.mouse.move(0, 0)
+        page.wait_for_timeout(2000)
+    screens = {"routine-task.png": capture(page, "routine-task.png")}
+    page.get_by_role("button", name="Men · 1950–69, released 45, request 2").click()
+    page.get_by_text("24 + 21 = 45.", exact=False).wait_for()
+    page.wait_for_timeout(1450)
+    page.get_by_role("button", name="Women · 1950–69, Blocked, request 2").click()
+    page.get_by_text("Releasing this total would reveal", exact=False).wait_for()
+    page.wait_for_timeout(1100)
+    page.get_by_role("link", name="Inspect request").click()
+    page.locator("#decisions tbody tr").nth(1).wait_for()
+    public_log = page.request.get(url + "/api/checker?include_true=false").json()
+    if any("true" in c or "public_size" in c for q in public_log for c in q["cells"]):
+        raise RuntimeError("The masked checker response includes a trusted field.")
+    if page.get_by_role("columnheader", name="True count").count():
+        raise RuntimeError("The public walkthrough must keep underlying counts hidden.")
+    page.get_by_text("Executed SQL", exact=True).click()
+    screens["output-check.png"] = capture(page, "output-check.png")
+    page.wait_for_timeout(2400)
+    ending = monotonic() - started
 
-    frames = [frame.resize((1100, 775), Image.Resampling.LANCZOS) for frame in frames]
-    frames[0].save(HERE / "routine-replay.webp", save_all=True, append_images=frames[1:],
-                   duration=[900, 3400, 3700], loop=0, lossless=True, method=6)
-    capture = {"desktop": capture_researcher(page, mobile=False),
-               "mobile": capture_researcher(page, mobile=True)}
-    capture["entries"] = capture_decisions(page)
-    (HERE / "console-record.json").write_text(json.dumps(capture, indent=2) + "\n")
-    page.close()
+    page.get_by_role("link", name="Routine task").click()
+    page.set_viewport_size(MOBILE)
+    page.evaluate("window.scrollTo(0,0)")
+    screens["routine-task-mobile.png"] = capture(page, "routine-task-mobile.png")
+    video = page.video
+    context.close()
+    # Trim initialization and subsequent resizing. All frames come from the live browser.
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                    "-ss", f"{beginning:.3f}", "-i", str(video.path()), "-t", f"{ending-beginning:.3f}",
+                    "-an", "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p",
+                    "-movflags", "+faststart", str(ASSETS / "console-walkthrough.mp4")], check=True)
+    return {"diagnosis": "Coronary arteriosclerosis", "policy": "CG-strict",
+            "screenshots": screens, "requests": requests}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--record-console", action="store_true",
-                        help="Also capture the routine task from a fresh local console on port 8600.")
-    args = parser.parse_args()
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(executable_path=shutil.which("chromium"))
-        if args.record_console:
-            record_console(browser)
-        export_artboard(browser, "cover.html", ".cover", "cover-desktop.webp", "cover-mobile.webp")
-        export_console_plate(browser)
-        browser.close()
+    parser.add_argument("--url", default="http://127.0.0.1:8600", help="URL of the local synthetic console")
+    parser.add_argument("--record-console", action="store_true", help=argparse.SUPPRESS)
+    with sync_playwright() as automation, tempfile.TemporaryDirectory() as temporary:
+        with automation.chromium.launch(executable_path=shutil.which("chromium")) as browser:
+            manifest = record(browser, parser.parse_args().url.rstrip("/"), temporary)
+    Path(__file__).with_name("console-record.json").write_text(json.dumps(manifest, indent=2) + "\n")

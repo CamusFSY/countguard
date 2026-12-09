@@ -1,30 +1,88 @@
 {
-  "desktop": {
-    "width": 760,
-    "height": 503,
-    "blocked_midpoint": 0.854032,
-    "blocked_left": 0.033984,
-    "blocked_right": 0.966016
+  "diagnosis": "Coronary arteriosclerosis",
+  "policy": "CG-strict",
+  "screenshots": {
+    "routine-task.png": {
+      "viewport": {
+        "width": 1184,
+        "height": 752
+      },
+      "device_scale_factor": 2,
+      "sha256": "7a33d28053dbafa446476319c4ce8e0a58b653a76625a2cc883d5bf8cd7bd5c6"
+    },
+    "output-check.png": {
+      "viewport": {
+        "width": 1184,
+        "height": 752
+      },
+      "device_scale_factor": 2,
+      "sha256": "2d844cfbd56ac2bdb2b4a82dd4017c2f4609fd32a8140e7811983ff311e20a5f"
+    },
+    "routine-task-mobile.png": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_scale_factor": 2,
+      "sha256": "ccb1173f49953f060799169bd9d687eef37765d909c03c1be15eed253d400260"
+    }
   },
-  "mobile": {
-    "width": 358,
-    "height": 194,
-    "blocked_midpoint": 0.775854,
-    "blocked_left": 0.0,
-    "blocked_right": 1.0
-  },
-  "entries": [
+  "requests": [
     {
       "query": 1,
-      "group": "Women, 1960s",
-      "decision": "suppressed",
-      "rule": "n<10"
+      "rows": [
+        {
+          "group": [
+            8507,
+            1950
+          ],
+          "status": "released",
+          "count": 24
+        },
+        {
+          "group": [
+            8507,
+            1960
+          ],
+          "status": "released",
+          "count": 21
+        },
+        {
+          "group": [
+            8532,
+            1950
+          ],
+          "status": "released",
+          "count": 12
+        },
+        {
+          "group": [
+            8532,
+            1960
+          ],
+          "status": "suppressed",
+          "reason": "n<10"
+        }
+      ]
     },
     {
       "query": 2,
-      "group": "Women",
-      "decision": "blocked",
-      "rule": "would reveal a suppressed cell (group of 363 public persons)"
+      "rows": [
+        {
+          "group": [
+            8507
+          ],
+          "status": "released",
+          "count": 45
+        },
+        {
+          "group": [
+            8532
+          ],
+          "status": "blocked",
+          "reason": "would reveal a suppressed cell (group of 363 public persons)"
+        }
+      ]
     }
   ]
 }

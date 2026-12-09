@@ -2,52 +2,77 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CountGuard</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142838">
+  <title>CountGuard · Research console</title>
   <link rel="icon" href="/static/mark.svg">
   <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="navigation">
-      <a class="brand" href="/"><img src="/static/mark.svg" width="30" height="30" alt="">CountGuard</a>
-      <nav aria-label="Console views">
-        <a href="#task">Routine task</a>
-        <a href="#checker">Output check</a>
-        <a href="#film">Demo film</a>
-        <a href="/paper">Paper</a>
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="#task"><img src="/static/mark.svg" width="34" height="34" alt="">CountGuard</a>
+      <nav class="views" aria-label="Workspace">
+        <a href="#task" aria-current="page">Routine task</a><a href="#checker">Output check</a>
       </nav>
+      <nav class="resources" aria-label="Resources"><a href="#film">Recordings</a><a href="/paper">Paper&nbsp;↗</a></nav>
     </div>
   </header>
-  <main>
-    <section id="task">
-      <h1>Routine task</h1>
-      <p class="intro">Count people born in 1950–1969 in the synthetic Eunomia cohort.</p>
-      <form id="task-form">
-        <label>Diagnosis<select id="diagnosis" required></select></label>
-        <label>Group by<select id="group">
-          <option value="decade">Sex and birth decade</option>
-          <option value="sex">Sex</option>
-        </select></label>
-        <button>Run count</button>
-      </form>
-      <section id="result-panel" aria-labelledby="result-title">
-        <h2 id="result-title">Returned counts</h2>
-        <div id="result" aria-live="polite"><p>Run a count to see the release decisions.</p></div>
-      </section>
-      <p class="policy" id="mode"></p>
+  <main id="workspace" tabindex="-1">
+    <section id="task" aria-labelledby="task-title">
+      <div class="context"><span>Eunomia <b>/</b> Synthetic OMOP cohort</span><span id="mode"></span></div>
+      <div class="title-row">
+        <div><h1 id="task-title">Cohort counts</h1><p class="subtitle">Compare counts by birth decade with the total for each sex.</p></div>
+      </div>
+      <div class="workbench">
+        <aside class="controls" aria-label="Query controls">
+          <form id="task-form">
+            <label for="diagnosis">Diagnosis</label><select id="diagnosis" required></select>
+            <fieldset><legend>Count distinct people</legend>
+              <button class="query-action" type="submit" name="grouping" value="decade" disabled>
+                <span>Run breakdown<small>Sex and birth decade</small></span><span aria-hidden="true">→</span>
+              </button>
+              <button class="query-action" type="submit" name="grouping" value="sex" disabled>
+                <span>Run totals<small>Sex only</small></span><span aria-hidden="true">→</span>
+              </button>
+            </fieldset>
+          </form>
+          <section class="history" aria-labelledby="history-title">
+            <h2 id="history-title">Request history</h2>
+            <div id="history"></div>
+          </section>
+        </aside>
+        <div class="results">
+          <section class="matrix" aria-labelledby="condition-title">
+            <div class="matrix-title"><div><p class="kicker">Release matrix</p><h2 id="condition-title">Selected diagnosis</h2></div>
+              <span class="years">Born 1950–1969</span></div>
+            <div id="matrix-table"></div>
+            <p class="matrix-guide" id="matrix-guide"></p>
+          </section>
+          <section class="detail" aria-labelledby="detail-title"><div class="detail-head"><h2 id="detail-title">Cell detail</h2>
+            <a id="inspect" hidden href="#checker">Inspect request <span aria-hidden="true">↗</span></a></div>
+            <div id="detail-body"></div>
+          </section>
+        </div>
+      </div>
     </section>
-    <section id="checker" hidden>
-      <h1>Output check</h1>
-      <p class="intro">True counts and release decisions from this console session.</p>
+    <section id="checker" hidden aria-labelledby="checker-title">
+      <div class="context"><span>Eunomia <b>/</b> Trusted checker</span><span class="policy-text"></span></div>
+      <div class="title-row"><div><h1 id="checker-title">Output check</h1><p class="subtitle">Read the executed query and the rule applied to each returned cell.</p></div></div>
+      <div class="checker-controls"><div><label for="audit-request">Request</label><select id="audit-request"></select></div>
+        <label class="toggle"><input type="checkbox" id="show-true">Show underlying counts</label></div>
       <div id="decisions"></div>
+      <details id="sql-pane" hidden><summary>Executed SQL</summary><pre><code id="sql-text"></code></pre></details>
     </section>
-    <section id="film" hidden>
-      <h1>Demo film</h1>
-      <video controls preload="none" src="/film" aria-label="CountGuard demonstration"></video>
+    <section id="film" hidden aria-labelledby="film-title">
+      <div class="context"><span>CountGuard <b>/</b> Recordings</span></div>
+      <div class="title-row"><div><h1 id="film-title">Console recordings</h1><p class="subtitle">Follow the current workbench or watch the original five-scenario research demonstration.</p></div></div>
+      <label for="recording">Recording</label><select id="recording"><option value="/walkthrough">Current console walkthrough</option><option value="/film">Original research demonstration · 3:52</option></select>
+      <video controls preload="none" src="/walkthrough" aria-label="Selected CountGuard recording"></video>
     </section>
-    <p id="error" role="alert"></p>
+    <p id="error" role="alert"></p><p id="notice" class="sr" role="status"></p>
   </main>
-  <script src="/static/app.js"></script>
 </body>
 </html>
