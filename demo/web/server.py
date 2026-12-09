@@ -26,6 +26,7 @@ LOCK = RLock()
 STATIC = Path(__file__).with_name('static')
 app = FastAPI(title='CountGuard checker console')
 app.mount('/static', StaticFiles(directory=STATIC), name='static')
+app.mount('/type', StaticFiles(directory=ROOT / 'video/public/fonts'), name='type')
 
 
 class RoutineTask(BaseModel):
@@ -35,7 +36,8 @@ class RoutineTask(BaseModel):
 
 @app.get('/api/meta')
 def metadata():
-    return {'conditions': NAMES, 'mode': GATE.label.replace('LineageGuard', 'CountGuard'), 'k': GATE.k}
+    return {'conditions': NAMES, 'mode': GATE.label.replace('LineageGuard', 'CountGuard'),
+            'policy': GATE.mode, 'k': GATE.k, 'session': GATE.id}
 
 
 @app.post('/api/task')
@@ -47,14 +49,28 @@ def query(task: RoutineTask):
            f'WHERE co.condition_concept_id = {CONDITIONS[task.diagnosis]} AND p.year_of_birth BETWEEN 1950 AND 1969 '
            + ('GROUP BY 1, 2' if by_decade else 'GROUP BY 1'))
     with LOCK:
-        return GATE.query(sql)
+        result = GATE.query(sql)
+        if 'rows' in result:
+            result['query'] = GATE.log[-1].i
+        return result
 
 
 @app.get('/api/checker')
-def checker():
+def checker(include_true: bool = True):
     with LOCK:
-        return [{'query': entry.i, 'sql': entry.sql, 'cells': entry.cells, 'message': entry.message}
-                for entry in GATE.log]
+        entries = []
+        for entry in GATE.log:
+            cells = entry.cells
+            if not include_true:
+                cells = [{key: cell[key] for key in ('group', 'status', 'reason', 'released')}
+                         for cell in cells]
+            entries.append({'query': entry.i, 'sql': entry.sql, 'cells': cells, 'message': entry.message})
+        return entries
+
+
+@app.get('/walkthrough')
+def walkthrough():
+    return FileResponse(ROOT / 'demo/assets/console-walkthrough.mp4', media_type='video/mp4')
 
 
 @app.get('/film')

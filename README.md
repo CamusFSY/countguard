@@ -1,34 +1,19 @@
-<h1 align="center">
-  <picture>
-    <source media="(max-width: 620px)" srcset="docs/readme/cover-mobile.webp">
-    <img src="docs/readme/cover-desktop.webp" width="100%" alt="CountGuard — disclosure control for aggregate SQL. Two successive queries on synthetic health data release the men's total of 45 and block the women's total.">
-  </picture>
-</h1>
+# CountGuard
 
-<p align="center"><strong><a href="paper/icde/main.pdf">Paper&nbsp;(PDF)</a> &emsp; <a href="paper/video/countguard_demo.mp4?raw=1">Demo&nbsp;film&nbsp;(3:52)</a> &emsp; <a href="#run-the-console">Run&nbsp;locally</a> &emsp; <a href="paper/figures/README.md">Figures&nbsp;and&nbsp;data</a></strong></p>
+CountGuard checks aggregate SQL results against earlier releases from the same dataset. Analysts and MCP clients receive exact counts when the gateway can release them safely.
 
-A coarser table can reveal a count that a more detailed table withheld. In the example above, the men's counts of 24 and 21 can be added and released. Returning the women's total would expose their suppressed count for the 1960s. **CountGuard** is an MCP-compatible SQL gateway that checks each answer against all earlier releases from the same dataset, including answers returned to other clients.
+[Run locally](#run-the-console) · [Current console walkthrough](demo/assets/console-walkthrough.mp4?raw=1) · [Paper](paper/icde/main.pdf) · [Figures and data](paper/figures/README.md)
 
 ## A decision in the console
 
 <picture>
-  <source media="(max-width: 620px)" srcset="docs/readme/console-views-mobile.webp?v=2">
-  <img src="docs/readme/console-views.webp?v=2" width="100%" alt="The researcher asks for coronary arteriosclerosis counts by sex. CountGuard returns 45 for men and blocks the total for women. A line connects the blocked row to the checker’s log. Request 1 suppressed the count for women born in the 1960s. Request 2 blocked the total.">
+  <source media="(max-width: 640px)" srcset="demo/assets/routine-task-mobile.png">
+  <img src="demo/assets/routine-task.png?v=workbench" width="100%" alt="Live CountGuard workbench. The matrix shows 24 and 21 for men, with a released total of 45. For women, the 1950s count is 12, the 1960s count is suppressed, and the total is blocked. The selected row links both decades to their total.">
 </picture>
 
-The margin quotes two entries from the same session. The first request suppressed the count for women born in the 1960s. Publishing the women’s total on the second request would let the researcher recover that count. [Editable figure](docs/readme/console-views.svg) · [Recorded entries](docs/readme/console-record.json)
+The first request grouped people by sex and birth decade. The second asked for totals by sex. The men’s counts add to 45. Publishing the women’s total would reveal their suppressed count for the 1960s. Select a cell to see its decision, or open the corresponding request in **Output check** to read the executed SQL.
 
-<details>
-<summary><strong>See the two queries in the public console</strong> · 8-second replay</summary>
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="demo/assets/routine-task.png">
-  <img src="docs/readme/routine-replay.webp" width="100%" alt="In the public console, the routine task first groups synthetic counts by sex and birth decade. After switching to sex alone, 45 is released for men and the women's total is blocked.">
-</picture>
-
-Recorded on a fresh CG-strict ledger. [Full console screenshot](demo/assets/routine-task.png)
-
-</details>
+[Desktop screenshot](demo/assets/routine-task.png) · [Phone screenshot](demo/assets/routine-task-mobile.png) · [Checker screenshot](demo/assets/output-check.png) · [Recorded public responses](docs/readme/console-record.json)
 
 ## How a result is checked
 
@@ -76,7 +61,7 @@ Both panels use the 5,487 publishable cells in the routine workload as their den
 
 ## Run the console
 
-Use Python 3.12 on Linux or macOS. Setup downloads and verifies three synthetic Eunomia tables. The local console runs offline after setup.
+Use Python 3.12 on Linux or macOS. Setup downloads and verifies three synthetic Eunomia tables. The local console runs offline after setup. The last command starts a fresh ledger for the pictured example.
 
 ~~~sh
 git clone https://github.com/CamusFSY/countguard.git
@@ -85,12 +70,12 @@ python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python data/fetch_eunomia.py
-python demo/web/server.py
+LG_MODE=lg-strict LG_STATE_DIR="$(mktemp -d)" python demo/web/server.py
 ~~~
 
-Open **[the local console](http://127.0.0.1:8600)**. To reproduce the example on a fresh ledger, leave **Coronary arteriosclerosis** selected in **Routine task**, run **Sex and birth decade**, then run **Sex**. Open **Output check** to inspect the decisions for both requests. [Console guide](demo/README.md)
+Open [the local console](http://127.0.0.1:8600). On a fresh ledger, leave **Coronary arteriosclerosis** selected, click **Run breakdown**, then **Run totals**. Select the women’s total and click **Inspect request** to inspect Q2. [Console guide](demo/README.md)
 
-The film covers all five research scenarios, including the recorded agent session. [MCP setup and tests](demo/README.md) · [Film chapters and credits](paper/video/README.md)
+The screenshot and short walkthrough above show the current public workbench. Figure 2 and the original 3:52 research film show the earlier research console. The film covers all five scenarios. [Original demonstration film](paper/video/countguard_demo.mp4?raw=1) · [Film chapters](paper/video/README.md)
 
 ## Reproduce and cite
 

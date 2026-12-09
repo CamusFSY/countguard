@@ -2,7 +2,7 @@
 
 [Download the MP4](countguard_demo.mp4?raw=1) · [Rebuild the film](../../video/README.md) · [Music and font credits](../../video/MUSIC_CREDITS.md)
 
-The recording runs **3 minutes 52 seconds**. It walks through the research console and its five demonstration scenarios. The [local console](../../demo/README.md) lets you run the routine analysis and inspect its checker log.
+This is the original **3 minute 52 second** film of the five-scenario research console. The [current workbench walkthrough](../../demo/assets/console-walkthrough.mp4?raw=1) shows the interface shipped in this repository. In the [local console](../../demo/README.md), you can run routine queries and inspect their checker log.
 
 | Time | In the film |
 | --- | --- |
