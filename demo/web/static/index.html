@@ -1,6 +1,53 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CountGuard</title><link rel="icon" href="/static/mark.svg"><link rel="stylesheet" href="/static/app.css"></head>
-<body><header><a class="brand" href="/"><img src="/static/mark.svg" width="30" height="30" alt="">CountGuard</a><nav aria-label="Console views"><a href="#task">Routine task</a><a href="#checker">Output check</a><a href="#film">Demo film</a><a href="/paper">Paper</a></nav></header>
-<main><section id="task"><h1>Routine task</h1><p>Count people born in 1950–1969 in the synthetic Eunomia cohort.</p><form id="task-form"><label>Diagnosis<select id="diagnosis" required></select></label><label>Group by<select id="group"><option value="decade">Sex and birth decade</option><option value="sex">Sex</option></select></label><button>Run count</button></form><p class="status" id="mode"></p><div id="result" aria-live="polite"></div></section>
-<section id="checker" hidden><h1>Output check</h1><p>True counts and release decisions from this console session.</p><div id="decisions"></div></section>
-<section id="film" hidden><h1>Demo film</h1><video controls preload="none" src="/film" aria-label="CountGuard demonstration"></video></section><p id="error" role="alert"></p></main><script src="/static/app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CountGuard</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="navigation">
+      <a class="brand" href="/"><img src="/static/mark.svg" width="30" height="30" alt="">CountGuard</a>
+      <nav aria-label="Console views">
+        <a href="#task">Routine task</a>
+        <a href="#checker">Output check</a>
+        <a href="#film">Demo film</a>
+        <a href="/paper">Paper</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="task">
+      <h1>Routine task</h1>
+      <p class="intro">Count people born in 1950–1969 in the synthetic Eunomia cohort.</p>
+      <form id="task-form">
+        <label>Diagnosis<select id="diagnosis" required></select></label>
+        <label>Group by<select id="group">
+          <option value="decade">Sex and birth decade</option>
+          <option value="sex">Sex</option>
+        </select></label>
+        <button>Run count</button>
+      </form>
+      <section id="result-panel" aria-labelledby="result-title">
+        <h2 id="result-title">Returned counts</h2>
+        <div id="result" aria-live="polite"><p>Run a count to see the release decisions.</p></div>
+      </section>
+      <p class="policy" id="mode"></p>
+    </section>
+    <section id="checker" hidden>
+      <h1>Output check</h1>
+      <p class="intro">True counts and release decisions from this console session.</p>
+      <div id="decisions"></div>
+    </section>
+    <section id="film" hidden>
+      <h1>Demo film</h1>
+      <video controls preload="none" src="/film" aria-label="CountGuard demonstration"></video>
+    </section>
+    <p id="error" role="alert"></p>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

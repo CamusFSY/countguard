@@ -9,6 +9,27 @@
 
 A coarser table can reveal a count that a more detailed table withheld. In the example above, the men's counts of 24 and 21 can be added and released. Returning the women's total would expose their suppressed count for the 1960s. **CountGuard** is an MCP-compatible SQL gateway that checks each answer against all earlier releases from the same dataset, including answers returned to other clients.
 
+## A decision in the console
+
+<picture>
+  <source media="(max-width: 620px)" srcset="docs/readme/console-views-mobile.webp?v=2">
+  <img src="docs/readme/console-views.webp?v=2" width="100%" alt="The researcher asks for coronary arteriosclerosis counts by sex. CountGuard returns 45 for men and blocks the total for women. A line connects the blocked row to the checker’s log. Request 1 suppressed the count for women born in the 1960s. Request 2 blocked the total.">
+</picture>
+
+The margin quotes two entries from the same session. The first request suppressed the count for women born in the 1960s. Publishing the women’s total on the second request would let the researcher recover that count. [Editable figure](docs/readme/console-views.svg) · [Recorded entries](docs/readme/console-record.json)
+
+<details>
+<summary><strong>See the two queries in the public console</strong> · 8-second replay</summary>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="demo/assets/routine-task.png">
+  <img src="docs/readme/routine-replay.webp" width="100%" alt="In the public console, the routine task first groups synthetic counts by sex and birth decade. After switching to sex alone, 45 is released for men and the women's total is blocked.">
+</picture>
+
+Recorded on a fresh CG-strict ledger. [Full console screenshot](demo/assets/routine-task.png)
+
+</details>
+
 ## How a result is checked
 
 <picture>
@@ -67,24 +88,7 @@ python data/fetch_eunomia.py
 python demo/web/server.py
 ~~~
 
-Open **[the local console](http://127.0.0.1:8600)**. To reproduce the example on a fresh ledger, leave **Coronary arteriosclerosis** selected in **Routine task**, run **Sex and birth decade**, then run **Sex**. Open **Output check** to see which rule fired. The two console excerpts show the second request, with the researcher’s returned counts alongside the checker’s recorded decisions and rules. [Console guide](demo/README.md)
-
-<picture>
-  <source media="(max-width: 620px)" srcset="docs/readme/console-views-mobile.webp">
-  <img src="docs/readme/console-views.webp" width="100%" alt="Two excerpts from the same console request. The researcher sees 45 released for men and a dash for women. The checker sees the rule that prevented release of the second count.">
-</picture>
-
-<details>
-<summary><strong>See the two queries in the public console</strong> · 8-second replay</summary>
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="demo/assets/routine-task.png">
-  <img src="docs/readme/routine-replay.webp" width="100%" alt="In the public console, the routine task first groups synthetic counts by sex and birth decade. After switching to sex alone, 45 is released for men and the women's total is blocked.">
-</picture>
-
-Recorded on a fresh CG-strict ledger. [Full console screenshot](demo/assets/routine-task.png)
-
-</details>
+Open **[the local console](http://127.0.0.1:8600)**. To reproduce the example on a fresh ledger, leave **Coronary arteriosclerosis** selected in **Routine task**, run **Sex and birth decade**, then run **Sex**. Open **Output check** to inspect the decisions for both requests. [Console guide](demo/README.md)
 
 The film covers all five research scenarios, including the recorded agent session. [MCP setup and tests](demo/README.md) · [Film chapters and credits](paper/video/README.md)
 

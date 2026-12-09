@@ -3,42 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two views of one CountGuard decision</title>
-<style>
-@font-face { font-family: Inter; src: url("../../video/public/fonts/Inter-Regular.otf") format("opentype"); }
-@font-face { font-family: Display; src: url("../../video/public/fonts/InterDisplay-Bold.otf") format("opentype"); font-weight: 700; }
-* { box-sizing: border-box; }
-body { margin: 0; font-family: Inter, Arial, sans-serif; color: #193b32; }
-.plate { max-width: 1080px; display: grid; grid-template-columns: 0.79fr 1.21fr; margin: 0; padding: 25px 28px 27px; gap: 28px; background: #edf2ed; }
-figure { margin: 0; min-width: 0; }
-figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 12px; }
-h2 { margin: 0; font: 700 26px/1.15 Display, Inter, sans-serif; letter-spacing: -.7px; }
-.tab { font-size: 15px; color: #52665c; }
-.frame { min-height: 146px; background: #fff; border: 1px solid #c0cec3; border-top: 3px solid #708e7c; }
-figure:last-child .frame { border-top-color: #486b7c; }
-img { display: block; width: 100%; height: auto; }
-@media (max-width: 620px) {
-  .plate { grid-template-columns: 1fr; padding: 17px 15px 19px; gap: 18px; }
-  h2 { font-size: 21px; }
-  .tab { font-size: 13px; }
-  figcaption { margin-bottom: 7px; }
-  .frame { min-height: 0; }
-}
-</style>
+<title>CountGuard console figure</title>
+<style>body{margin:0}img{display:block;width:100%;max-width:1100px;margin:auto}</style>
 </head>
 <body>
-<main class="plate">
-  <figure>
-    <figcaption><h2>Researcher</h2><span class="tab">Routine task</span></figcaption>
-    <div class="frame"><img src="researcher-excerpt.webp" alt="The returned count is 45 for men. The women's count is withheld."></div>
-  </figure>
-  <figure>
-    <figcaption><h2>Trusted checker</h2><span class="tab">Output check</span></figcaption>
-    <div class="frame"><picture>
-      <source media="(max-width: 620px)" srcset="checker-excerpt-mobile.webp">
-      <img src="checker-excerpt.webp" alt="The decision log records the released row and the rule that blocked the other row.">
-    </picture></div>
-  </figure>
-</main>
+<picture>
+  <source media="(max-width: 620px)" srcset="console-views-mobile.svg">
+  <img src="console-views.svg" alt="A blocked total in the researcher console and the two matching entries in the decision log.">
+</picture>
 </body>
 </html>

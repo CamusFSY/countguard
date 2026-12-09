@@ -3,6 +3,7 @@
 import argparse
 import base64
 from io import BytesIO
+import json
 import mimetypes
 from pathlib import Path
 import re
@@ -11,12 +12,14 @@ import shutil
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+from console_figure import make_svg
+
 
 HERE = Path(__file__).resolve().parent
 
 
 def artwork_markup(filename):
-    """Inline the local fonts, mark, and screenshot excerpts for offline export."""
+    """Inline the cover fonts and mark for offline export."""
     def inline_asset(match):
         path = HERE / match["path"]
         media_type = mimetypes.guess_type(path.name)[0]
@@ -42,33 +45,57 @@ def export_artboard(browser, template, selector, desktop, mobile):
         page.close()
 
 
-def save_table_excerpt(table, first_column, last_column, name):
-    """Crop the real column headers and the last request's two rows from a live table."""
-    bounds = table.evaluate("""(table, columns) => {
-      const header = table.rows[0];
-      const last = table.rows.length - 1;
-      return {
-        left: header.cells[columns[0]].getBoundingClientRect().left,
-        right: header.cells[columns[1]].getBoundingClientRect().right,
-        head: header.getBoundingClientRect().top,
-        headEnd: header.getBoundingClientRect().bottom,
-        rows: table.rows[last - 1].getBoundingClientRect().top,
-        rowsEnd: table.rows[last].getBoundingClientRect().bottom
-      };
-    }""", [first_column, last_column])
-    page = table.page
-    shot = bitmap(page.screenshot(animations="disabled"))
-    scale = shot.width / page.evaluate("window.innerWidth")
-    left, right, head, head_end, rows_top, rows_end = (
-        round(scale * bounds[k]) for k in ("left", "right", "head", "headEnd", "rows", "rowsEnd")
-    )
-    assert 0 <= left < right <= shot.width and 0 <= head < head_end <= rows_top + 1 < rows_end <= shot.height
-    labels = shot.crop((left, head, right, head_end))
-    rows = shot.crop((left, rows_top, right, rows_end))
-    excerpt = Image.new("RGB", (labels.width, labels.height + rows.height), "white")
-    excerpt.paste(labels, (0, 0))
-    excerpt.paste(rows, (0, labels.height))
-    excerpt.save(HERE / name, lossless=True, method=6)
+def capture_researcher(page, *, mobile):
+    """Save the native screen and locate the blocked row in that exact image."""
+    page.set_viewport_size({"width": 390 if mobile else 760, "height": 1000})
+    page.evaluate("window.scrollTo(0, 0)")
+    clip = page.evaluate("""mobile => {
+      const box = document.querySelector("#result-panel").getBoundingClientRect();
+      const end = document.querySelector("#mode").getBoundingClientRect().bottom;
+      return mobile
+        ? {x: Math.floor(box.x), y: Math.floor(box.y), width: Math.ceil(box.width), height: Math.ceil(box.bottom)-Math.floor(box.y)}
+        : {x: 0, y: 0, width: innerWidth, height: Math.ceil(end)+16};
+    }""", mobile)
+    row = page.locator("#result td.blocked").evaluate("""e => {
+      const r = e.closest("tr").getBoundingClientRect();
+      return {left: r.left, right: r.right, middle: r.y + r.height/2};
+    }""")
+    file = HERE / "client-result-mobile.png" if mobile else HERE.parents[1] / "demo/assets/routine-task.png"
+    page.screenshot(path=file, clip=clip, animations="disabled")
+    return {"width": clip["width"], "height": clip["height"],
+            "blocked_midpoint": round((row["middle"] - clip["y"]) / clip["height"], 6),
+            "blocked_left": round((row["left"] - clip["x"]) / clip["width"], 6),
+            "blocked_right": round((row["right"] - clip["x"]) / clip["width"], 6)}
+
+
+def capture_decisions(page):
+    page.get_by_role("link", name="Output check").click()
+    log = page.locator("#decisions table")
+    log.locator("tbody tr").nth(5).wait_for()
+    if log.locator("th").all_text_contents() != ["Query", "Group", "True count", "Decision", "Rule"]:
+        raise RuntimeError("The checker log columns have changed.")
+    # Extract only identifiers, public statuses and rules used in the illustration.
+    entries = log.locator("tbody tr").evaluate_all("""rows => rows
+      .filter(tr => tr.cells[3].classList.contains('suppressed') || tr.cells[3].classList.contains('blocked'))
+      .map(tr => ({query: Number(tr.cells[0].textContent), group: tr.cells[1].textContent,
+                   decision: tr.cells[3].textContent, rule: tr.cells[4].textContent}))""")
+    observed = [(r["query"], r["group"], r["decision"]) for r in entries]
+    if observed != [(1, "Women, 1960s", "suppressed"), (2, "Women", "blocked")]:
+        raise RuntimeError(f"The expected two log entries have changed: {observed!r}")
+    return entries
+
+
+def export_console_plate(browser):
+    capture = json.loads((HERE / "console-record.json").read_text())
+    for mobile in (False, True):
+        svg, width, height = make_svg(capture, mobile)
+        page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=2)
+        page.set_content('<style>body{margin:0}svg{display:block}</style>' + svg)
+        page.evaluate("document.fonts.ready")
+        png = page.locator("svg").screenshot(animations="disabled")
+        name = "console-views-mobile.webp" if mobile else "console-views.webp"
+        bitmap(png).save(HERE / name, lossless=True, method=6)
+        page.close()
 
 
 def record_console(browser):
@@ -97,23 +124,10 @@ def record_console(browser):
     frames = [frame.resize((1100, 775), Image.Resampling.LANCZOS) for frame in frames]
     frames[0].save(HERE / "routine-replay.webp", save_all=True, append_images=frames[1:],
                    duration=[900, 3400, 3700], loop=0, lossless=True, method=6)
-    page.set_viewport_size({"width":780, "height":1100})
-    page.evaluate("window.scrollTo(0, 0)")
-    result = page.locator("#result table")
-    if result.locator("th").all_text_contents() != ["Group", "Count returned", "Decision", "Rule"]:
-        raise RuntimeError("The researcher table columns have changed.")
-    save_table_excerpt(result, 0, 2, "researcher-excerpt.webp")
-    page.get_by_role("link", name="Output check").click()
-    decisions = page.locator("#decisions table")
-    decisions.locator("tbody tr").nth(5).wait_for()
-    if decisions.locator("th").all_text_contents() != ["Query", "Group", "True count", "Decision", "Rule"]:
-        raise RuntimeError("The checker table columns have changed.")
-    if decisions.locator("tbody tr:last-child td").nth(3).inner_text() != "blocked":
-        raise RuntimeError("The checker log does not contain the expected second request.")
-    save_table_excerpt(decisions, 3, 4, "checker-excerpt.webp")
-    page.set_viewport_size({"width": 510, "height": 1100})
-    page.evaluate("window.scrollTo(0, 0)")
-    save_table_excerpt(decisions, 3, 4, "checker-excerpt-mobile.webp")
+    capture = {"desktop": capture_researcher(page, mobile=False),
+               "mobile": capture_researcher(page, mobile=True)}
+    capture["entries"] = capture_decisions(page)
+    (HERE / "console-record.json").write_text(json.dumps(capture, indent=2) + "\n")
     page.close()
 
 
@@ -127,5 +141,5 @@ if __name__ == "__main__":
         if args.record_console:
             record_console(browser)
         export_artboard(browser, "cover.html", ".cover", "cover-desktop.webp", "cover-mobile.webp")
-        export_artboard(browser, "console-views.html", ".plate", "console-views.webp", "console-views-mobile.webp")
+        export_console_plate(browser)
         browser.close()

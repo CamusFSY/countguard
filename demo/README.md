@@ -4,7 +4,7 @@ The public console lets an analyst run the paper's routine task and a trusted ou
 
 ![The running CountGuard console. The strict policy releases the men's total of 45 and blocks the women's total after an earlier breakdown.](assets/routine-task.png)
 
-This screenshot comes from the public console on a fresh ledger. In **Routine task**, run the default diagnosis by sex and birth decade, then by sex alone. **Released** returns an exact count. **Suppressed** withholds a small cell. **Blocked** means a ledger check stopped the release. In **Output check**, the session log includes the underlying synthetic counts and the rule for each decision.
+The [annotated figure](../README.md#a-decision-in-the-console) links the blocked row in this screenshot to the two relevant entries in the same session’s log. In **Routine task**, run the default diagnosis by sex and birth decade, then by sex alone. **Released** returns an exact count. **Suppressed** withholds a small cell. **Blocked** means a ledger check stopped the release. In **Output check**, the session log includes the underlying synthetic counts and the rule for each decision.
 
 ## Connect an MCP client
 

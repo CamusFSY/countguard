@@ -1,0 +1,30 @@
+{
+  "desktop": {
+    "width": 760,
+    "height": 503,
+    "blocked_midpoint": 0.854032,
+    "blocked_left": 0.033984,
+    "blocked_right": 0.966016
+  },
+  "mobile": {
+    "width": 358,
+    "height": 194,
+    "blocked_midpoint": 0.775854,
+    "blocked_left": 0.0,
+    "blocked_right": 1.0
+  },
+  "entries": [
+    {
+      "query": 1,
+      "group": "Women, 1960s",
+      "decision": "suppressed",
+      "rule": "n<10"
+    },
+    {
+      "query": 2,
+      "group": "Women",
+      "decision": "blocked",
+      "rule": "would reveal a suppressed cell (group of 363 public persons)"
+    }
+  ]
+}
