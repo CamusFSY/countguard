@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | [Live workbench](../../demo/assets/routine-task.png) | [Running UI](../../demo/web/static/) · [Browser recorder](render.py) | [Public responses, capture sizes and screenshot hashes](console-record.json) |
 | [Project sharing image](../project/social-preview.png) | [Editable SVG](../project/social-preview.svg) | [Matrix crop](../project/assets/matrix-detail.png) from the [mobile workbench](../../demo/assets/routine-task-mobile.png) |
+| [Two workload results](policy-results.png) · [Phone layout](policy-results-mobile.png) | [Executed notebook and Matplotlib plot](../../examples/results.ipynb) | [Fresh agent sessions](../../data/results/r16_deepseek_agent_summary.csv) · [Routine exact-return shares](../../paper/icde/selected/table1-data.csv) |
 | [Query path](query-path.svg) | [SVG drawing](query-path.svg) · [Layout script](query_path.py) | The query path and the two roles in [Section II of the paper](../../paper/icde/main.pdf) |
 | [Agent accuracy](accuracy.webp) | [Plotting script](accuracy.py) | Six point estimates and 95% bootstrap limits in the [fresh-session summary](../../data/results/r16_deepseek_agent_summary.csv) |
 | [Exact returns](utility.svg) | [SVG chart](utility.svg) · [Plotting script](utility.py) | [Table I](../../paper/icde/selected/table1-data.csv) and [three confirmation orders](../../data/results/r33/strata_confirm_summary.csv) |
@@ -12,6 +13,8 @@
 The exact-return chart uses the final public, standard, and strict rows of Table I. For the mixed workload it reads `exact_utility_tableI` for the `crowd` rows. The open circle and filled diamond pair the `none` and `sex_20y` settings within each order. All shares use the Table I denominator of 5,487 publishable cells.
 
 ## Render the scientific figures
+
+For the homepage comparison, run [the results notebook](../../examples/results.ipynb). In its kernel, call `comparison_figure().savefig("policy-results.png", dpi=170)` for the wide layout and `comparison_figure(stacked=True).savefig("policy-results-mobile.png", dpi=170)` for the phone layout. The published images live in `docs/readme/`.
 
 From the repository root, install the plotting dependencies and regenerate the figures.
 

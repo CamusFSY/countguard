@@ -11,6 +11,8 @@ LINKED_FILES = {
     "../../demo/assets/console-walkthrough.mp4": "assets/console-walkthrough.mp4",
     "../../paper/icde/main.pdf": "assets/countguard-paper.pdf",
     "../readme/console-record.json": "assets/console-record.json",
+    "../readme/policy-results.png": "assets/policy-results.png",
+    "../readme/policy-results-mobile.png": "assets/policy-results-mobile.png",
 }
 VISUALS = (
     "social-preview.png", "assets/matrix-detail.png", "assets/matrix-desktop.png",

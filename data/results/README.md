@@ -2,6 +2,8 @@
 
 These CSVs contain measurements on synthetic data. Study labels such as `r16` identify the original runs. Configuration names beginning with `LG` or containing `-LG-` use the gateway's research name. The paper uses CG-public, CG-standard and CG-strict.
 
+The [executed results notebook](../../examples/results.ipynb) combines the two diagnosis groups in the fresh-session study and checks the three routine exact-return shares against Table I.
+
 | To check | Start here |
 | --- | --- |
 | Numeric cells, policies and exact-answer rates in Table I | [Table I data](../../paper/icde/selected/table1-data.csv) · [Generator with source-column mappings](../../src/make_paper_table.py) |

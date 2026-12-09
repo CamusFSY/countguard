@@ -2,7 +2,7 @@
 
 A database can withhold a small count in one table and reveal it in the next. CountGuard provides disclosure control for aggregate SQL by checking each new result against what the same dataset has already released to analysts and AI agents.
 
-[Watch the 12-second demo](docs/project/README.md) · [Read the four-page paper](paper/icde/main.pdf) · [Run the console](#run-the-console)
+[12-second demo](docs/project/README.md) · [Four-page paper](paper/icde/main.pdf) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
 
 ## Why does one total get released and the other withheld?
 
@@ -49,10 +49,16 @@ The earlier reply withheld the count for the 1960s. Publishing the total would r
 
 ## What the paper measured
 
-| Evaluation on synthetic data | Observed result |
-| --- | --- |
-| Agent sessions, each starting with a fresh release history | At least one withheld count was derivable in **108 of 140** sessions under primary small-cell rules and **0 of 140** under each of CG-standard and CG-strict. [Session data](data/results/r16_deepseek_agent_summary.csv) |
-| A routine workload of 50 sessions sharing one history | CG-strict returned **69.5% of the 5,487 publishable cells** exactly. [Table I data](paper/icde/selected/table1-data.csv) |
+With primary small-cell rules, at least one withheld count could be inferred in **108 of 140** fresh agent sessions. CG-standard and CG-strict each had **0 of 140**. In a separate test, 50 routine sessions shared a release history. CG-strict returned **69.5% of 5,487 publishable cells** exactly.
+
+<a href="examples/results.ipynb">
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/readme/policy-results-mobile.png">
+    <img src="docs/readme/policy-results.png" width="100%" alt="Primary rules, CG-standard and CG-strict left a count derivable in 108, 0 and 0 of 140 sessions respectively. Their exact-return shares in the separate routine workload were 100.0%, 70.9% and 69.5%. Open the notebook for the arithmetic.">
+  </picture>
+</a>
+
+The notebook adds the two diagnosis groups and checks the routine shares against Table I. Its results are visible on GitHub before you run any code. [Read the notebook](examples/results.ipynb) · [Run in Colab](https://colab.research.google.com/github/CamusFSY/countguard/blob/main/examples/results.ipynb) · [Session data](data/results/r16_deepseek_agent_summary.csv) · [Table I data](paper/icde/selected/table1-data.csv)
 
 <details>
 <summary>Diagnosis predictions and 95% confidence intervals (Figure 3)</summary>

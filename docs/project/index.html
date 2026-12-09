@@ -46,16 +46,17 @@
     .replies h2,.evidence h2 { font-size:1.24rem; letter-spacing:-.028em; margin-bottom:.7rem; }
     .reply-heading { display:flex; align-items:baseline; justify-content:space-between; gap:.3rem 1rem; flex-wrap:wrap; }
     .reply-heading a { font-size:.9rem; }
-    .findings,.records { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.0rem,4vw,4.5rem); }
+    .records { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.0rem,4vw,4.5rem); }
     .records details { border-block:1px solid var(--line); align-self:start; scroll-margin:1rem; }
     .records summary { padding:.72rem .15rem; cursor:pointer; font-weight:600; }
     .records summary::marker { color:var(--link); }
     .records p { font-size:.94rem; color:var(--muted); }
     .records pre { white-space:pre-wrap; overflow-wrap:anywhere; font:.86rem/1.6 ui-monospace,monospace; padding:.7rem 0; margin:0; }
-    .findings p { color:var(--muted); max-width:36rem; font-size:.95rem; }
-    .findings strong { color:var(--ink); }
+    .policy-chart,.policy-chart picture,.policy-chart img { display:block; width:100%; }
+    .policy-chart { margin-top:.35rem; }
+    .policy-chart img { height:auto; }
     @media(max-width:760px) {
-      .project,.findings,.records { grid-template-columns:1fr; }
+      .project,.records { grid-template-columns:1fr; }
       .project { gap:1.45rem; }
       .evidence,.replies { margin-top:1.6rem; }
       .records { gap:0; }
@@ -137,12 +138,20 @@
       </details>
     </div>
   </section>
-  <section class="evidence" aria-labelledby="results-title">
-    <h2 id="results-title">What the evaluation measured</h2>
-    <div class="findings">
-      <p>On synthetic health data, a withheld count was derivable in <strong>108 of 140</strong> agent sessions under primary small-cell rules and <strong>0 of 140</strong> under CG-strict. Each session began with a fresh ledger. <a href="https://github.com/CamusFSY/countguard/blob/33745ab/data/results/r16_deepseek_agent_summary.csv">Agent results</a></p>
-      <p>In a separate evaluation, 50 routine sessions shared one ledger. CG-strict returned <strong>69.5% of 5,487</strong> publishable cells exactly. <a href="https://github.com/CamusFSY/countguard/blob/33745ab/paper/icde/selected/table1-data.csv">Table I data</a></p>
+  <section class="evidence" id="evaluation" aria-labelledby="results-title">
+    <div class="reply-heading">
+      <h2 id="results-title">What the evaluation measured</h2>
+      <a href="https://github.com/CamusFSY/countguard/blob/main/examples/results.ipynb">Open the results notebook</a>
     </div>
+    <figure>
+      <a class="policy-chart" href="https://github.com/CamusFSY/countguard/blob/main/examples/results.ipynb">
+        <picture>
+          <source media="(max-width:640px)" srcset="../readme/policy-results-mobile.png" width="807" height="765">
+          <img src="../readme/policy-results.png" width="1632" height="401" alt="Under primary rules, CG-standard and CG-strict, a withheld count was derivable in 108, 0 and 0 of 140 fresh agent sessions. On the routine workload, 100.0%, 70.9% and 69.5% of publishable cells were returned exactly. Open the notebook to recompute the results.">
+        </picture>
+      </a>
+      <figcaption>The agent study started each session with a fresh release history. The separate routine study let 50 sessions share one history. <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/data/results/r16_deepseek_agent_summary.csv">Session data</a> · <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/paper/icde/selected/table1-data.csv">Table I data</a></figcaption>
+    </figure>
   </section>
 </main>
 <script>
