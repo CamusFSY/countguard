@@ -2,7 +2,7 @@
 
 CountGuard checks each new SQL count against what the same dataset has already released. If a total would let an analyst or AI agent recover a hidden diagnosis count, CountGuard withholds it.
 
-[12-second demo](docs/project/README.md) · [Four-page paper](paper/icde/main.pdf) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
+[12-second demo](docs/project/README.md) · [System overview](#system-overview) · [Four-page paper](paper/icde/main.pdf) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
 
 <a href="docs/project/README.md#the-two-recorded-queries">
   <picture>
@@ -58,6 +58,19 @@ The earlier reply withheld the count for the 1960s. Publishing the total would r
 </details>
 
 [Full workbench](demo/assets/routine-task.png?v=workbench) · [Both recorded replies](docs/readme/console-record.json) · [Full-size console views](docs/project/README.md#the-workbench-in-three-views)
+
+<a name="how-a-result-is-checked"></a>
+
+## System overview
+
+An analyst in the web console and an AI agent using the Model Context Protocol (MCP) query the same gateway. It looks up the people counted in DuckDB and checks each result against earlier releases for that dataset version, including answers given in other sessions.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/readme/query-path-mobile.svg">
+  <img src="docs/readme/query-path.svg" width="100%" alt="Web and MCP clients send aggregate SQL to CountGuard. The gateway queries a frozen DuckDB snapshot and checks each cell against a shared release ledger. The caller gets an exact count or a withheld status. The trusted checker can inspect the true count and the rule.">
+</picture>
+
+The caller sees an exact count or a reason for withholding it. A trusted checker can inspect the underlying count and the rule that determined the reply. [Figure 1 and system design, p. 2](paper/icde/main.pdf#page=2)
 
 ## What the paper measured
 
@@ -149,15 +162,6 @@ Open [the local console](http://127.0.0.1:8600). On a fresh ledger, leave **Coro
 </a>
 
 The short walkthrough shows the current workbench. Figure 2 and the original 3:52 film document the earlier research console and its five scenarios. [Original demonstration film](paper/video/countguard_demo.mp4?raw=1) · [Film chapters](paper/video/README.md)
-
-## How a result is checked
-
-<picture>
-  <source media="(max-width: 620px)" srcset="docs/readme/query-path-mobile.svg">
-  <img src="docs/readme/query-path.svg" width="100%" alt="An aggregate query enters a cell audit that consults the dataset's shared release ledger. The researcher receives an exact count or a status. The trusted checker sees the underlying count and decision.">
-</picture>
-
-For each cell, the gateway identifies the people matching its public conditions and the people counted. It checks the public group first. Each exact release adds a row to the ledger for that dataset version. [System diagram and worked example (Figure 1)](paper/icde/selected/fig1.pdf)
 
 ## Reproduce and cite
 

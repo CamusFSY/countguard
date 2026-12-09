@@ -16,6 +16,8 @@ LINKED_FILES = {
     "../readme/decision-totals.svg": "assets/decision-totals.svg",
     "../readme/decision-totals-mobile.svg": "assets/decision-totals-mobile.svg",
     "../readme/console-record.json": "assets/console-record.json",
+    "../readme/query-path.svg": "assets/query-path.svg",
+    "../readme/query-path-mobile.svg": "assets/query-path-mobile.svg",
     "../readme/policy-results.png": "assets/policy-results.png",
     "../readme/policy-results-mobile.png": "assets/policy-results-mobile.png",
     "../readme/accuracy.webp": "assets/accuracy.webp",
