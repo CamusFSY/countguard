@@ -6,6 +6,7 @@ async function api(path, options) {
 }
 function table(container, headings, rows) {
   const view = document.createElement('table');
+  view.setAttribute('role', 'table');
   const head = view.createTHead().insertRow();
   for (const label of headings) {
     const cell = document.createElement('th'); cell.scope = 'col'; cell.textContent = label; head.append(cell);
@@ -18,6 +19,9 @@ function table(container, headings, rows) {
     }
   }
   container.replaceChildren(view);
+}
+function ruleCell(reason) {
+  return [reason || '—', reason ? 'rule-note' : 'no-rule'];
 }
 function groupLabel(group) {
   const sex = ({8507:'Men',8532:'Women'})[group[0]] || String(group[0]);
@@ -32,7 +36,7 @@ async function route() {
   if (current !== 'film') document.querySelector('video').pause();
   if (current === 'checker') {
     const log = await api('/api/checker');
-    const rows = log.flatMap(e => e.cells.map(c => [[e.query],[groupLabel(c.group)],[c.true,'private'],[c.status,c.status],[c.reason || '—']]));
+    const rows = log.flatMap(e => e.cells.map(c => [[e.query],[groupLabel(c.group)],[c.true,'private'],[c.status,c.status],ruleCell(c.reason)]));
     if (rows.length) table(find('decisions'), ['Query','Group','True count','Decision','Rule'], rows);
     else find('decisions').textContent = 'Run a routine count to see its decision.';
   }
@@ -43,7 +47,7 @@ find('task-form').onsubmit = async (event) => {
   try {
     const data = await api('/api/task', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({diagnosis:Number(find('diagnosis').value),grouping:find('group').value})});
     if (data.error) throw Error(data.error);
-    table(find('result'), ['Group','Count returned','Decision','Rule'], data.rows.map(c => [[groupLabel(c.group)],[c.count ?? '—'],[c.status,c.status],[c.reason || '—']]));
+    table(find('result'), ['Group','Count returned','Decision','Rule'], data.rows.map(c => [[groupLabel(c.group)],[c.count ?? '—'],[c.status,c.status],ruleCell(c.reason)]));
   } catch (error) { report(error); } finally { button.disabled = false; }
 };
 window.addEventListener('hashchange', () => route().catch(report));
