@@ -1,19 +1,22 @@
 # CountGuard
 
-CountGuard checks aggregate SQL results against earlier releases from the same dataset. Analysts and MCP clients receive exact counts when the gateway can release them safely.
+**Disclosure control for aggregate SQL.** A total in one table can reveal a count withheld in another. CountGuard checks each new SQL count against the dataset’s release history, including results returned to other analysts and AI agents.
 
-[Run locally](#run-the-console) · [Current console walkthrough](demo/assets/console-walkthrough.mp4?raw=1) · [Paper](paper/icde/main.pdf) · [Figures and data](paper/figures/README.md)
+[Watch the 12-second demo](docs/project/README.md) · [Read the paper](paper/icde/main.pdf) · [Run locally](#run-the-console)
 
-## A decision in the console
+## Why does one total get released and the other withheld?
 
 <picture>
   <source media="(max-width: 640px)" srcset="demo/assets/routine-task-mobile.png">
-  <img src="demo/assets/routine-task.png?v=workbench" width="100%" alt="Live CountGuard workbench. The matrix shows 24 and 21 for men, with a released total of 45. For women, the 1950s count is 12, the 1960s count is suppressed, and the total is blocked. The selected row links both decades to their total.">
+  <img src="demo/assets/routine-task.png?v=workbench" width="100%" alt="Two consecutive queries on synthetic health data. The men’s counts of 24 and 21 add to 45. The women’s count for the 1960s is suppressed, so the gateway blocks their total.">
 </picture>
 
-The first request grouped people by sex and birth decade. The second asked for totals by sex. The men’s counts add to 45. Publishing the women’s total would reveal their suppressed count for the 1960s. Select a cell to see its decision, or open the corresponding request in **Output check** to read the executed SQL.
+The first query asks for counts by sex and birth decade. The second asks for totals by sex. The men’s counts of 24 and 21 already add up to 45. Releasing the women’s total would reveal the count withheld for the 1960s. [Inspect the public responses](docs/readme/console-record.json) · [Open the checker screenshot](demo/assets/output-check.png)
 
-[Desktop screenshot](demo/assets/routine-task.png) · [Phone screenshot](demo/assets/routine-task-mobile.png) · [Checker screenshot](demo/assets/output-check.png) · [Recorded public responses](docs/readme/console-record.json)
+### Evidence from synthetic health data
+
+- A withheld count was derivable in **108 of 140** agent sessions under primary small-cell rules and **0 of 140** under each of CG-standard and CG-strict. Each session began with a fresh ledger. [Session data](data/results/r16_deepseek_agent_summary.csv)
+- In a separate workload of 50 routine sessions sharing one ledger, CG-strict returned **69.5% of 5,487 publishable cells** exactly. [Table I data](paper/icde/selected/table1-data.csv)
 
 ## How a result is checked
 
@@ -46,11 +49,9 @@ How often could an agent infer the correct diagnosis? For each policy, DeepSeek-
 
 </details>
 
-A withheld count was derivable in **108 of 140** attack sessions under primary rules and **0 of 140** under each of CG-standard and CG-strict. [Session results](data/results/r16_deepseek_agent_summary.csv)
-
 ### How many routine counts stay exact?
 
-CG-strict returned **69% of 5,487 publishable cells** exactly when 50 routine sessions shared one ledger. In a separate experiment, the same 1,194 sessions were replayed in three orders. Seeding the strict ledger with public groups by sex and 20-year birth period increased the exact-return share by **1.6 to 23.1 percentage points**, depending on the order.
+The routine workload compares three release policies. A separate experiment replays the same 1,194 sessions in three orders. Seeding the strict ledger with public groups by sex and 20-year birth period increased the exact-return share by **1.6 to 23.1 percentage points**, depending on the order.
 
 <picture>
   <source media="(max-width: 620px)" srcset="docs/readme/utility-mobile.svg">

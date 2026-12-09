@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CountGuard — disclosure control for aggregate SQL</title>
+  <meta name="description" content="When can a SQL total reveal a count withheld earlier? See CountGuard check a new query against prior releases, then explore its evaluation on synthetic health data.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://raw.githubusercontent.com/CamusFSY/countguard/main/docs/project/social-preview.png">
+  <meta property="og:image:alt" content="CountGuard releases a total of 45 and blocks a second total in a synthetic cohort.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="CountGuard — disclosure control for aggregate SQL">
+  <meta property="og:description" content="Watch a 12-second walkthrough of two real aggregate queries on synthetic health data.">
+  <style>
+    :root { color-scheme: light; --ink:#142535; --muted:#435a69; --line:#c9d4d9; --link:#095782; --paper:#fafbfa; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.55 Inter,Arial,Helvetica,sans-serif; background:var(--paper); color:var(--ink); }
+    main { max-width:76rem; margin:0 auto; padding:clamp(1.4rem,5.4vw,5.1rem) clamp(1.05rem,4.5vw,4rem) 2.2rem; }
+    h1,h2,p,figure { margin:0; }
+    h1 { font-size:clamp(3rem,6.4vw,5.5rem); line-height:1.02; letter-spacing:-.07em; }
+    .subject { color:var(--muted); font-size:clamp(1rem,1.65vw,1.31rem); margin:.4rem 0 1rem; }
+    .project { display:grid; grid-template-columns:minmax(15rem,.73fr) minmax(0,1.27fr); gap:clamp(1.5rem,4vw,4rem);
+      align-items:start; border-top:1px solid var(--line); padding-top:clamp(1.2rem,3vw,2.4rem); }
+    .lead { font-size:clamp(1.45rem,2.55vw,2.35rem); line-height:1.14; letter-spacing:-.047em; font-weight:600; margin-bottom:.75rem; }
+    .body { color:var(--muted); max-width:35rem; }
+    .actions { display:flex; gap:.5rem 1.15rem; align-items:center; flex-wrap:wrap; margin-top:1.15rem; }
+    a { color:var(--link); text-underline-offset:.18em; }
+    .actions a { font-weight:600; line-height:1.3; padding-block:.55rem; }
+    .actions a:first-child { text-decoration:none; border-radius:.18rem; background:#154d6c; color:#fff; padding:.7rem .9rem; }
+    a:focus-visible,video:focus-visible { outline:3px solid #1682bc; outline-offset:3px; }
+    [hidden] { display:none!important; }
+    .media { position:relative; }
+    .poster,.poster picture,.poster img { display:block; width:100%; }
+    .poster { position:relative; border:1px solid #b4c3cb; }
+    .poster img { height:auto; }
+    .play-icon { position:absolute; right:1rem; bottom:1rem; display:grid; place-items:center; width:2.9rem; height:2.9rem; border:2px solid white; border-radius:50%; background:#154d6c; }
+    .play-icon::after { content:""; display:block; margin-left:.17rem; border-block:.45rem solid transparent; border-left:.73rem solid #fff; }
+    video { display:block; width:100%; height:auto; background:#132b3e; aspect-ratio:1184 / 752; border:1px solid #b4c3cb; }
+    figcaption { color:var(--muted); margin-top:.5rem; font-size:.88rem; }
+    .evidence { border-top:1px solid var(--line); margin-top:clamp(1.6rem,4vw,3.25rem); padding-top:1.05rem; }
+    .evidence h2 { font-size:1.24rem; letter-spacing:-.028em; margin-bottom:.7rem; }
+    .findings { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.0rem,4vw,4.5rem); }
+    .findings p { color:var(--muted); max-width:36rem; font-size:.95rem; }
+    .findings strong { color:var(--ink); }
+    @media(max-width:760px) {
+      .project,.findings { grid-template-columns:1fr; }
+      .project { gap:1.45rem; }
+      .evidence { margin-top:1.6rem; }
+    }
+    @media(prefers-color-scheme:dark) {
+      :root { color-scheme:dark; --paper:#112432; --ink:#f0f4f6; --muted:#c1cfd5; --line:#405664; --link:#94d5ef; }
+      .actions a:first-child { background:#9cdbf7; color:#102636; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>CountGuard</h1>
+    <p class="subject">Disclosure control for aggregate SQL</p>
+  </header>
+  <div class="project">
+    <div>
+      <p class="lead">When can a total reveal a withheld count?</p>
+      <p class="body">A database can withhold a small count in one table and give it away in the next. CountGuard checks each new SQL count against what the dataset has already released to analysts and AI agents.</p>
+      <nav class="actions" aria-label="Project resources">
+        <a id="play" href="../../demo/assets/console-walkthrough.mp4">Watch the demo · 12 s</a>
+        <a href="../../paper/icde/main.pdf">Paper (PDF)</a>
+        <a href="https://github.com/CamusFSY/countguard">Code</a>
+      </nav>
+    </div>
+    <figure>
+      <div class="media" id="demo">
+        <a id="poster" class="poster" href="../../demo/assets/console-walkthrough.mp4" aria-label="Play the CountGuard console walkthrough">
+          <picture>
+            <source media="(max-width:600px)" srcset="assets/matrix-detail.png" width="716" height="608">
+            <img src="assets/workbench-poster.jpg" width="1440" height="915" alt="CountGuard’s live matrix shows two birth decades and a total for each sex. The women’s total is blocked.">
+          </picture>
+          <span class="play-icon" aria-hidden="true"></span>
+        </a>
+        <video id="demo-player" hidden controls playsinline preload="none" poster="assets/workbench-poster.jpg" aria-label="Silent CountGuard console walkthrough" aria-describedby="demo-caption" tabindex="0">
+          <source src="../../demo/assets/console-walkthrough.mp4" type="video/mp4">
+          <a href="../../demo/assets/console-walkthrough.mp4">Download the walkthrough</a>
+        </video>
+      </div>
+      <figcaption id="demo-caption">Two queries on the synthetic Eunomia cohort. The men’s counts of 24 and 21 add to 45. The women’s total is withheld because releasing it would reveal a suppressed count.</figcaption>
+    </figure>
+  </div>
+  <section class="evidence" aria-labelledby="results-title">
+    <h2 id="results-title">What the evaluation measured</h2>
+    <div class="findings">
+      <p>On synthetic health data, a withheld count was derivable in <strong>108 of 140</strong> agent sessions under primary small-cell rules and <strong>0 of 140</strong> under CG-strict. Each session began with a fresh ledger. <a href="https://github.com/CamusFSY/countguard/blob/33745ab/data/results/r16_deepseek_agent_summary.csv">Agent results</a></p>
+      <p>In a separate evaluation, 50 routine sessions shared one ledger. CG-strict returned <strong>69.5% of 5,487</strong> publishable cells exactly. <a href="https://github.com/CamusFSY/countguard/blob/33745ab/paper/icde/selected/table1-data.csv">Table I data</a></p>
+    </div>
+  </section>
+</main>
+<script>
+  const video = document.getElementById('demo-player');
+  const poster = document.getElementById('poster');
+  function playWalkthrough(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0 || !video.canPlayType('video/mp4')) return;
+    event.preventDefault();
+    poster.hidden = true;
+    video.hidden = false;
+    video.focus();
+    if (video.ended) video.currentTime = 0;
+    video.play().catch(() => { window.location.assign(this.href); });
+  }
+  document.getElementById('play').addEventListener('click', playWalkthrough);
+  poster.addEventListener('click', playWalkthrough);
+</script>
+</body>
+</html>

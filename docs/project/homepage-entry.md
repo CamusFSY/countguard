@@ -1,0 +1,27 @@
+# Project page and sharing materials
+
+[Download the standalone project page](countguard-site.zip?raw=1) · [Social preview (PNG)](social-preview.png) · [Editable source (SVG)](social-preview.svg)
+
+## English
+
+**[CountGuard — disclosure control for aggregate SQL](https://github.com/CamusFSY/countguard)**
+
+A total can reveal a count withheld by an earlier query. CountGuard checks each new SQL count against the dataset’s release history, including answers returned to other analysts and AI agents.
+
+[12-second demo](https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md) · [Paper](https://github.com/CamusFSY/countguard/blob/main/paper/icde/main.pdf) · [Code](https://github.com/CamusFSY/countguard)
+
+## 中文
+
+**[CountGuard · 聚合 SQL 查询的披露控制](https://github.com/CamusFSY/countguard)**
+
+数据库隐藏了一个小计，下一张表的合计却可能把它暴露出来。CountGuard 会对照同一数据集此前已发布的结果，判断这次能否向研究者或 AI 智能体返回精确计数。
+
+[12 秒实机演示](https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md) · [论文](https://github.com/CamusFSY/countguard/blob/main/paper/icde/main.pdf) · [代码](https://github.com/CamusFSY/countguard)
+
+## Host the project page
+
+Extract the archive into a directory on a static website, such as `/projects/countguard/`. It includes the HTML, MP4, paper, sharing image and both poster sizes. Link to the directory from a project listing. The [mobile thumbnail](assets/matrix-detail.png) is a crop of the result matrix from the [captured console](../readme/console-record.json).
+
+Use `video/mp4` for the recording and `application/pdf` for the paper. Once the public address is known, set the page’s canonical URL and `og:url`, and point `og:image` to the hosted `social-preview.png`.
+
+To rebuild the archive from the current paper, recording and [page source](index.html), run `python3 docs/project/package_site.py` at the repository root.

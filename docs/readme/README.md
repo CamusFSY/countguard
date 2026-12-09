@@ -3,6 +3,7 @@
 | Graphic | Editable source | Evidence |
 | --- | --- | --- |
 | [Live workbench](../../demo/assets/routine-task.png) | [Running UI](../../demo/web/static/) · [Browser recorder](render.py) | [Public responses, capture sizes and screenshot hashes](console-record.json) |
+| [Project sharing image](../project/social-preview.png) | [Editable SVG](../project/social-preview.svg) | [Matrix crop](../project/assets/matrix-detail.png) from the [mobile workbench](../../demo/assets/routine-task-mobile.png) |
 | [Query path](query-path.svg) | [SVG drawing](query-path.svg) · [Layout script](query_path.py) | The query path and the two roles in [Section II of the paper](../../paper/icde/main.pdf) |
 | [Agent accuracy](accuracy.webp) | [Plotting script](accuracy.py) | Six point estimates and 95% bootstrap limits in the [fresh-session summary](../../data/results/r16_deepseek_agent_summary.csv) |
 | [Exact returns](utility.svg) | [SVG chart](utility.svg) · [Plotting script](utility.py) | [Table I](../../paper/icde/selected/table1-data.csv) and [three confirmation orders](../../data/results/r33/strata_confirm_summary.csv) |
@@ -40,3 +41,11 @@ COUNTGUARD_DATA_DIR="$PWD/data/raw/GiBleed_5.3" LG_PROJECT=readme-eunomia-synthe
 ~~~
 
 In a second terminal, run `python docs/readme/render.py`. It verifies the four breakdown decisions and two total decisions before capturing the UI and the walkthrough. The [capture record](console-record.json) includes the public replies, viewport dimensions, device scale and PNG hashes. [Current screenshots and video](../../demo/assets/) · [Original research film](../../paper/video/README.md)
+
+The [GitHub walkthrough](../project/README.md) uses a GIF made from the same MP4. To refresh it after recording, run this command at the repository root.
+
+~~~sh
+ffmpeg -y -i demo/assets/console-walkthrough.mp4 \
+  -filter_complex '[0:v]fps=8,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4' \
+  -loop 0 docs/project/assets/walkthrough.gif
+~~~
