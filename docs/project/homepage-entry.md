@@ -24,7 +24,7 @@ Extract the archive into a directory on a static website, such as `/projects/cou
 
 Link to `#release-history` to compare the two public replies or `#system-overview` for the gateway, its shared ledger, and the two roles. The withheld total is at `#blocked-reply`, the console views at `#workbench`, and the research figures at `#evaluation`. The query selector works with a keyboard and with JavaScript disabled. The figures link to the [executed notebook](../../examples/results.ipynb) and the relevant pages of the paper. The [mobile thumbnail](assets/matrix-detail.png) and [desktop matrix](assets/matrix-desktop.png) are crops of the [recorded workbench](../readme/console-record.json).
 
-The illustrated five-scenario tour is bundled for offline reading at `#five-scenarios`. Each question opens its own recorded screen. To send a reader straight to a scenario, append its fragment, for example `#scenario-s3` for the routine analysis.
+The five-scenario section at `#five-scenarios` links to the English player in `tour.html` and the Chinese one in `tour.zh-CN.html`. Both work offline after extraction. Links such as `tour.zh-CN.html#s2-2` open a particular scene and step. The earlier `#scenario-s3` link still opens the routine analysis in the project page.
 
 Use `video/mp4` for the recording and `application/pdf` for the paper. Once the public address is known, set the page’s canonical URL and `og:url`, and point `og:image` to the hosted `social-preview.png`.
 

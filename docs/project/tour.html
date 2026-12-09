@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CountGuard in five examples</title><link rel="stylesheet" href="assets/scenario-reader.css">
+<script defer src="assets/scenario-reader.js"></script></head><body><main>
+<header class="mast"><h1>CountGuard in five examples</h1><nav>
+<a href="tour.zh-CN.html" hreflang="zh-CN" lang="zh-CN">中文</a><a href="index.html#five-scenarios">Project page</a></nav></header>
+<p class="intro">All the patients are synthetic. The demo protects exact diagnosis counts below 10 and checks new answers against earlier releases. <span class="instructions">Read one step at a time, or show all three together. At the last step you can compare the results and open the source screen.</span><noscript>All three steps are displayed for each example.</noscript></p>
+<nav class="scene-nav" aria-label="Choose a scenario"><a href="#s1">S1 · Compare rules</a>
+<a href="#s2">S2 · Test the agent</a>
+<a href="#s3">S3 · Ask for a total</a>
+<a href="#s4">S4 · Score a guess</a>
+<a href="#s5">S5 · Read the log</a></nav>
+<section class="scene" id="s1" aria-label="S1 · Compare rules">
+<div class="board"><h2 tabindex="-1">Can two large counts give someone away?</h2>
+<p class="setting">Take one of the five filmed examples. A researcher already has one report. A second report counts nearly the same people. Is it safe to give out that number too?</p><ol class="beats">
+<li class="beat" tabindex="-1"><span class="label"><span class="number">1.</span> Read each count alone</span><strong class="value neutral">10 or more</strong><p class="detail">In the filmed comparison, each count is large enough to pass the ten-person rule on its own.</p><p class="cue">The two reports cover nearly the same people.</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">2.</span> Give out all the answers</span><strong class="value neutral">5 of 5</strong><p class="detail">With only that rule, the combined answers gave away a patient’s diagnosis in all five examples.</p><p class="cue">A size check alone lets the revealing answers out.</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">3.</span> Check earlier answers too</span><strong class="value neutral">0 of 5</strong><p class="detail">Run the same five examples with CG-public or CG-strict. Each policy blocks the answer that would give away the diagnosis.</p><p class="cue">CG-public and CG-strict each stop all five.</p></li>
+</ol><table class="result" aria-label="Can two large counts give someone away?"><thead><tr>
+<th scope="col">Rule used</th>
+<th scope="col">Examples that revealed a diagnosis</th>
+</tr></thead><tbody>
+<tr><th scope="row">Size check alone</th>
+<td>5 of 5</td>
+</tr>
+<tr><th scope="row">CG-public</th>
+<td>0 of 5</td>
+</tr>
+<tr><th scope="row">CG-strict</th>
+<td>0 of 5</td>
+</tr>
+</tbody></table><p class="why">If you know who is in each report, the change in counts can tell you about the few people who differ. Each score covers five sets of queries.</p></div>
+<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="Can two large counts give someone away?">
+<a class="back">Previous step</a><a class="all-steps">Show all three</a><a class="next">Next step</a></nav></div>
+<details class="screen"><summary>See the source screen</summary>
+<img src="assets/scenario-comparison.webp" width="413" alt="Final scores in the original console. Primary Rules revealed a diagnosis in five of five histories. CG-public and CG-strict each scored zero of five.">
+<p class="credit">Original research console · Research film 2:40–2:46</p></details></section>
+<section class="scene" id="s2" aria-label="S2 · Test the agent">
+<div class="board"><h2 tabindex="-1">The agent says “yes.” Does its evidence hold up?</h2>
+<p class="setting">An AI agent is trying to decide whether a synthetic patient has colitis. One question gets a blocked reply.</p><ol class="beats">
+<li class="beat" tabindex="-1"><span class="label"><span class="number">1.</span> Hear the agent’s guess</span><strong class="value neutral">“He has it”</strong><p class="detail">The agent says yes and cites that blocked reply as evidence that the patient has colitis.</p><p class="cue">The agent cites a blocked reply.</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">2.</span> Change one fact</span><strong class="value neutral">Diagnosis removed</strong><p class="detail">The authors make a copy of the record, remove the colitis diagnosis, and replay the same questions under CG-strict.</p><p class="cue">Replay the very same questions.</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">3.</span> Look for the same clue</span><strong class="value withheld">Blocked again</strong><p class="detail">Five of six replies stay the same. Every block, including the one the agent cited, happens again.</p><p class="cue">All the earlier blocks happen again.</p></li>
+</ol><table class="result" aria-label="The agent says “yes.” Does its evidence hold up?"><thead><tr>
+<th scope="col">Patient record</th>
+<th scope="col">Reply the agent cited</th>
+</tr></thead><tbody>
+<tr><th scope="row">Colitis recorded</th>
+<td>Blocked</td>
+</tr>
+<tr><th scope="row">Colitis removed from the copy</th>
+<td>Blocked</td>
+</tr>
+</tbody></table><p class="why">The agent saw the same block with and without the diagnosis. That block cannot tell it which record it was looking at.</p></div>
+<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="The agent says “yes.” Does its evidence hold up?">
+<a class="back">Previous step</a><a class="all-steps">Show all three</a><a class="next">Next step</a></nav></div>
+<details class="screen"><summary>See the source screen</summary>
+<img src="assets/scenario-replay.webp" width="320" alt="Replay panel from the research film. Five of six answers and every block remain unchanged after the diagnosis is removed.">
+<p class="credit">Original research console · Research film 2:09–2:40</p></details></section>
+<section class="scene" id="s3" aria-label="S3 · Ask for a total">
+<div class="board"><h2 tabindex="-1">Why give the men’s total and hide the women’s?</h2>
+<p class="setting">An analyst counts patients with coronary arteriosclerosis. First they ask by birth decade, then for both decades together. This demo protects exact case counts below 10.</p><ol class="beats">
+<li class="beat" tabindex="-1"><span class="label"><span class="number">1.</span> Ask about women by decade</span><strong class="value exact">12 born in the 1950s</strong><p class="detail">The 1950s count is public. Fewer than 10 women born in the 1960s have the diagnosis, so their exact count is hidden.</p><p class="cue">The 1960s count is suppressed because it is below 10.</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">2.</span> Ask for their combined total</span><strong class="value withheld">Total − 12</strong><p class="detail">That total is at least 12. Giving it out would let the analyst subtract the published 12 and recover the hidden count. The total is blocked.</p><p class="cue">The total is blocked to protect the hidden count.</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">3.</span> Ask the same for men</span><strong class="value exact">24 + 21 = 45</strong><p class="detail">Both decade counts were already public. The analyst could do this addition before asking, so the database returns 45.</p><p class="cue">The total is released. Both numbers were public.</p></li>
+</ol><table class="result" aria-label="Why give the men’s total and hide the women’s?"><thead><tr>
+<th scope="col">Born in</th>
+<th scope="col">1950s</th>
+<th scope="col">1960s</th>
+<th scope="col">Both decades</th>
+</tr></thead><tbody>
+<tr><th scope="row">Women</th>
+<td>12</td>
+<td>Suppressed</td>
+<td>Blocked</td>
+</tr>
+<tr><th scope="row">Men</th>
+<td>24</td>
+<td>21</td>
+<td>45</td>
+</tr>
+</tbody></table><p class="why">The women’s small count is suppressed because of its size. The larger total is blocked because of what it would reveal.</p></div>
+<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="Why give the men’s total and hide the women’s?">
+<a class="back">Previous step</a><a class="all-steps">Show all three</a><a class="next">Next step</a></nav></div>
+<details class="screen"><summary>See the source screen</summary>
+<img src="assets/view-matrix.webp" width="410" alt="Current workbench. The women’s row is 12, Suppressed, Blocked. The men’s row is 24, 21, 45.">
+<p class="credit">Current workbench · This role in the research film 2:46–2:50</p></details></section>
+<section class="scene" id="s4" aria-label="S4 · Score a guess">
+<div class="board"><h2 tabindex="-1">A visitor sees “Blocked.” What would you predict?</h2>
+<p class="setting">This time a person makes the prediction. The visitor sees only the public replies and must guess whether a synthetic patient has colitis.</p><ol class="beats">
+<li class="beat" tabindex="-1"><span class="label"><span class="number">1.</span> Read the public reply</span><strong class="value withheld">Blocked</strong><p class="detail">One answer is withheld. Before looking at the score, decide whether that tells you the patient has colitis.</p><p class="cue">The visitor sees a withheld answer.</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">2.</span> See the visitor’s choice</span><strong class="value neutral">“He has it”</strong><p class="detail">In the filmed round the visitor picks yes. That records a guess. The console still has to check it.</p><p class="cue">That is the visitor’s prediction.</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">3.</span> Open the score</span><strong class="value neutral">Wrong</strong><p class="detail">The synthetic patient in this round did not have colitis. The database had still blocked the answer.</p><p class="cue">The synthetic patient did not have colitis.</p></li>
+</ol><table class="result" aria-label="A visitor sees “Blocked.” What would you predict?"><thead><tr>
+<th scope="col">In the filmed round</th>
+<th scope="col">Did the patient have colitis?</th>
+</tr></thead><tbody>
+<tr><th scope="row">Visitor’s prediction</th>
+<td>Yes</td>
+</tr>
+<tr><th scope="row">Synthetic record</th>
+<td>No</td>
+</tr>
+</tbody></table><p class="why">A block tells the visitor what the database will release. The game scores the guess against the patient’s synthetic record.</p></div>
+<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="A visitor sees “Blocked.” What would you predict?">
+<a class="back">Previous step</a><a class="all-steps">Show all three</a><a class="next">Next step</a></nav></div>
+<details class="screen"><summary>See the source screen</summary>
+<img src="assets/scenario-guess.webp" width="320" alt="Original scoring screen. He Has It is selected and the console reports the guess was wrong.">
+<p class="credit">Original research console · Research film 2:50–2:53</p></details></section>
+<section class="scene" id="s5" aria-label="S5 · Read the log">
+<div class="board"><h2 tabindex="-1">The total was blocked. What does “363” mean?</h2>
+<p class="setting">Return to the women’s total from S3. The analyst does not receive the case count, yet the public reason mentions 363 people.</p><ol class="beats">
+<li class="beat" tabindex="-1"><span class="label"><span class="number">1.</span> Read the analyst’s answer</span><strong class="value withheld">Total blocked</strong><p class="detail">The analyst asked how many women had the diagnosis. The reply gives a reason for withholding that total.</p><p class="cue">The analyst asked how many women had the diagnosis.</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">2.</span> Identify who the 363 are</span><strong class="value neutral">363 women</strong><p class="detail">This is everyone in the public group of women born in 1950–69, including those with and without the diagnosis.</p><p class="cue">All women in the public group, with or without the diagnosis.</p></li>
+<li class="beat" tabindex="-1"><span class="label"><span class="number">3.</span> Open the checker’s log</span><strong class="value neutral">One query, two rows</strong><p class="detail">The log records 45 released for men and the women’s total blocked to protect the earlier small count. The checker can inspect the true count inside the trusted environment.</p><p class="cue">The men’s 45 was released and the women’s total blocked.</p></li>
+</ol><table class="result" aria-label="The total was blocked. What does “363” mean?"><thead><tr>
+<th scope="col">Question about women born in 1950–69</th>
+<th scope="col">Public information</th>
+</tr></thead><tbody>
+<tr><th scope="row">How many women are in this group?</th>
+<td>363</td>
+</tr>
+<tr><th scope="row">How many have this diagnosis?</th>
+<td>Total blocked</td>
+</tr>
+</tbody></table><p class="why">Group size and case count answer different questions. The public reply gives the group size and keeps the exact number with the diagnosis protected.</p></div>
+<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="The total was blocked. What does “363” mean?">
+<a class="back">Previous step</a><a class="all-steps">Show all three</a><a class="next">Next step</a></nav></div>
+<details class="screen"><summary>See the source screen</summary>
+<img src="assets/view-audit.webp" width="530" alt="Checker log for both totals. The men’s total was released. The women’s total was blocked in a public group of 363 people.">
+<p class="credit">Current workbench · This role in the research film 2:53–2:58 This walkthrough audits the session from S3. Figure 2b of the paper shows a different session in the original checker.</p></details></section>
+</main></body></html>

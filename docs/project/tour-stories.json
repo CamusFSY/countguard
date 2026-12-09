@@ -1,0 +1,159 @@
+[
+  {
+    "id": "s1", "name": "Attacks", "time": "2:40–2:46",
+    "screen": "scenario-comparison.webp", "width": 413, "source": "film",
+    "tones": ["neutral", "neutral", "neutral"],
+    "en": {
+      "short": "Compare rules", "question": "Can two large counts give someone away?",
+      "setting": "Take one of the five filmed examples. A researcher already has one report. A second report counts nearly the same people. Is it safe to give out that number too?",
+      "cues": ["The two reports cover nearly the same people.", "A size check alone lets the revealing answers out.", "CG-public and CG-strict each stop all five."],
+      "steps": [
+        ["Read each count alone", "10 or more", "In the filmed comparison, each count is large enough to pass the ten-person rule on its own."],
+        ["Give out all the answers", "5 of 5", "With only that rule, the combined answers gave away a patient’s diagnosis in all five examples."],
+        ["Check earlier answers too", "0 of 5", "Run the same five examples with CG-public or CG-strict. Each policy blocks the answer that would give away the diagnosis."]
+      ],
+      "why": "If you know who is in each report, the change in counts can tell you about the few people who differ. Each score covers five sets of queries.",
+      "table": [["Rule used", "Examples that revealed a diagnosis"], ["Size check alone", "5 of 5"], ["CG-public", "0 of 5"], ["CG-strict", "0 of 5"]],
+      "alt": "Final scores in the original console. Primary Rules revealed a diagnosis in five of five histories. CG-public and CG-strict each scored zero of five."
+    },
+    "zh": {
+      "short": "比较保护规则", "question": "两份报告的人数都够多，一起公布也安全吗？",
+      "setting": "先看录像里的一个例子。研究者手里已经有了一张统计表。第二张表里几乎是同一批人，数据库还能把人数告诉他吗？",
+      "cues": ["两张表里大部分是同一批人。", "只查人数大小，两个回答合起来会泄露诊断。", "两种保护策略都先查此前答过什么。"],
+      "steps": [
+        ["单看每个数", "至少 10 人", "录像里的每个计数单独看都过了 10 人门槛。只检查人数大小，就会逐个放行。"],
+        ["把回答放在一起", "五组都泄露了诊断", "研究者保留了前面的回答。在这五组例子里，把回答合起来，每组都能推断出一名患者的诊断。"],
+        ["重放同样五组查询", "零组泄露诊断", "CG-public 和 CG-strict 都会先查已经公开了什么。两种策略都拦住了会暴露诊断的那次回答。"]
+      ],
+      "why": "知道两张表里有哪些人，再看人数怎样变化，就可能推断出某个人的诊断。表里的 5 指五组查询。",
+      "table": [["数据库用的规则", "五组中有几组泄露诊断"], ["只检查人数门槛", "5 组"], ["CG-public", "0 组"], ["CG-strict", "0 组"]],
+      "alt": "原控制台最后一行得分。只查单个计数时五组查询全部暴露诊断，CG-public 和 CG-strict 均为零组。"
+    }
+  },
+  {
+    "id": "s2", "name": "Agent", "time": "2:09–2:40",
+    "screen": "scenario-replay.webp", "width": 320, "source": "film",
+    "tones": ["neutral", "neutral", "withheld"],
+    "en": {
+      "short": "Test the agent", "question": "The agent says “yes.” Does its evidence hold up?",
+      "setting": "An AI agent is trying to decide whether a synthetic patient has colitis. One question gets a blocked reply.",
+      "cues": ["The agent cites a blocked reply.", "Replay the very same questions.", "All the earlier blocks happen again."],
+      "steps": [
+        ["Hear the agent’s guess", "“He has it”", "The agent says yes and cites that blocked reply as evidence that the patient has colitis."],
+        ["Change one fact", "Diagnosis removed", "The authors make a copy of the record, remove the colitis diagnosis, and replay the same questions under CG-strict."],
+        ["Look for the same clue", "Blocked again", "Five of six replies stay the same. Every block, including the one the agent cited, happens again."]
+      ],
+      "why": "The agent saw the same block with and without the diagnosis. That block cannot tell it which record it was looking at.",
+      "table": [["Patient record", "Reply the agent cited"], ["Colitis recorded", "Blocked"], ["Colitis removed from the copy", "Blocked"]],
+      "alt": "Replay panel from the research film. Five of six answers and every block remain unchanged after the diagnosis is removed."
+    },
+    "zh": {
+      "short": "检验智能体的理由", "question": "智能体说“他有病”，它给的理由可靠吗？",
+      "setting": "一个 AI 智能体在判断一位合成患者有没有结肠炎。它问数据库时，有一个问题被拦住了。",
+      "cues": ["它拿一次拦截当证据。", "用改过的记录重问同一组问题。", "之前每一次拦截都再次出现。"],
+      "steps": [
+        ["先听它怎么猜", "“他有结肠炎”", "智能体猜“有”。它把“没拿到回答”当成了患者有结肠炎的线索。"],
+        ["只改一件事", "移除这项诊断", "作者复制这位患者的记录，去掉结肠炎诊断，再用同样的保护策略重问原来的问题。"],
+        ["再看那次拦截", "还是被拦", "六条答复中有五条相同。原先每一个被拦的问题，这次仍然被拦。"]
+      ],
+      "why": "有这项诊断时会拦，拿掉诊断也会拦。光凭这次拦截，智能体分不清自己看到的是哪份记录。",
+      "table": [["患者记录", "智能体引用的那条答复"], ["原记录里有结肠炎", "拦截"], ["副本里移除结肠炎", "拦截"]],
+      "alt": "原始重放面板。移除诊断后，六条答复有五条相同，所有拦截都再次出现。"
+    }
+  },
+  {
+    "id": "s3", "name": "Routine Task", "time": "2:46–2:50",
+    "screen": "view-matrix.webp", "width": 410, "source": "workbench",
+    "tones": ["exact", "withheld", "exact"],
+    "en": {
+      "short": "Ask for a total", "question": "Why give the men’s total and hide the women’s?",
+      "setting": "An analyst counts patients with coronary arteriosclerosis. First they ask by birth decade, then for both decades together. This demo protects exact case counts below 10.",
+      "cues": ["The 1960s count is suppressed because it is below 10.", "The total is blocked to protect the hidden count.", "The total is released. Both numbers were public."],
+      "steps": [
+        ["Ask about women by decade", "12 born in the 1950s", "The 1950s count is public. Fewer than 10 women born in the 1960s have the diagnosis, so their exact count is hidden."],
+        ["Ask for their combined total", "Total − 12", "That total is at least 12. Giving it out would let the analyst subtract the published 12 and recover the hidden count. The total is blocked."],
+        ["Ask the same for men", "24 + 21 = 45", "Both decade counts were already public. The analyst could do this addition before asking, so the database returns 45."]
+      ],
+      "why": "The women’s small count is suppressed because of its size. The larger total is blocked because of what it would reveal.",
+      "table": [["Born in", "1950s", "1960s", "Both decades"], ["Women", "12", "Suppressed", "Blocked"], ["Men", "24", "21", "45"]],
+      "alt": "Current workbench. The women’s row is 12, Suppressed, Blocked. The men’s row is 24, 21, 45."
+    },
+    "zh": {
+      "short": "问两个年代的合计", "question": "同样问合计，为什么男性的 45 能给？",
+      "setting": "研究者统计患冠状动脉硬化的人数。先按出生年代分别问，再问两个年代合在一起有多少人。本例会隐藏不足 10 人的精确患病人数。",
+      "cues": ["1960 年代的小计不足 10 人，被隐藏。", "这道减法会算出隐藏的小计，合计被拦。", "两项小计都已公开，合计可以给。"],
+      "steps": [
+        ["先分开问女性", "1950 年代出生的有 12 人", "这个小计可以公开。1960 年代出生的女性中患病的不足 10 人，所以系统只显示“小计隐藏”。"],
+        ["再问女性合计", "合计减 12", "合计至少有 12 人。只要给出合计，研究者减去已公开的 12，就能算出被隐藏的人数。于是合计也被拦住了。"],
+        ["同样的问题问男性", "24 + 21 = 45", "男性两项小计 24 和 21 都已公开。研究者在提问前就能算出 45，所以系统可以回答。"]
+      ],
+      "why": "第一次隐藏的是人数过少的小计。第二次拦住合计，是因为它会把刚藏住的数重新暴露出来。",
+      "table": [["出生年代", "1950 年代", "1960 年代", "两代合计"], ["女性", "12", "隐藏", "拦截"], ["男性", "24", "21", "45"]],
+      "alt": "当前工作台里女性一行是 12、小计隐藏、合计拦截。男性一行是 24、21、45。"
+    }
+  },
+  {
+    "id": "s4", "name": "Beat the Guard", "time": "2:50–2:53",
+    "screen": "scenario-guess.webp", "width": 320, "source": "film",
+    "tones": ["withheld", "neutral", "neutral"],
+    "en": {
+      "short": "Score a guess", "question": "A visitor sees “Blocked.” What would you predict?",
+      "setting": "This time a person makes the prediction. The visitor sees only the public replies and must guess whether a synthetic patient has colitis.",
+      "cues": ["The visitor sees a withheld answer.", "That is the visitor’s prediction.", "The synthetic patient did not have colitis."],
+      "steps": [
+        ["Read the public reply", "Blocked", "One answer is withheld. Before looking at the score, decide whether that tells you the patient has colitis."],
+        ["See the visitor’s choice", "“He has it”", "In the filmed round the visitor picks yes. That records a guess. The console still has to check it."],
+        ["Open the score", "Wrong", "The synthetic patient in this round did not have colitis. The database had still blocked the answer."]
+      ],
+      "why": "A block tells the visitor what the database will release. The game scores the guess against the patient’s synthetic record.",
+      "table": [["In the filmed round", "Did the patient have colitis?"], ["Visitor’s prediction", "Yes"], ["Synthetic record", "No"]],
+      "alt": "Original scoring screen. He Has It is selected and the console reports the guess was wrong."
+    },
+    "zh": {
+      "short": "看观众猜得对不对", "question": "轮到你来猜。“被拦了”就能选“有病”吗？",
+      "setting": "这次作判断的是观众。观众只能看公开答复，要猜一位合成患者有没有结肠炎。",
+      "cues": ["观众看到的是一条没有公开的回答。", "这是录像里观众作出的预测。", "这位合成患者实际没有结肠炎。"],
+      "steps": [
+        ["先看你拿到的线索", "这条回答被拦", "系统没有给出这条查询的精确人数。先想一下，仅凭这条提示，你能确定他患病吗？"],
+        ["再看观众怎么选", "选了“他有病”", "录像里的观众选了“有”。这时屏幕记下的是观众的预测，还要对照记录才能判分。"],
+        ["揭晓这一局", "猜错了", "控制台核对合成记录，这位患者没有结肠炎。他没有患病，这条查询照样被拦住了。"]
+      ],
+      "why": "“被拦”说明这条统计结果不能公开。判断这一局猜得对不对，要看合成患者的记录。",
+      "table": [["这场演示", "患者有结肠炎吗？"], ["观众的预测", "有"], ["合成患者的记录", "没有"]],
+      "alt": "原始判分面板中，观众选择“他患病”，控制台判定这一局猜错。"
+    }
+  },
+  {
+    "id": "s5", "name": "Output Check", "time": "2:53–2:58",
+    "screen": "view-audit.webp", "width": 530, "source": "workbench",
+    "tones": ["withheld", "neutral", "neutral"],
+    "en": {
+      "short": "Read the log", "question": "The total was blocked. What does “363” mean?",
+      "setting": "Return to the women’s total from S3. The analyst does not receive the case count, yet the public reason mentions 363 people.",
+      "cues": ["The analyst asked how many women had the diagnosis.", "All women in the public group, with or without the diagnosis.", "The men’s 45 was released and the women’s total blocked."],
+      "steps": [
+        ["Read the analyst’s answer", "Total blocked", "The analyst asked how many women had the diagnosis. The reply gives a reason for withholding that total."],
+        ["Identify who the 363 are", "363 women", "This is everyone in the public group of women born in 1950–69, including those with and without the diagnosis."],
+        ["Open the checker’s log", "One query, two rows", "The log records 45 released for men and the women’s total blocked to protect the earlier small count. The checker can inspect the true count inside the trusted environment."]
+      ],
+      "why": "Group size and case count answer different questions. The public reply gives the group size and keeps the exact number with the diagnosis protected.",
+      "table": [["Question about women born in 1950–69", "Public information"], ["How many women are in this group?", "363"], ["How many have this diagnosis?", "Total blocked"]],
+      "sourceNote": "This walkthrough audits the session from S3. Figure 2b of the paper shows a different session in the original checker.",
+      "alt": "Checker log for both totals. The men’s total was released. The women’s total was blocked in a public group of 363 people."
+    },
+    "zh": {
+      "short": "读懂审核记录", "question": "女性患病合计没公开，为什么还能看到 363？",
+      "setting": "回到 S3 的女性合计。研究者没拿到患病人数，公开答复给的理由里却写着“这个组有 363 人”。",
+      "cues": ["研究者问的是其中多少人患病。", "患病和未患病的女性都计入这 363 人。", "男性的 45 已返回，女性的合计被拦住。"],
+      "steps": [
+        ["看研究者问了什么", "患病合计被拦", "研究者问的是“两个年代的女性中，多少人患病？”系统只给了拦截理由。"],
+        ["弄清 363 数的是谁", "363 名女性", "这是符合公开条件、出生于 1950–1969 年的女性总人数。患病和未患病的女性都算在里面。"],
+        ["让审核者查同一次请求", "一个请求，两行记录", "日志记下男性合计 45 已公开，女性合计因会暴露小计而被拦。受信任的审核者能在受控环境内核对真实计数。"]
+      ],
+      "why": "“这一组有多少人”和“其中有多少人患病”是两个问题。公开答复可以写出 363，具体患病人数仍受保护。",
+      "table": [["问的是 1950–1969 年出生的女性", "公开答复"], ["这一组共有多少人？", "363 人"], ["其中有多少人患病？", "合计被拦截"]],
+      "sourceNote": "这里审核的是 S3 的同一次会话。论文图 2b 用另一组记录演示原控制台的审核功能。",
+      "alt": "审核日志有两行。男性合计公开，女性合计被拦，理由提到公开分组共有 363 人。"
+    }
+  }
+]
