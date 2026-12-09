@@ -2,22 +2,24 @@
 
 CountGuard checks each new SQL count against what the same dataset has already released. If a total would let an analyst or AI agent recover a hidden diagnosis count, CountGuard withholds it.
 
-[12-second demo](docs/project/README.md) · [System overview](#system-overview) · [Four-page paper](paper/icde/main.pdf) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
+[Five demo scenarios](docs/project/scenarios.md) · [12-second recording](docs/project/README.md) · [System overview](#system-overview) · [Four-page paper](paper/icde/main.pdf) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
 
 <a name="why-does-one-total-get-released-and-the-other-withheld"></a>
 
 ## Two questions about the same patients
 
-An analyst counts patients with coronary arteriosclerosis in the synthetic Eunomia cohort. First they ask how many men and women were born in the 1950s and in the 1960s. Then they ask for a single total across those decades for each sex.
+Suppose the members of a small group are known. Publishing that every member has a condition discloses each person’s diagnosis. To protect small counts, **this demo withholds the exact number whenever fewer than 10 people in a group have the diagnosis**. Here an analyst counts patients with coronary arteriosclerosis by sex and birth decade, then asks for totals by sex across the same two decades. All the patients are synthetic.
 
 <a href="docs/project/README.md#the-two-recorded-queries">
   <picture>
     <source media="(max-width: 760px)" srcset="docs/readme/hidden-total-mobile.svg">
-    <img src="docs/readme/hidden-total.svg" width="100%" alt="The first query finds that 12 women with coronary arteriosclerosis were born in the 1950s and withholds the 1960s count. The second asks for the combined total. An analyst could subtract 12 from that total to recover the hidden count, so CountGuard blocks it. For men, both counts are public and CountGuard returns 24 + 21 = 45.">
+    <img src="docs/readme/hidden-total.svg" width="100%" alt="The demo protects exact diagnosis counts below 10. For women, the first query releases 12 for the 1950s and suppresses the 1960s count because fewer than 10 have the diagnosis. The total would reveal that count after subtracting 12, so it is blocked. Both men’s counts are public and 24 + 21 = 45 is released.">
   </picture>
 </a>
 
-For women, **total − 12** would give away how many were born in the 1960s, so CountGuard withholds the total. For men, both decade counts were already public, so CountGuard returns **24 + 21 = 45**.
+For women born in the 1960s, **Suppressed** means the case count fell below 10. The women’s total is already at least 12. It is **Blocked** because **total − 12** would disclose that earlier count. The same rules release the men’s **24 + 21 = 45** because both counts are already public.
+
+This routine task is **S3** in the paper. The illustrated tour also covers policy comparisons, an agent replay, a prediction game, and the trusted checker. [Five-scenario guide](docs/project/scenarios.md) · [五个场景的中文导览](docs/project/scenarios.zh-CN.md)
 
 <details>
 <summary>See the first query, broken down by birth decade</summary>

@@ -2,6 +2,8 @@
 
 Use the [quick start](../README.md#run-the-console) to install the dependencies and synthetic Eunomia data. The public workbench runs **Routine task** and **Output check**. The **Recordings** tab includes a walkthrough of this build and the original five-scenario research film.
 
+The [five-scenario guide](../docs/project/scenarios.md) pairs each research scenario with a recorded screen and explains which decisions appear in this workbench. [中文导览](../docs/project/scenarios.zh-CN.md)
+
 ![The live CountGuard result matrix, with women’s total selected after two routine requests.](assets/routine-task.png)
 
 1. With a fresh ledger, leave **Coronary arteriosclerosis** selected. **Run breakdown** returns counts by sex and birth decade. **Run totals** asks for counts by sex across both decades.

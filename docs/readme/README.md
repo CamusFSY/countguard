@@ -2,7 +2,8 @@
 
 | Graphic | Editable source | Evidence |
 | --- | --- | --- |
-| [Why block the women’s total?](hidden-total.svg) · [Phone layout](hidden-total-mobile.svg) | [Homepage figure script](hidden_total.py) | Two [recorded public replies](console-record.json) on the same synthetic cohort |
+| [Why block a total above 10?](hidden-total.svg) · [Phone layout](hidden-total-mobile.svg) | [Homepage figure script](hidden_total.py) | Two [recorded public replies](console-record.json) on the same synthetic cohort |
+| [Five-scenario guide](../project/scenarios.md) · [中文](../project/scenarios.zh-CN.md) | [Crop the three research-console details](scenario_crops.py) | The [original film captures](../../video/public/ui4/) supply S1, S2 and S4. S3 and S5 use the [current workbench captures](../project/README.md#the-workbench-in-three-views). |
 | [Live workbench](../../demo/assets/routine-task.png) | [Running UI](../../demo/web/static/) · [Browser recorder](render.py) | [Public responses, capture sizes and screenshot hashes](console-record.json) |
 | [Decade counts](decision-decades.svg) · [Totals by sex](decision-totals.svg) | [Editable vector drawing script](decision_figure.py) | The two [public replies](console-record.json) contain 24, 21 and 12 in the breakdown and 45 in the totals. |
 | [Console gallery](workbench-views.webp) · [Phone layout](workbench-views-mobile.webp) | [Capture and layout script](workbench_views.py) | [Original panels](../project/README.md#the-workbench-in-three-views) |
@@ -34,6 +35,7 @@ python docs/readme/utility.py
 python docs/readme/overhead.py
 python docs/readme/decision_figure.py
 python docs/readme/hidden_total.py
+python docs/readme/scenario_crops.py
 ~~~
 
 To export the sharing cover with its embedded fonts at 1,280 × 640, run `python docs/readme/decision_figure.py --cover-png` with Playwright and Chromium installed.

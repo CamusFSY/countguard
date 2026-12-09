@@ -8,7 +8,7 @@
 
 A total can reveal a count withheld by an earlier query. CountGuard checks each new SQL count against the dataset’s release history, including answers returned to other analysts and AI agents.
 
-[12-second demo](https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md) · [Paper](https://github.com/CamusFSY/countguard/blob/main/paper/icde/main.pdf) · [Code](https://github.com/CamusFSY/countguard)
+[Five demo scenarios](https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md) · [12-second demo](https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md) · [Paper](https://github.com/CamusFSY/countguard/blob/main/paper/icde/main.pdf) · [Code](https://github.com/CamusFSY/countguard)
 
 ## 中文
 
@@ -16,13 +16,15 @@ A total can reveal a count withheld by an earlier query. CountGuard checks each 
 
 数据库隐藏了一个小计，下一张表的合计却可能把它暴露出来。CountGuard 会对照同一数据集此前已发布的结果，判断这次能否向研究者或 AI 智能体返回精确计数。
 
-[12 秒实机演示](https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md) · [论文](https://github.com/CamusFSY/countguard/blob/main/paper/icde/main.pdf) · [代码](https://github.com/CamusFSY/countguard)
+[五个演示场景](https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.zh-CN.md) · [12 秒实机演示](https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md) · [论文](https://github.com/CamusFSY/countguard/blob/main/paper/icde/main.pdf) · [代码](https://github.com/CamusFSY/countguard)
 
 ## Host the project page
 
 Extract the archive into a directory on a static website, such as `/projects/countguard/`. It includes the page, original recording, paper, public response JSON and images. A visitor can select **45** or **Blocked** in the captured matrix to inspect the corresponding reply. The same rows are accessible with the keyboard beneath the image. The page runs on a static host.
 
 Link to `#release-history` to compare the two public replies or `#system-overview` for the gateway, its shared ledger, and the two roles. The withheld total is at `#blocked-reply`, the console views at `#workbench`, and the research figures at `#evaluation`. The query selector works with a keyboard and with JavaScript disabled. The figures link to the [executed notebook](../../examples/results.ipynb) and the relevant pages of the paper. The [mobile thumbnail](assets/matrix-detail.png) and [desktop matrix](assets/matrix-desktop.png) are crops of the [recorded workbench](../readme/console-record.json).
+
+The illustrated five-scenario tour is bundled for offline reading at `#five-scenarios`. Each question opens its own recorded screen. To send a reader straight to a scenario, append its fragment, for example `#scenario-s3` for the routine analysis.
 
 Use `video/mp4` for the recording and `application/pdf` for the paper. Once the public address is known, set the page’s canonical URL and `og:url`, and point `og:image` to the hosted `social-preview.png`.
 
