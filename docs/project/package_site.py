@@ -7,17 +7,21 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
 PROJECT = Path(__file__).resolve().parent
-MEDIA = {
+LINKED_FILES = {
     "../../demo/assets/console-walkthrough.mp4": "assets/console-walkthrough.mp4",
     "../../paper/icde/main.pdf": "assets/countguard-paper.pdf",
+    "../readme/console-record.json": "assets/console-record.json",
 }
-VISUALS = ("social-preview.png", "assets/matrix-detail.png", "assets/workbench-poster.jpg")
+VISUALS = (
+    "social-preview.png", "assets/matrix-detail.png", "assets/matrix-desktop.png",
+    "assets/workbench-poster.jpg",
+)
 
 
 def package_site():
     page = (PROJECT / "index.html").read_text(encoding="utf-8")
     files = {name: (PROJECT / name).read_bytes() for name in VISUALS}
-    for source, destination in MEDIA.items():
+    for source, destination in LINKED_FILES.items():
         if source not in page:
             raise ValueError(f"Expected a link to {source} in index.html")
         page = page.replace(source, destination)

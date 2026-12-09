@@ -9,6 +9,6 @@ Why can the console return 45 for men and withhold the total for women? This 12-
 
 [Original MP4](../../demo/assets/console-walkthrough.mp4?raw=1) · [Paper](../../paper/icde/main.pdf) · [Run the console](../../README.md#run-the-console)
 
-The first request releases 24 and 21 for men. Their total of 45 reveals nothing beyond those two counts. For women, the first request withholds the 1960s count. The second request consults that same release history and withholds the total. The public response records a status for the withheld cells. [Inspect both responses](../readme/console-record.json)
+The first request releases 24 and 21 for men, which already determine the total of 45. For women, the first request withholds the 1960s count. The second request consults that same release history and withholds the total. [Inspect either result on GitHub](../../README.md#why-does-one-total-get-released-and-the-other-withheld) · [Both recorded replies](../readme/console-record.json)
 
 [Phone screenshot](../../demo/assets/routine-task-mobile.png) · [Original five-scenario research film](../../paper/video/README.md) · [Project page and sharing materials](homepage-entry.md)
