@@ -24,7 +24,14 @@ python docs/readme/utility.py
 
 ## Capture the actual product
 
-The README and console guide display the same desktop PNG. Its mobile counterpart is a full 390 × 844 viewport from the same running session. The connector in the matrix is interactive in the app. All three screenshots are saved directly by Chromium. The walkthrough records browser frames while the two requests are submitted and inspected.
+The repository homepage zooms in on the result matrix. The full desktop screenshot in the console guide and the 390 × 844 phone screenshot come from the same run. Chromium captures both at two device pixels per CSS pixel. The walkthrough records the two requests as they are submitted and inspected.
+
+The [desktop crop](../project/assets/matrix-desktop.png) covers 1,614 × 730 source pixels starting at (660, 470). The [phone crop](../project/assets/matrix-detail.png) covers 716 × 608 pixels starting at (32, 736). The project page makes the two total cells selectable so the reader can inspect the matching public JSON. To reproduce the crops from these screenshots, run the following at the repository root.
+
+~~~sh
+ffmpeg -y -i demo/assets/routine-task.png -vf crop=1614:730:660:470 -frames:v 1 docs/project/assets/matrix-desktop.png
+ffmpeg -y -i demo/assets/routine-task-mobile.png -vf crop=716:608:32:736 -frames:v 1 docs/project/assets/matrix-detail.png
+~~~
 
 Install [the console and synthetic data](../../README.md#run-the-console), FFmpeg, and Playwright. The recorder uses installed Chromium when available.
 
