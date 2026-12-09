@@ -49,6 +49,11 @@
     .replies h2,.evidence h2 { font-size:1.24rem; letter-spacing:-.028em; margin-bottom:.7rem; }
     .reply-heading { display:flex; align-items:baseline; justify-content:space-between; gap:.3rem 1rem; flex-wrap:wrap; }
     .reply-heading a { font-size:.9rem; }
+    .overview { border-top:1px solid var(--line); margin:clamp(1.5rem,3vw,2.4rem) 0; padding-top:1.05rem; }
+    .overview h2 { margin:0; font-size:1.24rem; letter-spacing:-.028em; }
+    .overview figure { margin:.65rem 0 0; }
+    .overview picture,.overview img { display:block; width:100%; height:auto; }
+    .overview figcaption { max-width:64rem; }
     .records { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.0rem,4vw,4.5rem); }
     .records details { border-block:1px solid var(--line); align-self:start; scroll-margin:1rem; }
     .records summary { padding:.72rem .15rem; cursor:pointer; font-weight:600; }
@@ -90,6 +95,7 @@
     .study-figure { grid-template-columns:minmax(13rem,.34fr) minmax(0,1fr); }
     @media(max-width:760px) {
       .paper-header { grid-template-columns:1fr; gap:.5rem; }
+      .overview picture { max-width:32rem; margin-inline:auto; }
       .paper-header .subject { margin-bottom:0; }
       .query-steps h2 { flex:0 0 100%; }
     }
@@ -146,6 +152,19 @@
       </div>
     </fieldset>
     <p class="figure-note">The first query counts people with coronary arteriosclerosis by birth decade. The second asks for totals across the same two decades in the synthetic Eunomia cohort. <a href="../readme/console-record.json">Recorded replies</a></p>
+  </section>
+  <section class="overview" id="system-overview" aria-labelledby="overview-title">
+    <div class="reply-heading">
+      <h2 id="overview-title">System overview</h2>
+      <a href="../../paper/icde/main.pdf#page=2">Figure 1 in the paper</a>
+    </div>
+    <figure>
+      <picture>
+        <source media="(max-width:760px)" srcset="../readme/query-path-mobile.svg" width="390" height="523">
+        <img src="../readme/query-path.svg" width="1000" height="350" alt="The web console and an MCP client send aggregate SQL to CountGuard. The gateway reads a frozen DuckDB snapshot and checks each cell against a shared ledger. The caller receives an exact count or a withheld status. The trusted checker can inspect the true count and the rule.">
+      </picture>
+      <figcaption>The gateway remembers what it has released to any session on the same dataset version. The analyst or agent sees the public reply. A trusted checker can also inspect the count behind a withheld result.</figcaption>
+    </figure>
   </section>
   <div class="project" id="recorded-console">
     <div>
