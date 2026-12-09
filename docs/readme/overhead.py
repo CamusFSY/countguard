@@ -4,10 +4,12 @@ from math import ceil
 from pathlib import Path
 import re
 
+from web_style import DOT, INK, MUTED, PAPER, RULE, TEAL, svg_type
+
 HERE = Path(__file__).resolve().parent
 MANUSCRIPT = HERE.parents[1] / "paper/icde/main.tex"
 NAMES = ("CG-public", "CG-standard", "CG-strict")
-COLORS = ("#b2b9ff", "#f0c6a5", "#dadcf8")
+COLORS = (MUTED, DOT, TEAL)
 
 
 def reported_medians():
@@ -34,14 +36,16 @@ def draw(values, mobile):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         '<title id="title">Median extra time per query</title>',
         '<desc id="desc">' + ", ".join(f"{name} {value} milliseconds" for name, value in zip(NAMES, values)) + '. One million synthetic people, 281 supported queries out of 300.</desc>',
-        '<style>text{font-family:Inter,Arial,sans-serif;fill:#f0f5f6}.value{font-family:Georgia,Liberation Serif,serif;font-size:31px}.policy{font-size:15px}.tick{font-size:12px;fill:#c1d0d6}</style>',
-        '<rect width="100%" height="100%" fill="#242941"/>',
-        f'<path d="M{margin} {y}H{width-margin}" stroke="#c3c6d3" stroke-width="1.4"/>',
+        svg_type(),
+        f'<style>text{{fill:{INK}}}.value{{fill:{TEAL};font-weight:600;font-size:28px}}'
+        f'.policy{{font-size:14px}}.tick{{font-size:12px;fill:{MUTED}}}</style>',
+        f'<rect width="100%" height="100%" fill="{PAPER}"/>',
+        f'<path d="M{margin} {y}H{width-margin}" stroke="{MUTED}" stroke-width="1.4"/>',
     ]
     for i in range(21):
         x = position(limit * i / 20)
         length = 9 if i % 5 == 0 else 4
-        svg.append(f'<path d="M{x:g} {y+2}v{length}" stroke="#9da3b7"/>')
+        svg.append(f'<path d="M{x:g} {y+2}v{length}" stroke="{RULE}"/>')
         if i % 5 == 0:
             label = f"{limit * i / 20:g}" + (" ms" if i == 20 else "")
             svg.append(f'<text class="tick" text-anchor="middle" x="{x:g}" y="{y+27}">{label}</text>')
@@ -61,7 +65,7 @@ def draw(values, mobile):
             mark = f'<path d="M{x:g} {y-7}l7 7-7 7-7-7Z"'
         else:
             mark = f'<rect x="{x-5.7:g}" y="{y-5.7}" width="11.4" height="11.4"'
-        svg.append(mark + f' fill="{color}" stroke="#242941" stroke-width="1.5"/>')
+        svg.append(mark + f' fill="{color}" stroke="{PAPER}" stroke-width="1.5"/>')
         svg.append(f'<text class="value" text-anchor="middle" x="{label_x:g}" y="{value_y}">{value} ms</text>')
         svg.append(f'<text class="policy" text-anchor="middle" x="{label_x:g}" y="{policy_y}">{name}</text>')
     svg.append("</svg>")

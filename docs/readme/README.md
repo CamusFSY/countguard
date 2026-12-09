@@ -15,7 +15,9 @@
 
 The exact-return chart uses the final public, standard, and strict rows of Table I. For the mixed workload it reads `exact_utility_tableI` for the `crowd` rows. The open circle and filled diamond pair the `none` and `sex_20y` settings within each order. All shares use the Table I denominator of 5,487 publishable cells.
 
-In the query diagrams, the blue shades distinguish the two decades. Each tile represents one person in a released aggregate. Hatching has a fixed shape for a withheld value. The project page can animate the 24 and 21 tiles into the group of 45 when the reader selects Q2. The still diagrams also work offline and with reduced motion.
+In the query diagrams, the two teal shades distinguish the two decades. Each tile represents one person in a released aggregate. Hatching has a fixed shape for a withheld value. The project page can animate the 24 and 21 tiles into the group of 45 when the reader selects Q2. The still diagrams also work offline and with reduced motion.
+
+The white ground, charcoal labels, teal marks and rust withholding symbol use the [paper’s figure palette](../../paper/figures/figure_style.py). The web figures use the regular and semibold faces of [Inter](../../video/public/fonts/LICENSE-Inter.txt). Each editable SVG carries its own font subset. To rebuild the subsets from the original OTFs, run `python docs/readme/web_style.py` with FontTools installed.
 
 ## Render the scientific figures
 
@@ -32,7 +34,7 @@ python docs/readme/overhead.py
 python docs/readme/decision_figure.py
 ~~~
 
-To export the generated sharing cover to PNG, run `inkscape docs/project/social-preview.svg --export-filename=docs/project/social-preview.png`.
+To export the sharing cover with its embedded fonts at 1,280 × 640, run `python docs/readme/decision_figure.py --cover-png` with Playwright and Chromium installed.
 
 ## Capture the actual product
 

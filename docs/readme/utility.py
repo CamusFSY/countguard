@@ -5,8 +5,11 @@ from io import StringIO
 from pathlib import Path
 
 import matplotlib as mpl
+from matplotlib import font_manager
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
+
+from web_style import FAMILY, FONT_SOURCE, INK, MUTED, PAPER, RULE, TEAL, WASH, svg_type
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -15,8 +18,6 @@ POLICIES = (
     ("CG-standard", "D4SD2-LG-standard+both"),
     ("CG-strict", "D4FSDRT-LG-strict+range+totals"),
 )
-PAPER, INK, MUTED, RULE = "#f7f8f2", "#183c32", "#4d6257", "#cbd5cb"
-TEAL, RUST = "#216452", "#96512f"
 
 def read_rows(path):
     with path.open(newline="") as stream:
@@ -49,7 +50,7 @@ def row_label(ax, y, text):
             color=INK, fontsize=10.5, clip_on=False)
 
 def heading(figure, x, y, title, subtitle, mobile):
-    figure.text(x, y, title, fontsize=16, fontweight="bold", color=INK)
+    figure.text(x, y, title, fontsize=16, fontweight="semibold", color=INK)
     figure.text(x, y-(0.052 if mobile else 0.102), subtitle, fontsize=10.7, color=MUTED)
 
 def draw(policies, orders, mobile):
@@ -69,7 +70,7 @@ def draw(policies, orders, mobile):
         legend_x, legend_y = 0.54, 0.065
     for y, (name, value) in zip((2, 1, 0), policies):
         row_label(a, y, name)
-        a.barh(y, 100, height=0.44, color="#e1e8df", zorder=1)
+        a.barh(y, 100, height=0.44, color=WASH, zorder=1)
         a.barh(y, value, height=0.44, color=TEAL, zorder=2)
         a.text(1.035, y, f"{value:.1f}%", transform=a.get_yaxis_transform(),
                va="center", color=INK, fontsize=10.3)
@@ -78,12 +79,12 @@ def draw(policies, orders, mobile):
         b.hlines(y, 0, 100, color=RULE, linewidth=0.7, zorder=0)
         b.hlines(y, before, after, color=INK, linewidth=2.5, zorder=1)
         b.plot(before, y, marker="o", markersize=7, markeredgewidth=1.7,
-               markerfacecolor=PAPER, markeredgecolor=RUST, zorder=2)
+               markerfacecolor=PAPER, markeredgecolor=MUTED, zorder=2)
         b.plot(after, y, marker="D", markersize=5.8, color=TEAL, zorder=3)
         b.text(1.075, y, f"{before:.1f} → {after:.1f}%", transform=b.get_yaxis_transform(),
                va="center", color=INK, fontsize=10.3)
     handles = [
-        Line2D([], [], color=RUST, marker="o", markerfacecolor=PAPER, markeredgewidth=1.7, ls=""),
+        Line2D([], [], color=MUTED, marker="o", markerfacecolor=PAPER, markeredgewidth=1.7, ls=""),
         Line2D([], [], color=TEAL, marker="D", markersize=5.8, ls=""),
     ]
     fig.legend(handles, ["Totals only", "With public strata"], loc="lower left",
@@ -95,11 +96,15 @@ def draw(policies, orders, mobile):
     fig.savefig(output, format="svg", facecolor=PAPER,
                 metadata={"Date": None, "Creator": "CountGuard", "Title": "Exact returns on two workloads",
                           "Description": "Routine exact-count shares from Table I and three paired confirmation orders."})
-    (HERE / name).write_text("\n".join(line.rstrip() for line in output.getvalue().splitlines()) + "\n")
+    # Matplotlib measures with the original OTFs. Embed their web subsets for offline viewing.
+    svg = output.getvalue().replace("'Inter'", f"'{FAMILY}'").replace("<defs>", svg_type() + "<defs>", 1)
+    (HERE / name).write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n")
 
 if __name__ == "__main__":
+    for style in ("Regular", "SemiBold"):
+        font_manager.fontManager.addfont(FONT_SOURCE / f"Inter-{style}.otf")
     settings = {"svg.fonttype":"none", "svg.hashsalt":"CountGuard-utility",
-                "font.family":"sans-serif","font.sans-serif":["DejaVu Sans","Arial","sans-serif"]}
+                "font.family":"Inter"}
     with mpl.rc_context(settings):
         policies, orders = source_values()
         draw(policies, orders, False)

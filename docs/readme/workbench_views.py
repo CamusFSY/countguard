@@ -8,11 +8,12 @@ import shutil
 
 from PIL import Image, ImageDraw, ImageFont
 
+from web_style import FONT_SOURCE, PAPER, RULE, TEAL
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 ASSETS = ROOT / "docs/project/assets"
-FONT = ROOT / "video/public/fonts/InterDisplay-SemiBold.otf"
-INK, NAVY, SHEET, RULE = "#172d3c", "#132b3e", "#eff2ee", "#b7c7c7"
+FONT = FONT_SOURCE / "Inter-SemiBold.otf"
 PANELS = ("matrix", "cell", "audit")
 
 
@@ -72,18 +73,22 @@ def compose(panels, mobile):
     left_height = 2 * margin + section_heading + matrix.height
     width = left if mobile else left + right
     height = left_height + right_height if mobile else max(left_height, right_height)
-    art = Image.new("RGB", (width, height), SHEET)
+    art = Image.new("RGB", (width, height), PAPER)
     pen = ImageDraw.Draw(art)
-    dark_height = left_height if mobile else height
-    pen.rectangle((0, 0, left - 1, dark_height - 1), fill=NAVY)
-    pen.text((margin, margin), "Researcher view", font=title, fill="#f1f6f7", anchor="lt")
+    panel_height = left_height if mobile else height
+    if mobile:
+        pen.line((margin, left_height, width - margin, left_height), fill=RULE, width=2)
+    else:
+        pen.line((left, margin, left, height - margin), fill=RULE, width=2)
+    pen.text((margin, margin), "Researcher view", font=title, fill=TEAL, anchor="lt")
     # Vertically center the matrix within its own panel below the heading.
-    y_matrix = margin + section_heading + (dark_height - left_height) // 2
+    y_matrix = margin + section_heading + (panel_height - left_height) // 2
     art.paste(matrix, (margin, y_matrix))
+    pen.rectangle((margin - 1, y_matrix - 1, margin + matrix.width, y_matrix + matrix.height), outline=RULE, width=1)
     x = margin if mobile else left + margin
     y = left_height + margin if mobile else margin + (height - right_height) // 2
     for label, panel in (("Selected cell", cell), ("Checker log", audit)):
-        pen.text((x, y), label, font=title, fill=INK, anchor="lt")
+        pen.text((x, y), label, font=title, fill=TEAL, anchor="lt")
         y += section_heading
         art.paste(panel, (x, y))
         pen.rectangle((x - 1, y - 1, x + panel.width, y + panel.height), outline=RULE, width=1)

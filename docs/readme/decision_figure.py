@@ -1,24 +1,24 @@
 """Draw two views of the public console replies as editable vector figures."""
 
+import argparse
 from html import escape
 import json
 from math import ceil, log, sqrt
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from web_style import AMBER, DOT, FAMILY, INK, MUTED, PAPER, RULE, RUST, SAGE, TEAL, svg_type
+
 HERE = Path(__file__).resolve().parent
-PAPER, INK, MUTED, RULE = "#faf8f1", "#1e2633", "#525765", "#cecac1"
-BLUE, BLUE_EDGE, BLUE_SIDE = "#5266c5", "#263a83", "#344a99"
-LAVENDER = ("#a2a6eb", "#6670ae", "#7780bf")
-RUST, PEACH = "#94492f", "#f3c7a1"
+# The top, right and front faces of each decade share one paper hue.
+EARLY = (DOT, TEAL, "#276869")
+LATE = (SAGE, "#447d78", "#538d86")
 GROUPS = ((8507, "Men"), (8532, "Women"))
 DECADES = (1950, 1960)
 
 
-def label(x, y, content, size=16, *, color=INK, family="sans", weight=400, anchor="start"):
-    faces = {"sans": "Inter,Arial,sans-serif", "serif": "Georgia,Liberation Serif,serif",
-             "mono": "ui-monospace,Consolas,Liberation Mono,monospace"}
-    return (f'<text x="{x:g}" y="{y:g}" text-anchor="{anchor}" font-family="{faces[family]}" '
+def label(x, y, content, size=16, *, color=INK, weight=400, anchor="start"):
+    return (f'<text x="{x:g}" y="{y:g}" text-anchor="{anchor}" font-family="{FAMILY}" '
             f'font-size="{size:g}" font-weight="{weight}" fill="{color}">{escape(str(content))}</text>')
 
 
@@ -73,7 +73,7 @@ def tile_field(count, center, pitch, group, first_decade=None):
         decade = group[1] if len(group) == 2 else DECADES[int(later)]
         ordinal = index - first_decade if later else index
         key = f"{group[0]}-{decade}-{ordinal}"
-        colors = LAVENDER if decade == DECADES[1] else (BLUE, BLUE_EDGE, BLUE_SIDE)
+        colors = LATE if decade == DECADES[1] else EARLY
         faces.append(f'<g class="unit" data-position="{key}">' + raised(top, pitch * .31, *colors) + '</g>')
     return "".join(faces) + "</g>"
 
@@ -82,7 +82,7 @@ def seal(center, width):
     """A constant redaction symbol. Its geometry has no count input."""
     project = surface(7, 5, width, center)
     top = outline(project, 0, 0, 7, 5)
-    edges = raised(top, width * .032, PEACH, "#a86242", "#ca8058", RUST)
+    edges = raised(top, width * .032, AMBER, "#ae6848", "#c88d69", RUST)
     hatch = polygon(top, "url(#hatch)")
     # A single ink band is the print convention for a missing numeric reply.
     band = polygon(outline(project, 1.25, 2.10, 4.50, .80), RUST)
@@ -108,9 +108,9 @@ def group_panel(rows, earlier, sex, name, first_query, x, y, width, mobile):
             cx = x + width * (.245 if i == 0 else .755)
             parts.append(mark(row, (cx, y + (57 if mobile else 86)), pitch, stamp_width))
             value = row.get("count", row["status"].capitalize())
-            color = BLUE_EDGE if row["status"] == "released" else RUST
-            parts.append(label(cx, y + (119 if mobile else 167), value, 29 if isinstance(value, int) else 22,
-                               color=color, family="serif", anchor="middle"))
+            color = TEAL if row["status"] == "released" else RUST
+            parts.append(label(cx, y + (119 if mobile else 167), value, 27 if isinstance(value, int) else 20,
+                               color=color, weight=600, anchor="middle"))
             parts.append(label(cx, y + (140 if mobile else 191), f"{decade}s", 13, color=MUTED, anchor="middle"))
     else:
         row = rows[sex,]
@@ -133,8 +133,8 @@ def group_panel(rows, earlier, sex, name, first_query, x, y, width, mobile):
                 end_y = art_center[1] + (-13 if j == 0 else 3)
                 anchor = "start" if j == 0 else "end"
                 parts.append(label(lx, ly, f'{prior["group"][1]}s · {prior["count"]}', 13,
-                                   color=MUTED, family="mono", anchor=anchor))
-                parts.append(f'<path d="M{lx:.1f} {ly+6:.1f}h{(-side)*43}L{end_x:.1f} {end_y:.1f}" fill="none" stroke="#667187"/>')
+                                   color=MUTED, anchor=anchor))
+                parts.append(f'<path d="M{lx:.1f} {ly+6:.1f}h{(-side)*43}L{end_x:.1f} {end_y:.1f}" fill="none" stroke="{RULE}"/>')
                 parts.append(f'<circle cx="{end_x:.1f}" cy="{end_y:.1f}" r="2.8" fill="{INK}" stroke="{PAPER}"/>')
         elif not released and not mobile:
             periods = ", ".join(f'{r["group"][1]}s' for r in previous if r["status"] == "suppressed")
@@ -142,20 +142,20 @@ def group_panel(rows, earlier, sex, name, first_query, x, y, width, mobile):
             ex, ey = center + stamp_width * .18, art_center[1] - 8
             callout = f"{periods} · suppressed" if periods else "Blocked reply"
             parts.append(label(lx, ly, callout, 13,
-                               color=MUTED, family="mono", anchor="end"))
-            parts.append(f'<path d="M{lx:.1f} {ly+6:.1f}h-43L{ex:.1f} {ey:.1f}" fill="none" stroke="#876f63"/>')
+                               color=MUTED, anchor="end"))
+            parts.append(f'<path d="M{lx:.1f} {ly+6:.1f}h-43L{ex:.1f} {ey:.1f}" fill="none" stroke="{RUST}"/>')
             parts.append(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="2.8" fill="{RUST}" stroke="{PAPER}"/>')
         value = str(row.get("count", row["status"].capitalize()))
         text_y = y + (80 if mobile else 199)
-        parts.append(label(x, text_y, value, (48 if released else 36) if mobile else (66 if released else 55),
-                           color=BLUE_EDGE if released else RUST, family="serif"))
+        parts.append(label(x, text_y, value, (46 if released else 32) if mobile else (61 if released else 46),
+                           color=TEAL if released else RUST, weight=600))
         caption = "Exact total" if released else "No numeric reply"
         if mobile:
             if split is not None:
                 caption = f'{split} + {previous[1]["count"]} released'
             parts.append(label(x, text_y + 23, caption, 13, color=MUTED))
         else:
-            parts.append(label(x + (96 if released else 202), text_y - 3, caption, 16, color=MUTED))
+            parts.append(label(x + (99 if released else 198), text_y - 3, caption, 16, color=MUTED))
     return parts
 
 
@@ -171,14 +171,15 @@ def draw(request, earlier, mobile):
     pieces = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         f'<title id="title">Q{request["query"]}. {title}</title>',
-        f'<desc id="desc">{description} Each blue tile represents one person in a released count. Hatching encodes a withheld reply and has no numerical scale.</desc>',
+        f'<desc id="desc">{description} Each teal tile represents one person in a released count. Hatching encodes a withheld reply and has no numerical scale.</desc>',
+        svg_type(),
         '<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(29)"><path d="M0 0V7" stroke="#ae6848" stroke-width="1.45"/></pattern></defs>',
         f'<rect width="{width}" height="{height}" fill="{PAPER}"/>',
-        label(inset, 37 if mobile else 46, f'Q{request["query"]}', 15, color=MUTED, family="mono"),
-        label(inset + (38 if mobile else 51), 38 if mobile else 48, title, 24 if mobile else 31, family="serif"),
+        label(inset, 37 if mobile else 46, f'Q{request["query"]}', 15, color=MUTED),
+        label(inset + (38 if mobile else 51), 38 if mobile else 48, title, 22 if mobile else 28, weight=600),
     ]
     if not mobile:
-        pieces.append(label(width - inset, 45, "Eunomia  /  CG-strict", 14, color=MUTED, family="mono", anchor="end"))
+        pieces.append(label(width - inset, 45, "Eunomia  /  CG-strict", 14, color=MUTED, anchor="end"))
     head_rule = 55 if mobile else 68
     pieces.append(f'<path d="M{inset} {head_rule}H{width-inset}" stroke="{RULE}"/>')
     for i, (sex, name) in enumerate(GROUPS):
@@ -194,11 +195,11 @@ def draw(request, earlier, mobile):
         pieces.append(f'<path d="M475 90V311" stroke="{RULE}"/>')
     legend_y = height - (43 if mobile else 23)
     pieces.append(f'<path d="M{inset} {legend_y-20}H{width-inset}" stroke="{RULE}"/>')
-    pieces.append(f'<rect x="{inset}" y="{legend_y-9}" width="10" height="10" fill="{BLUE}"/>')
+    pieces.append(f'<rect x="{inset}" y="{legend_y-9}" width="10" height="10" fill="{DOT}"/>')
     pieces.append(label(inset + 18, legend_y, "One tile = one person counted", 14 if mobile else 13, color=MUTED))
     hatch_x = inset if mobile else 364
     hatch_y = legend_y + (23 if mobile else 0)
-    pieces.append(f'<rect x="{hatch_x}" y="{hatch_y-9}" width="13" height="10" fill="{PEACH}" stroke="{RUST}"/><rect x="{hatch_x}" y="{hatch_y-9}" width="13" height="10" fill="url(#hatch)"/>')
+    pieces.append(f'<rect x="{hatch_x}" y="{hatch_y-9}" width="13" height="10" fill="{AMBER}" stroke="{RUST}"/><rect x="{hatch_x}" y="{hatch_y-9}" width="13" height="10" fill="url(#hatch)"/>')
     pieces.append(label(hatch_x + 21, hatch_y, "Hatching = value withheld", 14 if mobile else 13, color=MUTED))
     pieces.append("</svg>")
     stage = "decades" if first else "totals"
@@ -232,22 +233,42 @@ def add_motion_coordinates(mobile):
 
 
 def sharing_cover():
-    inner = (HERE / "decision-totals.svg").read_text()
+    drawing = ET.parse(HERE / "decision-totals.svg").getroot()
+    for tag in ("metadata", "style"):
+        drawing.remove(drawing.find("{http://www.w3.org/2000/svg}" + tag))
+    inner = ET.tostring(drawing, encoding="unicode")
     inner = inner.replace('width="960" height="365"', 'x="35" y="153" width="1210" height="460"')
     inner = inner.replace('id="title"', 'id="frame-title"').replace('id="desc"', 'id="frame-desc"')
     inner = inner.replace('aria-labelledby="title desc"', 'aria-labelledby="frame-title frame-desc"')
     cover = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">',
         '<title id="title">CountGuard</title><desc id="desc">Two public replies on synthetic Eunomia data. One total is released and one is blocked.</desc>',
+        svg_type(),
         f'<rect width="1280" height="640" fill="{PAPER}"/>',
-        label(66, 110, "CountGuard", 88, family="serif"),
+        label(66, 110, "CountGuard", 81, weight=600),
         label(1220, 100, "Disclosure control for aggregate SQL", 23, color=MUTED, anchor="end"),
         f'<path d="M66 138H1219" stroke="{INK}" stroke-width="1.5"/>', inner, '</svg>',
     ]
     (HERE.parent / "project/social-preview.svg").write_text("\n".join(cover) + "\n", encoding="utf-8")
 
 
+def render_sharing_png():
+    from shutil import which
+    from playwright.sync_api import sync_playwright
+
+    project = HERE.parent / "project"
+    with sync_playwright() as driver, driver.chromium.launch(executable_path=which("chromium")) as browser:
+        page = browser.new_page(viewport={"width": 1280, "height": 640}, device_scale_factor=1)
+        cover = (project / "social-preview.svg").read_text(encoding="utf-8")
+        page.set_content("<style>body{margin:0}svg{display:block}</style>" + cover)
+        page.evaluate("document.fonts.ready")
+        page.screenshot(path=project / "social-preview.png")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cover-png", action="store_true", help="also export the sharing cover in Chromium")
+    args = parser.parse_args()
     record = json.loads((HERE / "console-record.json").read_text(encoding="utf-8"))
     if record["policy"] != "CG-strict" or [r["query"] for r in record["requests"]] != [1, 2]:
         raise ValueError("Expected the two published CG-strict requests.")
@@ -258,3 +279,5 @@ if __name__ == "__main__":
     for mobile in (False, True):
         add_motion_coordinates(mobile)
     sharing_cover()
+    if args.cover_png:
+        render_sharing_png()

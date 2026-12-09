@@ -7,11 +7,13 @@ from pathlib import Path
 from matplotlib.figure import Figure
 from PIL import Image
 
+from web_style import INK, MUTED, PAPER, RULE, TEAL, WASH, plot_font
+
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "data/results/r16_deepseek_agent_summary.csv"
 POLICIES = (("D1-primary", "Primary rules"), ("R16-LG-standard", "CG-standard"), ("R16-LG-strict", "CG-strict"))
 COHORTS = (("uc", "Colitis", "o"), ("epilepsy", "Epilepsy", "D"))
-PAPER, INK, MUTED, RULE, BLUE = "#faf8f1", "#202639", "#505867", "#d4d0c8", "#394d9b"
+
 
 
 def render(data, mobile):
@@ -21,17 +23,15 @@ def render(data, mobile):
     ax = fig.add_axes((0, 0, 1, 1), xlim=(0, width), ylim=(height, 0), facecolor=PAPER)
     ax.set_axis_off()
 
-    def text(x, y, s, size=14, *, align="left", color=INK, serif=False, bold=False):
-        ax.text(x, y, s, ha=align, va="center", fontsize=size * .75, color=color,
-                fontfamily="STIXGeneral" if serif else "DejaVu Sans",
-                fontweight="bold" if bold else "normal")
+    def text(x, y, s, size=14, *, align="left", color=INK, emphasis=False):
+        ax.text(x, y, s, ha=align, va="center", fontproperties=plot_font(size * .75, emphasis=emphasis), color=color)
 
     sample_sizes = {}
     for code, _, _ in COHORTS:
         sample_sizes[code], = {int(data[key, code]["n"]) for key, _ in POLICIES}
     x0, x1 = (88, 249) if mobile else (315, 660)
     x_mid = (x0 + x1) / 2
-    text(inset, 24, "Diagnosis prediction", 26, serif=True)
+    text(inset, 24, "Diagnosis prediction", 26, emphasis=True)
     text(inset, 48, f'{sample_sizes["uc"]} colitis and {sample_sizes["epilepsy"]} epilepsy sessions per policy',
          13, color=MUTED)
     top, bottom = (94, 445) if mobile else (92, 265)
@@ -43,12 +43,12 @@ def render(data, mobile):
     else:
         text(width-inset, 83, "Estimate [95% CI]", 12, color=MUTED, align="right")
     text(x_mid, 81, "Chance", 12, align="center", color=MUTED)
-    ax.vlines(x_mid, top, bottom, color="#7e8490", lw=1, linestyles=(0, (3, 3)))
+    ax.vlines(x_mid, top, bottom, color=MUTED, lw=1, linestyles=(0, (3, 3)))
 
     for i, (key, name) in enumerate(POLICIES):
         if mobile:
             group_y = 113 + 118*i
-            text(inset, group_y, name, 16, bold=True)
+            text(inset, group_y, name, 16, emphasis=True)
             ys = (group_y + 31, group_y + 67)
         else:
             first_y = 112 + i*65
@@ -62,19 +62,19 @@ def render(data, mobile):
             if not 0 <= low <= score <= high <= 1:
                 raise ValueError(f"Invalid interval for {key} and {code}")
             text(inset if mobile else 157, y, disease, 14, color=MUTED)
-            ax.hlines(y, x0, x1, color="#e0ded7", lw=.6, zorder=0)
+            ax.hlines(y, x0, x1, color=WASH, lw=.6, zorder=0)
             xp, xl, xh = [x0 + a*(x1-x0) for a in (score, low, high)]
-            ax.hlines(y, xl, xh, color=BLUE, lw=1.9)
-            ax.vlines((xl, xh), y-3.5, y+3.5, color=BLUE, lw=1.1)
-            ax.plot(xp, y, marker=shape, ms=5.5, mec=BLUE, mew=1.3,
-                    mfc=BLUE if code=="uc" else PAPER, zorder=3)
+            ax.hlines(y, xl, xh, color=TEAL, lw=1.9)
+            ax.vlines((xl, xh), y-3.5, y+3.5, color=TEAL, lw=1.1)
+            ax.plot(xp, y, marker=shape, ms=5.5, mec=TEAL, mew=1.3,
+                    mfc=TEAL if code=="uc" else PAPER, zorder=3)
             if mobile:
-                text(width-inset, y-5, f"{score:.3f}", 18, align="right", serif=True, color=BLUE)
+                text(width-inset, y-5, f"{score:.3f}", 18, align="right", emphasis=True, color=TEAL)
                 text(width-inset, y+10, f"[{low:.3f}, {high:.3f}]", 12.5, align="right", color=MUTED)
             else:
-                text(754, y, f"{score:.3f}", 21, align="right", serif=True, color=BLUE)
+                text(754, y, f"{score:.3f}", 21, align="right", emphasis=True, color=TEAL)
                 text(width-inset, y, f"[{low:.3f}, {high:.3f}]", 14, align="right")
-    ax.hlines(bottom+4, x0, x1, color="#999ca3", lw=.75)
+    ax.hlines(bottom+4, x0, x1, color=RULE, lw=.75)
     for v in (0, .5, 1):
         x = x0 + v*(x1-x0)
         ax.vlines(x, bottom+4, bottom+9, color=MUTED, lw=.7)
