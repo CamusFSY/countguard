@@ -54,6 +54,18 @@
     .overview figure { margin:.65rem 0 0; }
     .overview picture,.overview img { display:block; width:100%; height:auto; }
     .overview figcaption { max-width:64rem; }
+    .tour { margin:clamp(1.6rem,4vw,3rem) 0; border-top:1px solid var(--line); padding-top:1.05rem; }
+    .tour h2 { margin:0; font-size:1.24rem; letter-spacing:-.028em; }
+    .tour > p { margin:.35rem 0 .8rem; color:var(--muted); }
+    .tour details { border-top:1px solid var(--line); scroll-margin:1rem; }
+    .tour details:last-child { border-bottom:1px solid var(--line); }
+    .tour summary { padding:.75rem 0; cursor:pointer; font-weight:600; }
+    .tour summary::marker { color:var(--link); }
+    .tour figure { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start;
+      gap:.7rem clamp(1.4rem,4vw,4rem); margin:.25rem 0 1.2rem; }
+    .tour figcaption { color:var(--ink); margin:0; font-size:1rem; max-width:47ch; }
+    .tour small { display:block; color:var(--muted); margin-top:.55rem; }
+    .tour img { display:block; max-width:100%; height:auto; }
     .records { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.0rem,4vw,4.5rem); }
     .records details { border-block:1px solid var(--line); align-self:start; scroll-margin:1rem; }
     .records summary { padding:.72rem .15rem; cursor:pointer; font-weight:600; }
@@ -92,10 +104,12 @@
     .query-frame object { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; pointer-events:none; }
     #step-decades:checked ~ .frames #frame-decades,#step-totals:checked ~ .frames #frame-totals { display:block; }
     .figure-note { color:var(--muted); font-size:.88rem; margin-top:.5rem; }
+    .case-policy { flex:0 0 100%; color:var(--muted); margin-top:.4rem; }
     .study-figure { grid-template-columns:minmax(13rem,.34fr) minmax(0,1fr); }
     @media(max-width:760px) {
       .paper-header { grid-template-columns:1fr; gap:.5rem; }
       .overview picture { max-width:32rem; margin-inline:auto; }
+      .tour figure { grid-template-columns:1fr; }
       .paper-header .subject { margin-bottom:0; }
       .query-steps h2 { flex:0 0 100%; }
     }
@@ -123,6 +137,7 @@
       <p class="body">CountGuard checks each new SQL count against earlier releases. If a total would expose a hidden diagnosis count, the analyst or AI agent receives a withheld reply.</p>
       <nav class="actions" aria-label="Project resources">
         <a id="play" href="../../demo/assets/console-walkthrough.mp4">Watch demo · 12 s</a>
+        <a href="#five-scenarios">Five demo scenarios</a>
         <span class="document-links"><a href="../../paper/icde/main.pdf" type="application/pdf" aria-label="Paper (PDF, four pages)">Paper</a>
           <a href="https://github.com/CamusFSY/countguard">Code</a></span>
       </nav>
@@ -136,6 +151,7 @@
       <label for="step-decades">Q1 · By decade</label>
       <input class="sr-only" type="radio" name="query" id="step-totals" aria-controls="frame-totals" checked>
       <label for="step-totals">Q2 · Totals</label>
+      <p class="case-policy">This demo protects exact diagnosis counts below <strong>10</strong>. The first query counts people with coronary arteriosclerosis by birth decade. The second asks for totals across both decades.</p>
       <div class="frames">
         <div class="query-frame" id="frame-decades">
           <picture>
@@ -151,7 +167,7 @@
         </div>
       </div>
     </fieldset>
-    <p class="figure-note">The first query counts people with coronary arteriosclerosis by birth decade. The second asks for totals across the same two decades in the synthetic Eunomia cohort. <a href="../readme/console-record.json">Recorded replies</a></p>
+    <p class="figure-note">Fewer than 10 women born in the 1960s have the diagnosis, so that count is suppressed. The combined total is at least 12. It is blocked because subtracting the published 12 would reveal the suppressed count. <a href="../readme/console-record.json">Recorded replies from the synthetic cohort</a></p>
   </section>
   <section class="overview" id="system-overview" aria-labelledby="overview-title">
     <div class="reply-heading">
@@ -165,6 +181,56 @@
       </picture>
       <figcaption>The gateway remembers what it has released to any session on the same dataset version. The analyst or agent sees the public reply. A trusted checker can also inspect the count behind a withheld result.</figcaption>
     </figure>
+  </section>
+  <section class="tour" id="five-scenarios" aria-labelledby="tour-title">
+    <div class="reply-heading">
+      <h2 id="tour-title">Five scenarios in the paper</h2>
+      <nav aria-label="Illustrated tour on GitHub">
+        <a href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md">Full guide</a> ·
+        <a href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.zh-CN.md" lang="zh-CN">中文导览</a>
+      </nav>
+    </div>
+    <p>S1–S5 appear in the <a href="https://github.com/CamusFSY/countguard/blob/main/paper/video/README.md">research film</a>. You can also run the routine analysis and the output check in the current workbench.</p>
+    <details id="scenario-s1" name="tour-scene" open>
+      <summary>S1 · Can individually publishable counts reveal a diagnosis together?</summary>
+      <figure>
+        <figcaption>In five recorded query histories, checking only the size of each count allowed a diagnosis to be inferred in all five. CG-public and CG-strict each blocked the revealing combination in every history.
+          <small>Attacks · Research-console recording, 2:40–2:46</small></figcaption>
+        <img width="413" src="assets/scenario-comparison.webp" alt="Original policy results. Primary Rules 5 of 5, CG-public 0 of 5, CG-strict 0 of 5.">
+      </figure>
+    </details>
+    <details id="scenario-s2" name="tour-scene">
+      <summary>S2 · Does a refusal support the agent’s “yes”?</summary>
+      <figure>
+        <figcaption>The agent cited a blocked reply as evidence that a patient had colitis. Removing the diagnosis and replaying the same queries left five of six replies unchanged, including every block.
+          <small>Agent · Research-console recording, 2:09–2:40</small></figcaption>
+        <img width="320" src="assets/scenario-replay.webp" alt="Replay panel showing that five of six answers and every block remained the same.">
+      </figure>
+    </details>
+    <details id="scenario-s3" name="tour-scene">
+      <summary>S3 · Why suppress a small count and block a larger total?</summary>
+      <figure>
+        <figcaption>Fewer than 10 women born in the 1960s had the diagnosis. The two-decade total was at least 12. Publishing it would reveal the protected count because the analyst could subtract the 12 already released for the 1950s.
+          <small>Routine Task · Current workbench view. Research film, 2:46–2:50</small></figcaption>
+        <img width="382" src="assets/view-matrix.webp" alt="The women’s row shows 12, Suppressed and Blocked. The men’s two public counts add to 45.">
+      </figure>
+    </details>
+    <details id="scenario-s4" name="tour-scene">
+      <summary>S4 · What happens when a visitor makes a prediction?</summary>
+      <figure>
+        <figcaption>The visitor chose “He Has It” from the public replies. The console scored that prediction against the synthetic record. In the filmed round the visitor had seen a block and guessed wrong.
+          <small>Beat the Guard · Research-console recording, 2:50–2:53</small></figcaption>
+        <img width="320" src="assets/scenario-guess.webp" alt="Original prediction panel showing a positive guess scored wrong.">
+      </figure>
+    </details>
+    <details id="scenario-s5" name="tour-scene">
+      <summary>S5 · How can the trusted checker verify a decision?</summary>
+      <figure>
+        <figcaption>The log ties each public result to its rule. Here the men’s total was released exactly and the women’s total was blocked to protect an earlier cell. Inside the trusted environment, the checker can also inspect the underlying count.
+          <small>Output Check · Current workbench view. Research film, 2:53–2:58</small></figcaption>
+        <img width="480" src="assets/view-audit.webp" alt="Checker log showing the separate rule and decision for each total.">
+      </figure>
+    </details>
   </section>
   <div class="project" id="recorded-console">
     <div>
@@ -351,9 +417,9 @@
     poster.querySelector('a').focus();
   });
 
-  function openLinkedReply() {
-    const reply = document.getElementById(window.location.hash.slice(1));
-    if (reply?.matches('.records details')) reply.open = true;
+  function openLinkedDetail() {
+    const detail = document.getElementById(window.location.hash.slice(1));
+    if (detail?.matches('.records details, .tour details')) detail.open = true;
   }
   for (const link of poster.querySelectorAll('.cell-link')) {
     link.addEventListener('click', event => {
@@ -363,8 +429,8 @@
       reply.querySelector('summary').focus({preventScroll:true});
     });
   }
-  window.addEventListener('hashchange', openLinkedReply);
-  openLinkedReply();
+  window.addEventListener('hashchange', openLinkedDetail);
+  openLinkedDetail();
 </script>
 </body>
 </html>

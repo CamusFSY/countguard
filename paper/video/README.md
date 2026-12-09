@@ -1,6 +1,6 @@
 # CountGuard demonstration film
 
-[Download the MP4](countguard_demo.mp4?raw=1) · [Rebuild the film](../../video/README.md) · [Music and font credits](../../video/MUSIC_CREDITS.md)
+[Download the MP4](countguard_demo.mp4?raw=1) · [Illustrated guide to the five scenarios](../../docs/project/scenarios.md) · [中文导览](../../docs/project/scenarios.zh-CN.md) · [Rebuild the film](../../video/README.md) · [Music and font credits](../../video/MUSIC_CREDITS.md)
 
 This is the original **3 minute 52 second** film of the five-scenario research console. The [current workbench walkthrough](../../demo/assets/console-walkthrough.mp4?raw=1) shows the interface shipped in this repository. In the [local console](../../demo/README.md), you can run routine queries and inspect their checker log.
 
@@ -8,7 +8,12 @@ This is the original **3 minute 52 second** film of the five-scenario research c
 | --- | --- |
 | 0:00 | A recorded agent session and the disclosure problem |
 | 1:02 | How CountGuard checks counts against the release ledger |
-| 2:09 | The agent replay, research console and output checker |
+| 2:09 | [S2. Agent](../../docs/project/scenarios.md#s2-agent) — the recorded agent’s answer |
+| 2:29 | Replay the same questions after removing the synthetic diagnosis |
+| 2:40 | [S1. Attacks](../../docs/project/scenarios.md#s1-attacks) — compare three policies on five query histories |
+| 2:46 | [S3. Routine Task](../../docs/project/scenarios.md#s3-routine-task) — a small count and a blocked total |
+| 2:50 | [S4. Beat the Guard](../../docs/project/scenarios.md#s4-beat-the-guard) — score a visitor’s prediction |
+| 2:53 | [S5. Output Check](../../docs/project/scenarios.md#s5-output-check) — review the decisions inside the trusted environment |
 | 2:58 | Experimental results |
 | 3:37 | Closing |
 

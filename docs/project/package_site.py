@@ -27,7 +27,8 @@ LINKED_FILES = {
 }
 VISUALS = (
     "social-preview.png", "assets/matrix-geometry.css", "assets/matrix-detail.png", "assets/matrix-desktop.png",
-    "assets/workbench-poster.jpg", "assets/view-cell.webp", "assets/view-audit.webp",
+    "assets/workbench-poster.jpg", "assets/view-cell.webp", "assets/view-audit.webp", "assets/view-matrix.webp",
+    "assets/scenario-comparison.webp", "assets/scenario-replay.webp", "assets/scenario-guess.webp",
     "assets/type/countguard-400.woff", "assets/type/countguard-600.woff",
 )
 
