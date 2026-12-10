@@ -41,7 +41,7 @@ python docs/readme/scenario_crops.py
 
 To export the sharing cover with its embedded fonts at 1,280 × 640, run `python docs/readme/decision_figure.py --cover-png` with Playwright and Chromium installed.
 
-To revise a step, edit `docs/project/tour-stories.json`. Run `python docs/readme/story_tour.py --figures` to regenerate both guides, both offline players, the homepage examples and their wide and phone figures. The figure export uses Pillow, Playwright, Chromium, the bundled Inter faces and a Chinese sans-serif font such as Noto Sans CJK SC. Rebuild the downloadable edition with `python docs/project/package_site.py`.
+The three-step explanations are in [tour-stories.json](../project/tour-stories.json). The questions, choices and recorded outcomes are in [tour-decisions.json](../project/tour-decisions.json). Run `python docs/readme/story_tour.py --figures` to regenerate both guides, both offline players, the homepage examples and their illustrations. The clue drawings use the same HTML and CSS in the reader and in the GitHub image exports. Export uses Pillow, Playwright, Chromium, the bundled Inter faces and a Chinese sans-serif font such as Noto Sans CJK SC. Rebuild the downloadable edition with `python docs/project/package_site.py`.
 
 ## Capture the actual product
 

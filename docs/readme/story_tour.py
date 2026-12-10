@@ -8,32 +8,31 @@ import json
 from pathlib import Path
 import shutil
 from threading import Thread
+from decision_room import INTERFACE, challenge, clue_image, native_choices
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT / "docs/project"
 LANGS = {
     "en": {
         "tag": "en", "page": "tour.html", "guide": "scenarios.md", "other": "中文",
-        "title": "CountGuard in five examples", "project": "Project page",
+        "title": "Five privacy decisions with CountGuard", "project": "Project page",
         "intro": "All the patients are synthetic. The demo protects exact diagnosis counts below 10 and checks new answers against earlier releases.",
-        "use": "Read one step at a time, or show all three together. At the last step you can compare the results and open the source screen.",
-        "guide_intro": "Each example follows one question from the first clue to the recorded result. In the research film you can see all five. The current local workbench runs S3 and S5.",
+        "guide_intro": "Pick a reply and compare it with the recorded outcome. All five scenarios appear in the research film. The current local workbench runs S3 and S5.",
         "menu": "Choose a scenario", "back": "Previous step", "all": "Show all three", "next": "Next step",
         "screen": "See the source screen", "source_film": "Original research console", "source_workbench": "Current workbench",
-        "role_film": "This role in the research film", "fallback": "All three steps are displayed for each example.",
+        "role_film": "This role in the research film",
         "time": "Research film", "offline": "Download the step-by-step player", "paper": "Paper, Section V",
         "timestamps": "Film chapters", "instructions": "To open the offline player, extract the ZIP and open tour.html. Each example also works on GitHub below.",
         "local": "Run the current workbench",
     },
     "zh": {
         "tag": "zh-CN", "page": "tour.zh-CN.html", "guide": "scenarios.zh-CN.md", "other": "English",
-        "title": "用五个例子看懂 CountGuard", "project": "项目首页",
+        "title": "CountGuard · 五个隐私判断", "project": "项目首页",
         "intro": "这里用的都是合成患者数据。演示会隐藏不足 10 人的精确患病人数，还会检查新回答能否泄露先前隐藏的信息。",
-        "use": "可以一步步看，也可以一次展开三步。最后一步会列出结果，还可以打开界面截图核对。",
-        "guide_intro": "每个例子都从一个具体问题讲起。五个场景都能在研究录像中看到。当前本地工作台还可以亲手操作 S3 和 S5。",
+        "guide_intro": "每道题都可以先作答，再看记录里发生了什么。五个场景都能在研究录像中看到。S3 和 S5 还可以在本地工作台亲手操作。",
         "menu": "选择场景", "back": "上一步", "all": "一次看完三步", "next": "下一步",
         "screen": "对照真实界面", "source_film": "原始研究控制台", "source_workbench": "当前工作台",
-        "role_film": "研究录像中这个角色的出场时间", "fallback": "每个例子的三个步骤都已展开。",
+        "role_film": "研究录像中这个角色的出场时间",
         "time": "研究录像", "offline": "下载逐步演示", "paper": "论文第五节",
         "timestamps": "录像时间索引", "instructions": "离线逐步演示下载后解压，打开 tour.zh-CN.html 即可。下方五个例子也可以直接在 GitHub 阅读。",
         "local": "运行当前工作台",
@@ -71,7 +70,7 @@ def board(scene, lang):
     parts = [f'<div class="board"><h2 tabindex="-1">{escape(data["question"])}</h2>',
              f'<p class="setting">{escape(data["setting"])}</p><ol class="beats">']
     for i, ((label, value, detail), tone, cue) in enumerate(zip(data["steps"], scene["tones"], data["cues"], strict=True), 1):
-        parts.append(f'<li class="beat" tabindex="-1"><span class="label"><span class="number">{i}.</span> '
+        parts.append(f'<li class="beat" id="{scene["id"]}-{i}" tabindex="-1"><span class="label"><span class="number">{i}.</span> '
                      f'{escape(label)}</span><strong class="value {tone}">{escape(value)}</strong>'
                      f'<p class="detail">{escape(detail)}</p><p class="cue">{escape(cue)}</p></li>')
     header, *rows = data["table"]
@@ -88,24 +87,31 @@ def board(scene, lang):
 
 def make_player(scenes, lang, other):
     words = LANGS[lang]
-    nav = "\n".join(f'<a href="#{s["id"]}">{s["id"].upper()} · {escape(s[lang]["short"])}</a>' for s in scenes)
+    ui = INTERFACE[lang]
+    nav = "\n".join(f'<a href="#{s["id"]}"><span>{s["id"].upper()}</span> {escape(s["decision"][lang]["tab"])}</a>' for s in scenes)
     articles = []
-    for s in scenes:
+    for i, s in enumerate(scenes):
+        next_id = scenes[(i + 1) % len(scenes)]["id"]
         articles.append(f'''<section class="scene" id="{s["id"]}" aria-label="{s["id"].upper()} · {escape(s[lang]["short"])}">
+{challenge(s, lang, words["guide"], slug(s), next_id)}
+<details class="explanation"><summary>{ui["proof"]}</summary><div class="lesson">
 {board(s, lang)}
 <div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="{escape(s[lang]["question"])}">
 <a class="back">{words["back"]}</a><a class="all-steps">{words["all"]}</a><a class="next">{words["next"]}</a></nav></div>
 <details class="screen"><summary>{words["screen"]}</summary>
 {screen(s, lang)}
-<p class="credit">{credit(s, lang)}</p></details></section>''')
+<p class="credit">{credit(s, lang)}</p></details></div></details></section>''')
     return f'''<!doctype html>
 <html lang="{words["tag"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{words["title"]}</title><link rel="stylesheet" href="assets/scenario-reader.css">
-<script defer src="assets/scenario-reader.js"></script></head><body><main>
-<header class="mast"><h1>{words["title"]}</h1><nav>
+<meta name="description" content="{escape(words["intro"], quote=True)}">
+<title>{ui["title"]}</title><link rel="stylesheet" href="assets/scenario-reader.css"><link rel="stylesheet" href="assets/decision-room.css">
+<script defer src="assets/scenario-reader.js"></script></head><body><main class="tour-main">
+<header class="mast"><h1><i class="brand-mark" aria-hidden="true"></i>CountGuard <span>{ui["section"]}</span></h1><nav>
 <a href="{other["page"]}" hreflang="{other["tag"]}" lang="{other["tag"]}">{words["other"]}</a><a href="index.html#five-scenarios">{words["project"]}</a></nav></header>
-<p class="intro">{words["intro"]} <span class="instructions">{words["use"]}</span><noscript>{words["fallback"]}</noscript></p>
+<div class="case-rail"><span class="attempts-wrap"><span class="attempts" hidden></span>
+<button type="button" class="restart" hidden>{'重玩' if lang == 'zh' else 'Restart'}</button></span>
 <nav class="scene-nav" aria-label="{words["menu"]}">{nav}</nav>
+</div>
 {chr(10).join(articles)}
 </main></body></html>
 '''
@@ -130,8 +136,11 @@ def make_guide(scenes, lang, other):
         steps = "\n".join(f'{i}. **{label}**　{detail}' if lang == "zh" else f'{i}. **{label}.** {detail}'
                           for i, (label, _, detail) in enumerate(data["steps"], 1))
         evidence = " · ".join(f'[{zh if lang == "zh" else en}]({url})' for en, zh, url in EVIDENCE[s["id"]])
-        parts.extend([f'## {s["id"].upper()}. {s["name"]}', f'**{data["question"]}** {data["setting"]}',
-                      picture(s, lang), steps, data["why"],
+        play = s["decision"][lang]
+        parts.extend([f'## {s["id"].upper()}. {s["name"]}', f'**{play["title"]}** {play["setup"]}', clue_image(s, lang),
+                      INTERFACE[lang]["start"], native_choices(s, lang),
+                      f'<details>\n<summary>{"看三步讲解" if lang == "zh" else "Read the three steps"}</summary>\n\n'
+                      + picture(s, lang) + "\n\n" + steps + "\n\n" + data["why"] + "\n\n</details>",
                       f'<details>\n<summary>{words["screen"]} · {s["time"]}</summary>\n\n{screen(s, lang)}\n\n'
                       f'*{credit(s, lang)}* · {evidence}\n\n</details>'])
     parts.append(words["instructions"] + f' [{words["offline"]}](countguard-site.zip?raw=1) · [{words["local"]}](../../demo/README.md)')
@@ -140,16 +149,25 @@ def make_guide(scenes, lang, other):
 
 def make_home_section(scenes):
     lines = ["## Walk through all five demos",
-             "Open a question for a three-step example. Each guide also includes the source screen and film time. "
-             "[English guide](docs/project/scenarios.md) · [中文逐步讲解](docs/project/scenarios.zh-CN.md)"]
+             "Open a case and choose an answer. Each one uses synthetic records from the research film or the current workbench. "
+             "[English casebook](docs/project/scenarios.md) · [中文版](docs/project/scenarios.zh-CN.md)"]
     for s in scenes:
-        data = s["en"]
-        lines.append(f'<details>\n<summary><strong>{s["id"].upper()} · {escape(s["name"])}</strong> — {escape(data["question"])}</summary>\n\n'
-                     + picture(s, "en", "docs/project/") + f'\n\n[Read the three steps and see the source screen](docs/project/scenarios.md#{slug(s)})\n\n</details>')
+        data = s["decision"]["en"]
+        lines.append(f'<details>\n<summary><strong>{s["id"].upper()} · {escape(s["name"])}</strong> — {escape(data["title"])}</summary>\n\n'
+                     + data["setup"] + "\n\n" + clue_image(s, "en", "docs/project/") + "\n\n" + native_choices(s, "en")
+                     + f'\n\n[Three-step explanation and original screen](docs/project/scenarios.md#{slug(s)})\n\n</details>')
     f = ROOT / "README.md"
     start, end = "<!-- five-demos -->", "<!-- /five-demos -->"
     before, rest = f.read_text(encoding="utf-8").split(start)
     _, after = rest.split(end)
+    old, rest = before.split("<!-- first-decision -->")
+    _, tail = rest.split("<!-- /first-decision -->")
+    first = next(scene for scene in scenes if scene["id"] == "s3")
+    data = first["decision"]["en"]
+    cover = [f'## {data["title"]}', data["setup"] + " All patients in the demo are synthetic.",
+             clue_image(first, "en", "docs/project/"), INTERFACE["en"]["start"], native_choices(first, "en"),
+             "[Try all five decisions](#walk-through-all-five-demos) · [用中文做这道题](docs/project/scenarios.zh-CN.md#s3-routine-task)"]
+    before = old + "<!-- first-decision -->\n\n" + "\n\n".join(cover) + "\n\n<!-- /first-decision -->" + tail
     f.write_text(before + start + "\n\n" + "\n\n".join(lines) + "\n\n" + end + after, encoding="utf-8")
 
 
@@ -175,12 +193,17 @@ def export_figures(scenes):
                         page.goto(f'http://127.0.0.1:{server.server_port}/{words["page"]}')
                         page.add_style_tag(content="main{max-width:none;padding:0} .scene{margin:0}")
                         page.evaluate("document.documentElement.classList.add('plate')")
+                        page.locator(".explanation").evaluate_all("items => items.forEach(item => item.open = true)")
                         page.evaluate("document.fonts.ready")
                         for s in scenes:
                             target = page.locator(f'#{s["id"]} .board')
                             pixels = target.screenshot(animations="disabled")
                             with Image.open(BytesIO(pixels)) as im:
                                 im.convert("RGB").save(dest / f'{s["id"]}-{lang}-{size}.webp', "WEBP", lossless=True)
+                            if size == "wide":
+                                clue = page.locator(f'#{s["id"]} .clue')
+                                with Image.open(BytesIO(clue.screenshot(animations="disabled"))) as im:
+                                    im.convert("RGB").save(dest / f'{s["id"]}-{lang}-clue.webp', "WEBP", lossless=True)
                         page.close()
         finally:
             server.shutdown()
@@ -191,6 +214,9 @@ if __name__ == "__main__":
     parser.add_argument("--figures", action="store_true", help="also render desktop and phone illustrations")
     args = parser.parse_args()
     stories = json.loads((PROJECT / "tour-stories.json").read_text(encoding="utf-8"))
+    decisions = json.loads((PROJECT / "tour-decisions.json").read_text(encoding="utf-8"))
+    for story in stories:
+        story["decision"] = decisions[story["id"]]
     for language, copy in LANGS.items():
         alternate = LANGS["zh" if language == "en" else "en"]
         (PROJECT / copy["page"]).write_text(make_player(stories, language, alternate), encoding="utf-8")

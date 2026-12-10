@@ -10,7 +10,7 @@
   <meta property="og:image:alt" content="CountGuard releases a total of 45 and blocks a second total in a synthetic cohort.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="CountGuard — disclosure control for aggregate SQL">
-  <meta property="og:description" content="Watch a 12-second walkthrough of two real aggregate queries on synthetic health data.">
+  <meta property="og:description" content="Choose what to release in five cases, then compare your decision with the recorded result.">
   <link rel="stylesheet" href="../../demo/web/static/palette.css">
   <link rel="stylesheet" href="assets/matrix-geometry.css">
   <style>
@@ -32,7 +32,7 @@
     .document-links { display:inline-flex; gap:.8rem; align-items:center; }
     a { color:var(--link); text-underline-offset:.18em; }
     .actions a { font-weight:600; line-height:1.3; padding-block:.55rem; }
-    #play { text-decoration:none; border-radius:.18rem; background:var(--accent); color:var(--on-accent); padding:.7rem .75rem; }
+    .play-cases { text-decoration:none; border-radius:.2rem; background:var(--accent); color:var(--on-accent); padding:.7rem .85rem; }
     :is(a,button,summary,video):focus-visible { outline:3px solid var(--link); outline-offset:3px; }
     [hidden] { display:none!important; }
     .media { position:relative; }
@@ -136,8 +136,8 @@
     <div>
       <p class="body">CountGuard checks each new SQL count against earlier releases. If a total would expose a hidden diagnosis count, the analyst or AI agent receives a withheld reply.</p>
       <nav class="actions" aria-label="Project resources">
+        <a class="play-cases" href="tour.html#s3">Try a privacy decision <span aria-hidden="true">→</span></a>
         <a id="play" href="../../demo/assets/console-walkthrough.mp4">Watch demo · 12 s</a>
-        <a href="tour.html">Five step-by-step demos</a>
         <span class="document-links"><a href="../../paper/icde/main.pdf" type="application/pdf" aria-label="Paper (PDF, four pages)">Paper</a>
           <a href="https://github.com/CamusFSY/countguard">Code</a></span>
       </nav>
@@ -186,8 +186,8 @@
     <div class="reply-heading">
       <h2 id="tour-title">Five scenarios in the paper</h2>
       <nav aria-label="Step-by-step tour languages">
-        <a href="tour.html">Step through the examples</a> ·
-        <a href="tour.zh-CN.html" lang="zh-CN">中文逐步演示</a>
+        <a href="tour.html">Play the five decisions</a> ·
+        <a href="tour.zh-CN.html" lang="zh-CN">中文版 · 试做五题</a>
       </nav>
     </div>
     <p>S1–S5 appear in the <a href="https://github.com/CamusFSY/countguard/blob/main/paper/video/README.md">research film</a>. You can also run the routine analysis and the output check in the current workbench.</p>

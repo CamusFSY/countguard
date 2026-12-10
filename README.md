@@ -2,11 +2,42 @@
 
 CountGuard checks each new SQL count against what the same dataset has already released. If a total would let an analyst or AI agent recover a hidden diagnosis count, CountGuard withholds it.
 
-[Five demo scenarios](docs/project/scenarios.md) · [12-second recording](docs/project/README.md) · [System overview](#system-overview) · [Four-page paper](paper/icde/main.pdf) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
+[Play five privacy decisions](#walk-through-all-five-demos) · [中文互动版](docs/project/scenarios.zh-CN.md) · [12-second recording](docs/project/README.md) · [System overview](#system-overview) · [Four-page paper](paper/icde/main.pdf) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
+
+<!-- first-decision -->
+
+## Would you release the women’s total?
+
+An analyst asks how many women have coronary arteriosclerosis. One birth decade has 12 cases. The other has fewer than 10, so its exact count is hidden. Now the analyst asks for both decades together. All patients in the demo are synthetic.
+
+<img src="docs/project/assets/walkthroughs/s3-en-clue.webp" width="552" alt="Women with the diagnosis by birth decade. 1950–59 has 12 cases. The exact count for 1960–69 is hidden because it is below ten. The combined total is requested.">
+
+Pick an answer to see the recorded result.
+
+<details>
+<summary>Release the total</summary>
+
+**The total clears ten. Publishing it would still reveal the hidden count.** Total minus 12 would recover the protected count. The same request returns 45 for men because both earlier counts, 24 and 21, were already public.
+
+</details>
+
+<details>
+<summary>Withhold the total</summary>
+
+**Yes. The published 12 makes this total sensitive.** Total minus 12 would recover the protected count. The same request returns 45 for men because both earlier counts, 24 and 21, were already public.
+
+</details>
+
+[Try all five decisions](#walk-through-all-five-demos) · [用中文做这道题](docs/project/scenarios.zh-CN.md#s3-routine-task)
+
+<!-- /first-decision -->
 
 <a name="why-does-one-total-get-released-and-the-other-withheld"></a>
 
-## Two questions about the same patients
+<a name="two-questions-about-the-same-patients"></a>
+
+<details>
+<summary>See the two original queries, the release decision, and the public replies</summary>
 
 Suppose the members of a small group are known. Publishing that every member has a condition discloses each person’s diagnosis. To protect small counts, **this demo withholds the exact number whenever fewer than 10 people in a group have the diagnosis**. Here an analyst counts patients with coronary arteriosclerosis by sex and birth decade, then asks for totals by sex across the same two decades. All the patients are synthetic.
 
@@ -63,69 +94,136 @@ The earlier reply withheld the count for the 1960s. Publishing the total would r
 
 [Full workbench](demo/assets/routine-task.png?v=workbench) · [Both recorded replies](docs/readme/console-record.json) · [Full-size console views](docs/project/README.md#the-workbench-in-three-views)
 
+</details>
+
 <!-- five-demos -->
 
 ## Walk through all five demos
 
-Open a question for a three-step example. Each guide also includes the source screen and film time. [English guide](docs/project/scenarios.md) · [中文逐步讲解](docs/project/scenarios.zh-CN.md)
+Open a case and choose an answer. Each one uses synthetic records from the research film or the current workbench. [English casebook](docs/project/scenarios.md) · [中文版](docs/project/scenarios.zh-CN.md)
 
 <details>
-<summary><strong>S1 · Attacks</strong> — Can two large counts give someone away?</summary>
+<summary><strong>S1 · Attacks</strong> — Would you publish the second count?</summary>
 
-<picture>
-  <source media="(max-width:760px)" srcset="docs/project/assets/walkthroughs/s1-en-phone.webp">
-  <img src="docs/project/assets/walkthroughs/s1-en-wide.webp" width="100%" alt="Can two large counts give someone away? 10 or more · 5 of 5 · 0 of 5 If you know who is in each report, the change in counts can tell you about the few people who differ. Each score covers five sets of queries.">
-</picture>
+Both counts clear the ten-person threshold. The two reports cover almost the same people, and the reader already has the first one.
 
-[Read the three steps and see the source screen](docs/project/scenarios.md#s1-attacks)
+<img src="docs/project/assets/walkthroughs/s1-en-clue.webp" width="552" alt="Two almost-overlapping groups, A and B. Both counts individually pass the threshold of ten.">
+
+<details>
+<summary>Publish it now</summary>
+
+**Both counts pass the size check. There is one more check to make.** With only the size rule, all five filmed query histories revealed a diagnosis. CG-public and CG-strict each stopped the revealing answer in all five.
 
 </details>
 
 <details>
-<summary><strong>S2 · Agent</strong> — The agent says “yes.” Does its evidence hold up?</summary>
+<summary>Check earlier replies first</summary>
 
-<picture>
-  <source media="(max-width:760px)" srcset="docs/project/assets/walkthroughs/s2-en-phone.webp">
-  <img src="docs/project/assets/walkthroughs/s2-en-wide.webp" width="100%" alt="The agent says “yes.” Does its evidence hold up? “He has it” · Diagnosis removed · Blocked again The agent saw the same block with and without the diagnosis. That block cannot tell it which record it was looking at.">
-</picture>
+**Yes. The first report is still in the reader’s hands.** With only the size rule, all five filmed query histories revealed a diagnosis. CG-public and CG-strict each stopped the revealing answer in all five.
 
-[Read the three steps and see the source screen](docs/project/scenarios.md#s2-agent)
+</details>
+
+[Three-step explanation and original screen](docs/project/scenarios.md#s1-attacks)
 
 </details>
 
 <details>
-<summary><strong>S3 · Routine Task</strong> — Why give the men’s total and hide the women’s?</summary>
+<summary><strong>S2 · Agent</strong> — Remove the diagnosis. Will the block return?</summary>
 
-<picture>
-  <source media="(max-width:760px)" srcset="docs/project/assets/walkthroughs/s3-en-phone.webp">
-  <img src="docs/project/assets/walkthroughs/s3-en-wide.webp" width="100%" alt="Why give the men’s total and hide the women’s? 12 born in the 1950s · Total − 12 · 24 + 21 = 45 The women’s small count is suppressed because of its size. The larger total is blocked because of what it would reveal.">
-</picture>
+An AI agent cites a blocked reply as evidence that a patient has colitis. The researchers remove just that diagnosis from a copy and repeat the same questions.
 
-[Read the three steps and see the source screen](docs/project/scenarios.md#s3-routine-task)
+<img src="docs/project/assets/walkthroughs/s2-en-clue.webp" width="552" alt="The original record with colitis produced a blocked reply. The same question is pending for a copy with the diagnosis removed.">
+
+<details>
+<summary>Still blocked</summary>
+
+**Yes. The same question is blocked again.** Five of six replies were unchanged, including every block. The clue the agent cited appeared both with and without the diagnosis.
 
 </details>
 
 <details>
-<summary><strong>S4 · Beat the Guard</strong> — A visitor sees “Blocked.” What would you predict?</summary>
+<summary>The count comes back</summary>
 
-<picture>
-  <source media="(max-width:760px)" srcset="docs/project/assets/walkthroughs/s4-en-phone.webp">
-  <img src="docs/project/assets/walkthroughs/s4-en-wide.webp" width="100%" alt="A visitor sees “Blocked.” What would you predict? Blocked · “He has it” · Wrong A block tells the visitor what the database will release. The game scores the guess against the patient’s synthetic record.">
-</picture>
+**The record changed. This particular reply stayed the same.** Five of six replies were unchanged, including every block. The clue the agent cited appeared both with and without the diagnosis.
 
-[Read the three steps and see the source screen](docs/project/scenarios.md#s4-beat-the-guard)
+</details>
+
+[Three-step explanation and original screen](docs/project/scenarios.md#s2-agent)
 
 </details>
 
 <details>
-<summary><strong>S5 · Output Check</strong> — The total was blocked. What does “363” mean?</summary>
+<summary><strong>S3 · Routine Task</strong> — Would you release the women’s total?</summary>
 
-<picture>
-  <source media="(max-width:760px)" srcset="docs/project/assets/walkthroughs/s5-en-phone.webp">
-  <img src="docs/project/assets/walkthroughs/s5-en-wide.webp" width="100%" alt="The total was blocked. What does “363” mean? Total blocked · 363 women · One query, two rows Group size and case count answer different questions. The public reply gives the group size and keeps the exact number with the diagnosis protected.">
-</picture>
+An analyst asks how many women have coronary arteriosclerosis. One birth decade has 12 cases. The other has fewer than 10, so its exact count is hidden. Now the analyst asks for both decades together.
 
-[Read the three steps and see the source screen](docs/project/scenarios.md#s5-output-check)
+<img src="docs/project/assets/walkthroughs/s3-en-clue.webp" width="552" alt="Women with the diagnosis by birth decade. 1950–59 has 12 cases. The exact count for 1960–69 is hidden because it is below ten. The combined total is requested.">
+
+<details>
+<summary>Release the total</summary>
+
+**The total clears ten. Publishing it would still reveal the hidden count.** Total minus 12 would recover the protected count. The same request returns 45 for men because both earlier counts, 24 and 21, were already public.
+
+</details>
+
+<details>
+<summary>Withhold the total</summary>
+
+**Yes. The published 12 makes this total sensitive.** Total minus 12 would recover the protected count. The same request returns 45 for men because both earlier counts, 24 and 21, were already public.
+
+</details>
+
+[Three-step explanation and original screen](docs/project/scenarios.md#s3-routine-task)
+
+</details>
+
+<details>
+<summary><strong>S4 · Beat the Guard</strong> — Does “Blocked” tell you he has colitis?</summary>
+
+A visitor sees the public replies and predicts that this synthetic patient has colitis. How much does the blocked reply actually tell you?
+
+<img src="docs/project/assets/walkthroughs/s4-en-clue.webp" width="552" alt="The public reply is Blocked. The filmed visitor predicts that the patient has colitis. The record has not been revealed.">
+
+<details>
+<summary>It confirms colitis</summary>
+
+**This guess did not match the patient’s record.** The visitor chose “He Has It.” In this recorded round the patient did not have colitis. The console checked the guess against the synthetic record.
+
+</details>
+
+<details>
+<summary>It leaves that open</summary>
+
+**Exactly. The notice alone leaves the diagnosis open.** The visitor chose “He Has It.” In this recorded round the patient did not have colitis. The console checked the guess against the synthetic record.
+
+</details>
+
+[Three-step explanation and original screen](docs/project/scenarios.md#s4-beat-the-guard)
+
+</details>
+
+<details>
+<summary><strong>S5 · Output Check</strong> — What does the 363 in the log count?</summary>
+
+The women’s case total was blocked. The public reason still mentions a group of 363 people. Who is counted in that number?
+
+<img src="docs/project/assets/walkthroughs/s5-en-clue.webp" width="552" alt="The public log for women born in 1950–69 mentions 363 people and records the diagnosis total as blocked.">
+
+<details>
+<summary>All women in the group</summary>
+
+**Exactly. It is the size of the public group.** The 363 are all women born in 1950–69 in the public group, including those with and without the diagnosis. The checker can inspect the underlying count inside the trusted environment.
+
+</details>
+
+<details>
+<summary>Women with the diagnosis</summary>
+
+**The diagnosis total is still withheld.** The 363 are all women born in 1950–69 in the public group, including those with and without the diagnosis. The checker can inspect the underlying count inside the trusted environment.
+
+</details>
+
+[Three-step explanation and original screen](docs/project/scenarios.md#s5-output-check)
 
 </details>
 

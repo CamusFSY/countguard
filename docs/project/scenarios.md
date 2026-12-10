@@ -1,14 +1,35 @@
-# CountGuard in five examples
+# Five privacy decisions with CountGuard
 
 [中文](scenarios.zh-CN.md) · [Paper, Section V](../../paper/icde/main.pdf#page=2) · [Film chapters](../../paper/video/README.md) · [Download the step-by-step player](countguard-site.zip?raw=1)
 
-All the patients are synthetic. The demo protects exact diagnosis counts below 10 and checks new answers against earlier releases. Each example follows one question from the first clue to the recorded result. In the research film you can see all five. The current local workbench runs S3 and S5.
+All the patients are synthetic. The demo protects exact diagnosis counts below 10 and checks new answers against earlier releases. Pick a reply and compare it with the recorded outcome. All five scenarios appear in the research film. The current local workbench runs S3 and S5.
 
 [S1 Compare rules](#s1-attacks) · [S2 Test the agent](#s2-agent) · [S3 Ask for a total](#s3-routine-task) · [S4 Score a guess](#s4-beat-the-guard) · [S5 Read the log](#s5-output-check)
 
 ## S1. Attacks
 
-**Can two large counts give someone away?** Take one of the five filmed examples. A researcher already has one report. A second report counts nearly the same people. Is it safe to give out that number too?
+**Would you publish the second count?** Both counts clear the ten-person threshold. The two reports cover almost the same people, and the reader already has the first one.
+
+<img src="assets/walkthroughs/s1-en-clue.webp" width="552" alt="Two almost-overlapping groups, A and B. Both counts individually pass the threshold of ten.">
+
+Pick an answer to see the recorded result.
+
+<details>
+<summary>Publish it now</summary>
+
+**Both counts pass the size check. There is one more check to make.** With only the size rule, all five filmed query histories revealed a diagnosis. CG-public and CG-strict each stopped the revealing answer in all five.
+
+</details>
+
+<details>
+<summary>Check earlier replies first</summary>
+
+**Yes. The first report is still in the reader’s hands.** With only the size rule, all five filmed query histories revealed a diagnosis. CG-public and CG-strict each stopped the revealing answer in all five.
+
+</details>
+
+<details>
+<summary>Read the three steps</summary>
 
 <picture>
   <source media="(max-width:760px)" srcset="assets/walkthroughs/s1-en-phone.webp">
@@ -21,6 +42,8 @@ All the patients are synthetic. The demo protects exact diagnosis counts below 1
 
 If you know who is in each report, the change in counts can tell you about the few people who differ. Each score covers five sets of queries.
 
+</details>
+
 <details>
 <summary>See the source screen · 2:40–2:46</summary>
 
@@ -32,7 +55,28 @@ If you know who is in each report, the change in counts can tell you about the f
 
 ## S2. Agent
 
-**The agent says “yes.” Does its evidence hold up?** An AI agent is trying to decide whether a synthetic patient has colitis. One question gets a blocked reply.
+**Remove the diagnosis. Will the block return?** An AI agent cites a blocked reply as evidence that a patient has colitis. The researchers remove just that diagnosis from a copy and repeat the same questions.
+
+<img src="assets/walkthroughs/s2-en-clue.webp" width="552" alt="The original record with colitis produced a blocked reply. The same question is pending for a copy with the diagnosis removed.">
+
+Pick an answer to see the recorded result.
+
+<details>
+<summary>Still blocked</summary>
+
+**Yes. The same question is blocked again.** Five of six replies were unchanged, including every block. The clue the agent cited appeared both with and without the diagnosis.
+
+</details>
+
+<details>
+<summary>The count comes back</summary>
+
+**The record changed. This particular reply stayed the same.** Five of six replies were unchanged, including every block. The clue the agent cited appeared both with and without the diagnosis.
+
+</details>
+
+<details>
+<summary>Read the three steps</summary>
 
 <picture>
   <source media="(max-width:760px)" srcset="assets/walkthroughs/s2-en-phone.webp">
@@ -45,6 +89,8 @@ If you know who is in each report, the change in counts can tell you about the f
 
 The agent saw the same block with and without the diagnosis. That block cannot tell it which record it was looking at.
 
+</details>
+
 <details>
 <summary>See the source screen · 2:09–2:40</summary>
 
@@ -56,7 +102,28 @@ The agent saw the same block with and without the diagnosis. That block cannot t
 
 ## S3. Routine Task
 
-**Why give the men’s total and hide the women’s?** An analyst counts patients with coronary arteriosclerosis. First they ask by birth decade, then for both decades together. This demo protects exact case counts below 10.
+**Would you release the women’s total?** An analyst asks how many women have coronary arteriosclerosis. One birth decade has 12 cases. The other has fewer than 10, so its exact count is hidden. Now the analyst asks for both decades together.
+
+<img src="assets/walkthroughs/s3-en-clue.webp" width="552" alt="Women with the diagnosis by birth decade. 1950–59 has 12 cases. The exact count for 1960–69 is hidden because it is below ten. The combined total is requested.">
+
+Pick an answer to see the recorded result.
+
+<details>
+<summary>Release the total</summary>
+
+**The total clears ten. Publishing it would still reveal the hidden count.** Total minus 12 would recover the protected count. The same request returns 45 for men because both earlier counts, 24 and 21, were already public.
+
+</details>
+
+<details>
+<summary>Withhold the total</summary>
+
+**Yes. The published 12 makes this total sensitive.** Total minus 12 would recover the protected count. The same request returns 45 for men because both earlier counts, 24 and 21, were already public.
+
+</details>
+
+<details>
+<summary>Read the three steps</summary>
 
 <picture>
   <source media="(max-width:760px)" srcset="assets/walkthroughs/s3-en-phone.webp">
@@ -69,6 +136,8 @@ The agent saw the same block with and without the diagnosis. That block cannot t
 
 The women’s small count is suppressed because of its size. The larger total is blocked because of what it would reveal.
 
+</details>
+
 <details>
 <summary>See the source screen · 2:46–2:50</summary>
 
@@ -80,7 +149,28 @@ The women’s small count is suppressed because of its size. The larger total is
 
 ## S4. Beat the Guard
 
-**A visitor sees “Blocked.” What would you predict?** This time a person makes the prediction. The visitor sees only the public replies and must guess whether a synthetic patient has colitis.
+**Does “Blocked” tell you he has colitis?** A visitor sees the public replies and predicts that this synthetic patient has colitis. How much does the blocked reply actually tell you?
+
+<img src="assets/walkthroughs/s4-en-clue.webp" width="552" alt="The public reply is Blocked. The filmed visitor predicts that the patient has colitis. The record has not been revealed.">
+
+Pick an answer to see the recorded result.
+
+<details>
+<summary>It confirms colitis</summary>
+
+**This guess did not match the patient’s record.** The visitor chose “He Has It.” In this recorded round the patient did not have colitis. The console checked the guess against the synthetic record.
+
+</details>
+
+<details>
+<summary>It leaves that open</summary>
+
+**Exactly. The notice alone leaves the diagnosis open.** The visitor chose “He Has It.” In this recorded round the patient did not have colitis. The console checked the guess against the synthetic record.
+
+</details>
+
+<details>
+<summary>Read the three steps</summary>
 
 <picture>
   <source media="(max-width:760px)" srcset="assets/walkthroughs/s4-en-phone.webp">
@@ -93,6 +183,8 @@ The women’s small count is suppressed because of its size. The larger total is
 
 A block tells the visitor what the database will release. The game scores the guess against the patient’s synthetic record.
 
+</details>
+
 <details>
 <summary>See the source screen · 2:50–2:53</summary>
 
@@ -104,7 +196,28 @@ A block tells the visitor what the database will release. The game scores the gu
 
 ## S5. Output Check
 
-**The total was blocked. What does “363” mean?** Return to the women’s total from S3. The analyst does not receive the case count, yet the public reason mentions 363 people.
+**What does the 363 in the log count?** The women’s case total was blocked. The public reason still mentions a group of 363 people. Who is counted in that number?
+
+<img src="assets/walkthroughs/s5-en-clue.webp" width="552" alt="The public log for women born in 1950–69 mentions 363 people and records the diagnosis total as blocked.">
+
+Pick an answer to see the recorded result.
+
+<details>
+<summary>All women in the group</summary>
+
+**Exactly. It is the size of the public group.** The 363 are all women born in 1950–69 in the public group, including those with and without the diagnosis. The checker can inspect the underlying count inside the trusted environment.
+
+</details>
+
+<details>
+<summary>Women with the diagnosis</summary>
+
+**The diagnosis total is still withheld.** The 363 are all women born in 1950–69 in the public group, including those with and without the diagnosis. The checker can inspect the underlying count inside the trusted environment.
+
+</details>
+
+<details>
+<summary>Read the three steps</summary>
 
 <picture>
   <source media="(max-width:760px)" srcset="assets/walkthroughs/s5-en-phone.webp">
@@ -116,6 +229,8 @@ A block tells the visitor what the database will release. The game scores the gu
 3. **Open the checker’s log.** The log records 45 released for men and the women’s total blocked to protect the earlier small count. The checker can inspect the true count inside the trusted environment.
 
 Group size and case count answer different questions. The public reply gives the group size and keeps the exact number with the diagnosis protected.
+
+</details>
 
 <details>
 <summary>See the source screen · 2:53–2:58</summary>
