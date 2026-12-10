@@ -17,13 +17,21 @@
   const address = (index, step) => "#" + scenes[index].id + (step === 1 ? "" : "-" + step);
   const text = (en, cn) => zh ? cn : en;
 
-  function showAnswer(scene) {
+  function setView(scene, view) {
+    scene.querySelector(".case-evidence").dataset.view = view;
+    const sourceOpen = scene.querySelector(".screen").open;
+    scene.querySelectorAll(".evidence-switch button").forEach(button => {
+      button.setAttribute("aria-pressed", String(!sourceOpen && button.dataset.view === view));
+    });
+  }
+
+  function showAnswer(scene, justPicked = false) {
     const value = answers.get(scene.id);
     const challenge = scene.querySelector(".challenge");
-    challenge.classList.toggle("is-answered", value !== undefined);
-    const clue = scene.querySelector(".clue");
-    clue.dataset.originalAlt ??= clue.getAttribute("aria-label");
-    clue.setAttribute("aria-label", value === undefined ? clue.dataset.originalAlt : clue.dataset.result);
+    const evidence = scene.querySelector(".case-evidence");
+    scene.querySelector(".evidence-switch").hidden = value === undefined;
+    if (value === undefined) setView(scene, "clue");
+    else if (justPicked || !evidence.dataset.view) setView(scene, "record");
     const buttons = Array.from(scene.querySelectorAll(".pick"));
     buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === value)));
     const feedback = scene.querySelector(".feedback");
@@ -33,11 +41,16 @@
     } else if (feedback.dataset.choice !== String(value)) {
       const head = document.createElement("strong");
       head.textContent = buttons[value].dataset.head;
+      const selected = document.createElement("div");
+      selected.className = "choice-line";
+      const label = document.createElement("span");
+      label.textContent = feedback.dataset.choiceLabel;
+      selected.append(label, document.createTextNode(" " + buttons[value].textContent));
       const detail = document.createElement("p");
       detail.textContent = scene.querySelector(".outcome").content.textContent;
       feedback.dataset.match = String(value === Number(challenge.dataset.correct));
       feedback.dataset.choice = value;
-      feedback.replaceChildren(head, detail);
+      feedback.replaceChildren(selected, head, detail);
     }
     const following = scene.querySelector(".next-case");
     const complete = answers.size === scenes.length;
@@ -48,18 +61,27 @@
       const next = ordered.find(item => !answers.has(item.id));
       following.href = complete ? "index.html#recorded-console" : "#" + next.id;
       following.querySelector(".case-action-label").textContent = complete
-        ? text("Watch the 12-second demo", "看 12 秒实机演示") : text("Try another case", "再试一题");
+        ? text("Watch the 12-second demo", "看 12 秒实机演示")
+        : text("Next", "下一题") + " · " + next.id.toUpperCase() + " " + next.dataset.nextTopic;
     }
     progress.textContent = complete ? text("5 / 5 complete", "5 / 5 已完成")
       : zh ? "已作答 " + answers.size + " / 5" : answers.size + " of 5 tried";
     progress.hidden = false;
     document.querySelector(".restart").hidden = !complete;
+    menu.querySelectorAll("a").forEach(link => {
+      const done = answers.has(link.hash.slice(1));
+      const mark = link.querySelector(".done-mark");
+      mark.hidden = !done;
+      const name = link.textContent.replace("✓", "").trim();
+      link.setAttribute("aria-label", done ? name + text(", answered", "，已作答") : name);
+    });
   }
 
   function render() {
-    const match = location.hash.match(/^#(s[1-5])(?:-([1-3]))?$/);
-    const index = match ? scenes.findIndex(scene => scene.id === match[1]) : 2;
-    const step = match && match[2] ? Number(match[2]) : 1;
+    const match = location.hash.match(/^#(s[1-5])(?:-([1-3]|source))?$/);
+    const index = match ? scenes.findIndex(scene => scene.id === match[1]) : 0;
+    const sourceRequested = match?.[2] === "source";
+    const step = match && match[2] && !sourceRequested ? Number(match[2]) : 1;
     const active = scenes[index];
     scenes.forEach(scene => { scene.hidden = scene !== active; });
     menu.querySelectorAll("a").forEach((link, i) => {
@@ -70,9 +92,7 @@
     active.querySelectorAll(".beat").forEach((beat, i) => { beat.hidden = i >= step; });
     active.querySelector(".result").hidden = step < 3;
     active.querySelector(".why").hidden = step < 3;
-    const screen = active.querySelector(".screen");
-    screen.hidden = step < 3;
-    if (screen.hidden) screen.open = false;
+    if (sourceRequested) active.querySelector(".screen").open = true;
     active.querySelector(".progress").textContent = zh ? "第 " + step + " 步，共 3 步" : "Step " + step + " of 3";
     const back = active.querySelector(".back");
     back.hidden = index === 0 && step === 1;
@@ -83,7 +103,7 @@
     const next = active.querySelector(".next");
     next.href = step < 3 ? address(index, step + 1) : address((index + 1) % scenes.length, 1);
     next.textContent = step < 3 ? text("Next step", "下一步") : text("Next case", "下一场景");
-    languageLink.hash = address(index, step);
+    languageLink.hash = sourceRequested ? location.hash : address(index, step);
     showAnswer(active);
     const copy = active.querySelector(".copy");
     copy.hidden = !navigator.clipboard?.writeText;
@@ -92,13 +112,24 @@
   }
 
   document.documentElement.classList.add("enhanced");
+  scenes.forEach(scene => {
+    const source = scene.querySelector(".screen");
+    source.addEventListener("toggle", () => {
+      setView(scene, scene.querySelector(".case-evidence").dataset.view || "clue");
+      if (!source.open && location.hash === "#" + scene.id + "-source") location.replace("#" + scene.id);
+    });
+  });
   render();
   document.addEventListener("click", async event => {
     const scene = event.target.closest(".scene");
     if (event.target.closest(".restart")) {
       answers.clear();
       try { sessionStorage.removeItem(storageKey); } catch { /* Tab storage is optional. */ }
-      scenes.forEach(item => { item.querySelector(".explanation").open = false; });
+      scenes.forEach(item => {
+        item.querySelector(".explanation").open = false;
+        item.querySelector(".screen").open = false;
+        setView(item, "clue");
+      });
       location.hash = "#s3";
       const {active} = render();
       active.querySelector(".case-intro h2").focus();
@@ -107,8 +138,15 @@
     const pick = event.target.closest(".pick");
     if (pick) {
       answers.set(scene.id, Number(pick.dataset.pick));
+      scene.querySelector(".screen").open = false;
       try { sessionStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(answers))); } catch { /* Optional. */ }
-      showAnswer(scene);
+      showAnswer(scene, true);
+      return;
+    }
+    const switchButton = event.target.closest(".evidence-switch button");
+    if (switchButton) {
+      scene.querySelector(".screen").open = false;
+      setView(scene, switchButton.dataset.view);
       return;
     }
     const copy = event.target.closest(".copy");
@@ -131,7 +169,10 @@
     if (location.hash !== link.hash) location.hash = link.hash;
     const current = render();
     const reading = !!link.closest(".controls") && current.index === previous.index;
-    if (!reading && current.step === 1) current.active.querySelector(".explanation").open = false;
+    if (!reading && current.step === 1) {
+      current.active.querySelector(".explanation").open = false;
+      current.active.querySelector(".screen").open = false;
+    }
     const target = reading ? current.active.querySelectorAll(".beat")[current.step - 1] : current.active.querySelector(".case-intro h2");
     target.focus({preventScroll:true});
     target.scrollIntoView({block:"nearest"});
