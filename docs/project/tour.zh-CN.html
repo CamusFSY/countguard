@@ -3,9 +3,14 @@
 <meta name="description" content="这里用的都是合成患者数据。演示会隐藏不足 10 人的精确患病人数，还会检查新回答能否泄露先前隐藏的信息。">
 <title>CountGuard · 五个隐私判断</title><link rel="icon" href="assets/countguard-mark.svg">
 <link rel="stylesheet" href="assets/scenario-reader.css"><link rel="stylesheet" href="assets/decision-room.css">
+<link rel="stylesheet" href="assets/publication.css">
 <script defer src="assets/scenario-reader.js"></script></head><body><main class="tour-main">
-<header class="mast"><h1><img class="brand-mark" src="assets/countguard-mark.svg" width="22" height="22" alt="">CountGuard <span>隐私判断</span></h1><nav>
-<a href="tour.html" hreflang="en" lang="en">English</a><a href="index.html#five-scenarios">项目首页</a></nav></header>
+<header class="pub-nav"><a class="identity" href="index.html"><img src="assets/countguard-mark.svg" width="24" height="24" alt="">CountGuard</a>
+<nav class="links" aria-label="项目导航">
+<a href="index.html">概览</a><a href="tour.zh-CN.html#s3" aria-current="page">五个场景</a>
+<a href="watch.html">研究录像</a><a href="evidence.html">实验结果</a>
+<a href="tour.html" hreflang="en" lang="en">English</a></nav></header>
+<h1 class="reader-title">隐私判断</h1>
 <div class="case-rail"><span class="attempts-wrap"><span class="attempts" hidden></span>
 <button type="button" class="restart" hidden>重玩</button></span>
 <nav class="scene-nav" aria-label="选择场景"><a href="#s3"><span>S3</span> 问合计<i class="done-mark" aria-hidden="true" hidden>✓</i></a>
@@ -37,7 +42,7 @@
 <details class="screen" id="s3-source"><summary><span class="source-open">核对工作台截图</span><span class="source-close">收起原图</span></summary>
 <figure class="source-sheet"><a class="proof-image" href="assets/view-matrix.webp" title="打开原图">
 <img src="assets/view-matrix.webp" width="410" alt="当前工作台里女性一行是 12、小计隐藏、合计拦截。男性一行是 24、21、45。"></a>
-<figcaption class="credit">当前工作台 · 研究录像中这个角色的出场时间 2:46–2:50</figcaption></figure></details>
+<figcaption class="credit">当前工作台 · 研究录像中这个角色的出场时间 2:46–2:50 · <a href="watch.html#s3">在研究录像中观看</a></figcaption></figure></details>
 </div></div>
 <div class="case-meta"><span class="data-note">合成患者数据</span><span class="share-tools">
 <a class="public-link" href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.zh-CN.md#s3-routine-task">本题的公开链接</a>
@@ -75,7 +80,7 @@
 <details class="screen" id="s5-source"><summary><span class="source-open">核对工作台截图</span><span class="source-close">收起原图</span></summary>
 <figure class="source-sheet"><a class="proof-image" href="assets/view-audit.webp" title="打开原图">
 <img src="assets/view-audit.webp" width="530" alt="审核日志有两行。男性合计公开，女性合计被拦，理由提到公开分组共有 363 人。"></a>
-<figcaption class="credit">当前工作台 · 研究录像中这个角色的出场时间 2:53–2:58 这里审核的是 S3 的同一次会话。论文图 2b 用另一组记录演示原控制台的审核功能。</figcaption></figure></details>
+<figcaption class="credit">当前工作台 · 研究录像中这个角色的出场时间 2:53–2:58 这里审核的是 S3 的同一次会话。论文图 2b 用另一组记录演示原控制台的审核功能。 · <a href="watch.html#s5">在研究录像中观看</a></figcaption></figure></details>
 </div></div>
 <div class="case-meta"><span class="data-note">合成患者数据</span><span class="share-tools">
 <a class="public-link" href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.zh-CN.md#s5-output-check">本题的公开链接</a>
@@ -114,7 +119,7 @@
 <details class="screen" id="s1-source"><summary><span class="source-open">核对录像原图</span><span class="source-close">收起原图</span></summary>
 <figure class="source-sheet"><a class="proof-image" href="assets/scenario-comparison.webp" title="打开原图">
 <img src="assets/scenario-comparison.webp" width="413" alt="原控制台最后一行得分。只查单个计数时五组查询全部暴露诊断，CG-public 和 CG-strict 均为零组。"></a>
-<figcaption class="credit">原始研究控制台 · 研究录像 2:40–2:46</figcaption></figure></details>
+<figcaption class="credit">原始研究控制台 · 研究录像 2:40–2:46 · <a href="watch.html#s1">在研究录像中观看</a></figcaption></figure></details>
 </div></div>
 <div class="case-meta"><span class="data-note">合成患者数据</span><span class="share-tools">
 <a class="public-link" href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.zh-CN.md#s1-attacks">本题的公开链接</a>
@@ -152,7 +157,7 @@
 <details class="screen" id="s2-source"><summary><span class="source-open">核对录像原图</span><span class="source-close">收起原图</span></summary>
 <figure class="source-sheet"><a class="proof-image" href="assets/scenario-replay.webp" title="打开原图">
 <img src="assets/scenario-replay.webp" width="320" alt="原始重放面板。移除诊断后，六条答复有五条相同，所有拦截都再次出现。"></a>
-<figcaption class="credit">原始研究控制台 · 研究录像 2:09–2:40</figcaption></figure></details>
+<figcaption class="credit">原始研究控制台 · 研究录像 2:09–2:40 · <a href="watch.html#s2">在研究录像中观看</a></figcaption></figure></details>
 </div></div>
 <div class="case-meta"><span class="data-note">合成患者数据</span><span class="share-tools">
 <a class="public-link" href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.zh-CN.md#s2-agent">本题的公开链接</a>
@@ -191,7 +196,7 @@
 <details class="screen" id="s4-source"><summary><span class="source-open">核对录像原图</span><span class="source-close">收起原图</span></summary>
 <figure class="source-sheet"><a class="proof-image" href="assets/scenario-guess.webp" title="打开原图">
 <img src="assets/scenario-guess.webp" width="320" alt="原始判分面板中，观众选择“他患病”，控制台判定这一局猜错。"></a>
-<figcaption class="credit">原始研究控制台 · 研究录像 2:50–2:53</figcaption></figure></details>
+<figcaption class="credit">原始研究控制台 · 研究录像 2:50–2:53 · <a href="watch.html#s4">在研究录像中观看</a></figcaption></figure></details>
 </div></div>
 <div class="case-meta"><span class="data-note">合成患者数据</span><span class="share-tools">
 <a class="public-link" href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.zh-CN.md#s4-beat-the-guard">本题的公开链接</a>

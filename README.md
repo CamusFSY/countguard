@@ -10,7 +10,7 @@ CountGuard checks each new SQL count against what the same dataset has already r
   <a href="paper/icde/main.pdf"><img src="docs/project/assets/link-paper.svg" width="148" height="34" alt="Read the four-page paper"></a>
 </p>
 
-[中文互动版](docs/project/scenarios.zh-CN.md) · [中文双图介绍](docs/project/homepage-entry.md#中文分享图) · [System overview](#system-overview) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
+[Run the workbench](demo/README.md#start-the-workbench) · [Check the paper’s results](paper/README.md#check-a-result) · [Research film chapters](paper/video/README.md) · [中文互动版](docs/project/scenarios.zh-CN.md) · [中文分享图](docs/project/homepage-entry.md#中文分享图)
 
 <!-- first-decision -->
 
@@ -300,7 +300,11 @@ With primary small-cell rules, at least one withheld count could be inferred in 
 
 The left scale counts sessions. The right scale shows a percentage of publishable cells. The notebook recomputes both measures from the archived results. [Read the notebook](examples/results.ipynb) · [Run in Colab](https://colab.research.google.com/github/CamusFSY/countguard/blob/main/examples/results.ipynb) · [Session data](data/results/r16_deepseek_agent_summary.csv) · [Table I data](paper/icde/selected/table1-data.csv)
 
-### Could the agent predict a diagnosis?
+[Read the paper and trace each finding to its source](paper/README.md#check-a-result)
+
+<a name="could-the-agent-predict-a-diagnosis"></a>
+<details>
+<summary><strong>Could the agent predict a diagnosis?</strong></summary>
 
 Under CG-strict, balanced accuracy was 0.490 for ulcerative colitis and 0.488 for epilepsy. Both 95% bootstrap intervals include chance (0.50). Circles and diamonds identify the two diagnoses.
 
@@ -326,6 +330,8 @@ DeepSeek-V4.1-Flash started each session with a fresh release history. Unknown o
 
 </details>
 
+</details>
+
 <details>
 <summary>Exact returns by policy and session order (Table I)</summary>
 
@@ -340,7 +346,9 @@ Both panels use the 5,487 publishable cells in the routine workload as their den
 
 </details>
 
-### How much time did checking add?
+<a name="how-much-time-did-checking-add"></a>
+<details>
+<summary><strong>How much time did checking add?</strong></summary>
 
 Median overhead rose from **54 ms** under CG-public to **60 ms** under CG-standard and **91 ms** under CG-strict.
 
@@ -353,21 +361,13 @@ Median overhead rose from **54 ms** under CG-public to **60 ms** under CG-standa
 
 The benchmark used one million synthetic people with independently sampled uniform attributes. The medians cover the 281 of 300 queries supported by the SQL grammar. [Benchmark description, p. 4](paper/icde/main.pdf#page=4)
 
+</details>
+
 ## Run the console
 
-Use Python 3.12 on Linux or macOS. Setup downloads and verifies three synthetic Eunomia tables. The local console runs offline after setup. The last command starts a fresh ledger for the pictured example.
+On the synthetic cohort, run the decade breakdown, request totals, then inspect Q2 in the trusted checker. Both roles share the same release ledger.
 
-~~~sh
-git clone https://github.com/CamusFSY/countguard.git
-cd countguard
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python data/fetch_eunomia.py
-LG_MODE=lg-strict LG_STATE_DIR="$(mktemp -d)" python demo/web/server.py
-~~~
-
-Open [the local console](http://127.0.0.1:8600). On a fresh ledger, leave **Coronary arteriosclerosis** selected, click **Run breakdown**, then **Run totals**. Select the women’s total and click **Inspect request** to inspect Q2. [Console guide](demo/README.md)
+**[Start the workbench on your machine →](demo/README.md#start-the-workbench)** · [Watch the same run in 12 seconds](docs/project/README.md)
 
 <a href="docs/project/README.md#the-workbench-in-three-views">
   <picture>

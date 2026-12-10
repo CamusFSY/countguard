@@ -23,7 +23,7 @@ LANGS = {
         "role_film": "This role in the research film",
         "time": "Research film", "offline": "Download the step-by-step player", "paper": "Paper, Section V",
         "timestamps": "Film chapters", "instructions": "To open the offline player, extract the ZIP and open tour.html. Each example also works on GitHub below.",
-        "local": "Run the current workbench",
+        "local": "Run the current workbench", "overview": "Overview", "cases": "Try five cases", "film": "Research film", "records": "Evidence",
     },
     "zh": {
         "tag": "zh-CN", "page": "tour.zh-CN.html", "guide": "scenarios.zh-CN.md", "other": "English",
@@ -35,7 +35,7 @@ LANGS = {
         "role_film": "研究录像中这个角色的出场时间",
         "time": "研究录像", "offline": "下载逐步演示", "paper": "论文第五节",
         "timestamps": "录像时间索引", "instructions": "离线逐步演示下载后解压，打开 tour.zh-CN.html 即可。下方五个例子也可以直接在 GitHub 阅读。",
-        "local": "运行当前工作台",
+        "local": "运行当前工作台", "overview": "概览", "cases": "五个场景", "film": "研究录像", "records": "实验结果",
     },
 }
 EVIDENCE = {
@@ -96,9 +96,14 @@ def make_player(scenes, lang, other):
 <meta name="description" content="{escape(words["intro"], quote=True)}">
 <title>{ui["title"]}</title><link rel="icon" href="assets/countguard-mark.svg">
 <link rel="stylesheet" href="assets/scenario-reader.css"><link rel="stylesheet" href="assets/decision-room.css">
+<link rel="stylesheet" href="assets/publication.css">
 <script defer src="assets/scenario-reader.js"></script></head><body><main class="tour-main">
-<header class="mast"><h1><img class="brand-mark" src="assets/countguard-mark.svg" width="22" height="22" alt="">CountGuard <span>{ui["section"]}</span></h1><nav>
-<a href="{other["page"]}" hreflang="{other["tag"]}" lang="{other["tag"]}">{words["other"]}</a><a href="index.html#five-scenarios">{words["project"]}</a></nav></header>
+<header class="pub-nav"><a class="identity" href="index.html"><img src="assets/countguard-mark.svg" width="24" height="24" alt="">CountGuard</a>
+<nav class="links" aria-label="{'项目导航' if lang == 'zh' else 'Project'}">
+<a href="index.html">{words["overview"]}</a><a href="{words["page"]}#s3" aria-current="page">{words["cases"]}</a>
+<a href="watch.html">{words["film"]}</a><a href="evidence.html">{words["records"]}</a>
+<a href="{other["page"]}" hreflang="{other["tag"]}" lang="{other["tag"]}">{words["other"]}</a></nav></header>
+<h1 class="reader-title">{ui["section"]}</h1>
 <div class="case-rail"><span class="attempts-wrap"><span class="attempts" hidden></span>
 <button type="button" class="restart" hidden>{'重玩' if lang == 'zh' else 'Restart'}</button></span>
 <nav class="scene-nav" aria-label="{words["menu"]}">{nav}</nav>
@@ -133,7 +138,7 @@ def make_guide(scenes, lang, other):
                       f'<details>\n<summary>{"看三步讲解" if lang == "zh" else "Read the three steps"}</summary>\n\n'
                       + picture(s, lang) + "\n\n" + steps + "\n\n" + data["why"] + "\n\n</details>",
                       f'<details>\n<summary>{INTERFACE[lang][s["source"]]}</summary>\n\n{screen(s, lang)}\n\n'
-                      f'*{credit(s, lang)}* · {evidence}\n\n</details>'])
+                      f'*{credit(s, lang)}* · [{words["timestamps"]}](../../paper/video/README.md#{s["id"]}) · {evidence}\n\n</details>'])
         if i + 1 < len(scenes):
             following = scenes[i + 1]
             parts.append(f'[{INTERFACE[lang]["next"]} · {following["id"].upper()} {following["decision"][lang]["nextTopic"]}](#{slug(following)})')

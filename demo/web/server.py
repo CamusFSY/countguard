@@ -78,6 +78,21 @@ def film():
     return FileResponse(ROOT / 'paper/video/countguard_demo.mp4', media_type='video/mp4')
 
 
+@app.get('/walkthrough/poster')
+def walkthrough_poster():
+    return FileResponse(ROOT / 'docs/project/assets/workbench-poster.jpg', media_type='image/jpeg')
+
+
+@app.get('/film/poster')
+def film_poster():
+    return FileResponse(ROOT / 'docs/project/assets/film-poster.webp', media_type='image/webp')
+
+
+@app.get('/film/chapters.vtt')
+def film_chapters():
+    return FileResponse(ROOT / 'paper/video/chapters.vtt', media_type='text/vtt')
+
+
 @app.get('/paper')
 def paper():
     return FileResponse(ROOT / 'paper/icde/main.pdf', media_type='application/pdf')

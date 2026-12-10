@@ -61,7 +61,7 @@
 
 <img src="assets/view-matrix.webp" width="410" alt="当前工作台里女性一行是 12、小计隐藏、合计拦截。男性一行是 24、21、45。">
 
-*当前工作台 · 研究录像中这个角色的出场时间 2:46–2:50* · [两次公开答复](../readme/console-record.json) · [12 秒实机演示](README.md)
+*当前工作台 · 研究录像中这个角色的出场时间 2:46–2:50* · [录像时间索引](../../paper/video/README.md#s3) · [两次公开答复](../readme/console-record.json) · [12 秒实机演示](README.md)
 
 </details>
 
@@ -122,7 +122,7 @@
 
 <img src="assets/view-audit.webp" width="530" alt="审核日志有两行。男性合计公开，女性合计被拦，理由提到公开分组共有 363 人。">
 
-*当前工作台 · 研究录像中这个角色的出场时间 2:53–2:58 这里审核的是 S3 的同一次会话。论文图 2b 用另一组记录演示原控制台的审核功能。* · [完整审核界面](../../demo/assets/output-check.png) · [图 2b](../../paper/icde/fig_console_b.pdf)
+*当前工作台 · 研究录像中这个角色的出场时间 2:53–2:58 这里审核的是 S3 的同一次会话。论文图 2b 用另一组记录演示原控制台的审核功能。* · [录像时间索引](../../paper/video/README.md#s5) · [完整审核界面](../../demo/assets/output-check.png) · [图 2b](../../paper/icde/fig_console_b.pdf)
 
 </details>
 
@@ -183,7 +183,7 @@
 
 <img src="assets/scenario-comparison.webp" width="413" alt="原控制台最后一行得分。只查单个计数时五组查询全部暴露诊断，CG-public 和 CG-strict 均为零组。">
 
-*原始研究控制台 · 研究录像 2:40–2:46* · [图 2a](../../paper/icde/selected/fig_console_a.pdf)
+*原始研究控制台 · 研究录像 2:40–2:46* · [录像时间索引](../../paper/video/README.md#s1) · [图 2a](../../paper/icde/selected/fig_console_a.pdf)
 
 </details>
 
@@ -244,7 +244,7 @@
 
 <img src="assets/scenario-replay.webp" width="320" alt="原始重放面板。移除诊断后，六条答复有五条相同，所有拦截都再次出现。">
 
-*原始研究控制台 · 研究录像 2:09–2:40* · [论文中的智能体重放](../../paper/icde/main.pdf#page=2)
+*原始研究控制台 · 研究录像 2:09–2:40* · [录像时间索引](../../paper/video/README.md#s2) · [论文中的智能体重放](../../paper/icde/main.pdf#page=2)
 
 </details>
 
@@ -305,7 +305,7 @@
 
 <img src="assets/scenario-guess.webp" width="320" alt="原始判分面板中，观众选择“他患病”，控制台判定这一局猜错。">
 
-*原始研究控制台 · 研究录像 2:50–2:53* · [图 3 的预测实验](../../paper/icde/selected/fig3.pdf)
+*原始研究控制台 · 研究录像 2:50–2:53* · [录像时间索引](../../paper/video/README.md#s4) · [图 3 的预测实验](../../paper/icde/selected/fig3.pdf)
 
 </details>
 

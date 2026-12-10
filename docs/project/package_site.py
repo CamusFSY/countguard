@@ -1,13 +1,20 @@
-"""Pack the project page with the paper and recording from this checkout."""
+"""Build the offline reader with both recordings, the manuscript and source data."""
 
 from io import BytesIO
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from film_index import sync_chapters
+
 
 PROJECT = Path(__file__).resolve().parent
+PAGES = ("index.html", "tour.html", "tour.zh-CN.html", "watch.html", "evidence.html")
 LINKED_FILES = {
+    "../../paper/video/countguard_demo.mp4": "assets/countguard-film.mp4",
+    "../../data/results/r16_deepseek_agent_summary.csv": "assets/agent-sessions.csv",
+    "../../paper/icde/selected/table1-data.csv": "assets/table1-data.csv",
+    "../../paper/figures/fig_results_source.csv": "assets/figure3-data.csv",
     "../../demo/web/static/palette.css": "assets/palette.css",
     "../../demo/assets/console-walkthrough.mp4": "assets/console-walkthrough.mp4",
     "../../paper/icde/main.pdf": "assets/countguard-paper.pdf",
@@ -27,7 +34,8 @@ LINKED_FILES = {
 }
 VISUALS = (
     "assets/readme-cover.png", "assets/countguard-mark.svg", "social-preview.zh-CN.png", "social-answer.zh-CN.png",
-    "social-preview.png", "tour.html", "tour.zh-CN.html", "assets/scenario-reader.css", "assets/decision-room.css", "assets/scenario-reader.js",
+    "assets/publication.css", "assets/film-player.js", "assets/film-poster.webp",
+    "social-preview.png", "assets/scenario-reader.css", "assets/decision-room.css", "assets/scenario-reader.js",
     "assets/matrix-geometry.css", "assets/matrix-detail.png", "assets/matrix-desktop.png",
     "assets/workbench-poster.jpg", "assets/view-cell.webp", "assets/view-audit.webp", "assets/view-matrix.webp",
     "assets/scenario-comparison.webp", "assets/scenario-replay.webp", "assets/scenario-guess.webp",
@@ -36,15 +44,17 @@ VISUALS = (
 
 
 def package_site():
-    page = (PROJECT / "index.html").read_text(encoding="utf-8")
+    sync_chapters(check=True)
+    pages = {name: (PROJECT / name).read_text(encoding="utf-8") for name in PAGES}
     files = {name: (PROJECT / name).read_bytes() for name in VISUALS}
     files["assets/type/LICENSE-Inter.txt"] = (PROJECT.parents[1] / "video/public/fonts/LICENSE-Inter.txt").read_bytes()
     for source, destination in LINKED_FILES.items():
-        if source not in page:
-            raise ValueError(f"Expected a link to {source} in index.html")
-        page = page.replace(source, destination)
+        if not any(source in html for html in pages.values()):
+            raise ValueError(f"No project page references {source}")
+        for name, html in pages.items():
+            pages[name] = html.replace(source, destination)
         files[destination] = (PROJECT / source).read_bytes()
-    files["index.html"] = page.encode("utf-8")
+    files.update({name: html.encode("utf-8") for name, html in pages.items()})
 
     buffer = BytesIO()
     with ZipFile(buffer, "w") as archive:

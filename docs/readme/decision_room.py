@@ -109,6 +109,7 @@ def challenge(scene, lang, guide, anchor, source_credit):
     if lang == "zh" and "，" in heading:
         first, rest = heading.split("，", 1)
         heading = f'<span>{first}，</span><span>{rest}</span>'
+    film_link = "在研究录像中观看" if lang == "zh" else "Watch this chapter"
     photo = 'assets/' + scene["screen"]
     return f'''<div class="challenge" data-correct="{scene["decision"]["correct"]}">
 <div class="case-question"><div class="case-intro"><p class="case-role"><span>{sid.upper()}</span> {escape(data["role"])}</p>
@@ -129,7 +130,7 @@ def challenge(scene, lang, guide, anchor, source_credit):
 <details class="screen" id="{sid}-source"><summary><span class="source-open">{ui[scene["source"]]}</span><span class="source-close">{ui["close"]}</span></summary>
 <figure class="source-sheet"><a class="proof-image" href="{photo}" title="{ui["full"]}">
 <img src="{photo}" width="{scene["width"]}" alt="{escape(scene[lang]["alt"], quote=True)}"></a>
-<figcaption class="credit">{escape(source_credit)}</figcaption></figure></details>
+<figcaption class="credit">{escape(source_credit)} · <a href="watch.html#{sid}">{film_link}</a></figcaption></figure></details>
 </div></div>
 <div class="case-meta"><span class="data-note">{ui["source"]}</span><span class="share-tools">
 <a class="public-link" href="{share_url}">{ui["link"]}</a>

@@ -1,15 +1,15 @@
-# CountGuard walkthrough
+# The workbench in 12 seconds
 
 Why can the console return 45 for men and withhold the total for women? This 12-second recording follows two requests against the synthetic Eunomia cohort.
 
-For all five paper scenarios, see the [illustrated demo guide](scenarios.md) or [中文导览](scenarios.zh-CN.md).
+[Run these two requests yourself](../../demo/README.md#start-the-workbench) · [Five illustrated cases](scenarios.md) · [中文导览](scenarios.zh-CN.md)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="../../demo/assets/routine-task.png">
   <img src="assets/walkthrough.gif" width="960" alt="The console runs a breakdown by sex and birth decade, requests the totals, then inspects the blocked women’s total.">
 </picture>
 
-[Original MP4](../../demo/assets/console-walkthrough.mp4?raw=1) · [Paper](../../paper/icde/main.pdf) · [Run the console](../../README.md#run-the-console)
+[Download this walkthrough](../../demo/assets/console-walkthrough.mp4?raw=1) · [Original five-scenario research film · 3:52](../../paper/video/README.md)
 
 The first reply gives 12 for women born in the 1950s. It marks the 1960s count **Suppressed** because fewer than 10 women in that group have the diagnosis. The combined total is at least 12. CountGuard marks it **Blocked** because subtracting the published 12 would reveal the suppressed count. The men’s total of 45 adds two counts already public. [The two queries explained](../../README.md#two-questions-about-the-same-patients) · [Both recorded replies](../readme/console-record.json)
 

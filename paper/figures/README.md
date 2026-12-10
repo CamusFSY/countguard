@@ -1,6 +1,6 @@
 # Paper, figures and Table I
 
-[Four-page paper](../icde/main.pdf) · [LaTeX source](../icde/main.tex) · [Experimental records](../../data/results/README.md)
+[Paper and results guide](../README.md) · [Four-page paper](../icde/main.pdf) · [LaTeX source](../icde/main.tex) · [Experimental records](../../data/results/README.md)
 
 | In the paper | Editable source or capture | Paper output |
 | --- | --- | --- |
