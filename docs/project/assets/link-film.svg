@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="127" height="34" viewBox="0 0 127 34" role="img" aria-labelledby="title desc">
+<title id="title">Watch · 12 s</title><desc id="desc"></desc>
+<rect x=".5" y=".5" rx="5" width="126" height="33" fill="#f1f6f2" stroke="#9eb6b1"/>
+<path d="M84 1v32" stroke="#c5d3ce"/>
+<g transform="translate(9 8)" fill="none" stroke="#185a5a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5 15 9 5 14.5z"/></g>
+<g fill="#17383a" font-family="Arial, sans-serif" font-size="13.5"><text x="34" y="22" font-weight="bold">Watch</text><text x="105.5" y="22" text-anchor="middle">12 s</text></g>
+</svg>

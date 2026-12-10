@@ -1,8 +1,16 @@
-# CountGuard
+<a name="countguard"></a>
+
+<h1><a href="#opening-decision"><img src="docs/project/assets/readme-cover.png" width="100%" alt="CountGuard. Can a total reveal a hidden count? The real workbench shows the first query. Neither total has been requested."></a></h1>
 
 CountGuard checks each new SQL count against what the same dataset has already released. If a total would let an analyst or AI agent recover a hidden diagnosis count, CountGuard withholds it.
 
-[Play five privacy decisions](#walk-through-all-five-demos) · [中文互动版](docs/project/scenarios.zh-CN.md) · [12-second recording](docs/project/README.md) · [System overview](#system-overview) · [Four-page paper](paper/icde/main.pdf) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
+<p>
+  <a href="#opening-decision"><img src="docs/project/assets/link-demo.svg" width="191" height="34" alt="Try the demo · 5 cases"></a>
+  <a href="docs/project/README.md"><img src="docs/project/assets/link-film.svg" width="127" height="34" alt="Watch the 12-second recording"></a>
+  <a href="paper/icde/main.pdf"><img src="docs/project/assets/link-paper.svg" width="148" height="34" alt="Read the four-page paper"></a>
+</p>
+
+[中文互动版](docs/project/scenarios.zh-CN.md) · [中文双图介绍](docs/project/homepage-entry.md#中文分享图) · [System overview](#system-overview) · [Results notebook](examples/results.ipynb) · [Run locally](#run-the-console)
 
 <!-- first-decision -->
 
@@ -11,8 +19,6 @@ CountGuard checks each new SQL count against what the same dataset has already r
 ## Would you release the women’s total?
 
 An analyst wants a total for coronary arteriosclerosis. The database has already released 12 cases for one birth decade and hidden a count below ten for the other. All patients in the demo are synthetic.
-
-<img src="docs/project/assets/walkthroughs/s3-en-clue.webp" width="552" alt="Women with the diagnosis by birth decade. 1950–59 has 12 cases. The exact count for 1960–69 is hidden because it is below ten. The combined total is requested.">
 
 Choose an answer to see the recorded comparison.
 

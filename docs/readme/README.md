@@ -8,7 +8,7 @@
 | [Live workbench](../../demo/assets/routine-task.png) | [Running UI](../../demo/web/static/) · [Browser recorder](render.py) | [Public responses, capture sizes and screenshot hashes](console-record.json) |
 | [Decade counts](decision-decades.svg) · [Totals by sex](decision-totals.svg) | [Editable vector drawing script](decision_figure.py) | The two [public replies](console-record.json) contain 24, 21 and 12 in the breakdown and 45 in the totals. |
 | [Console gallery](workbench-views.webp) · [Phone layout](workbench-views-mobile.webp) | [Capture and layout script](workbench_views.py) | [Original panels](../project/README.md#the-workbench-in-three-views) |
-| [Project sharing image](../project/social-preview.png) | [Editable SVG](../project/social-preview.svg) · [Layout script](decision_figure.py) | The recorded totals for the synthetic Eunomia cohort |
+| [Repository cover](../project/assets/readme-cover.png) · [Social cover](../project/social-preview.png) · [Chinese two-image story](../project/homepage-entry.md#中文分享图) | [Editable banner](../project/assets/readme-cover.svg) · [Cover generator](cover.py) | [Original Q1 workbench capture](../project/assets/first-query.webp) and its [unmodified cell crop](../project/assets/first-query-detail.webp). The second Chinese image uses the [Q2 workbench capture](../project/assets/matrix-desktop.png). |
 | [Two workload results](policy-results.png) · [Phone layout](policy-results-mobile.png) | [Executed notebook and Matplotlib plot](../../examples/results.ipynb) | [Fresh agent sessions](../../data/results/r16_deepseek_agent_summary.csv) · [Routine exact-return shares](../../paper/icde/selected/table1-data.csv) |
 | [System overview](query-path.svg) · [Phone layout](query-path-mobile.svg) | [Vector drawing script](query_path.py) | The query path and two roles in [Section II of the paper](../../paper/icde/main.pdf#page=2) and the [gateway implementation](../../src/lineageguard/gateway.py) |
 | [Agent accuracy](accuracy.webp) | [Plotting script](accuracy.py) | Six point estimates and 95% bootstrap limits in the [fresh-session summary](../../data/results/r16_deepseek_agent_summary.csv) |
@@ -39,7 +39,7 @@ python docs/readme/hidden_total.py
 python docs/readme/scenario_crops.py
 ~~~
 
-To export the sharing cover with its embedded fonts at 1,280 × 640, run `python docs/readme/decision_figure.py --cover-png` with Playwright and Chromium installed.
+Run `python docs/readme/cover.py` to export the banner, the 1,280 × 640 sharing cover and the two 1,080 × 1,080 Chinese cards. The generator uses the workbench’s gate mark, Inter, the paper’s STIX italic, and Noto Sans CJK SC on the rendering machine for Chinese lettering. With a fresh local console, `python docs/readme/cover.py --capture-url http://127.0.0.1:8600` recaptures the first reply and the selected cell. It verifies the returned rows before saving the pixels.
 
 The three-step explanations are in [tour-stories.json](../project/tour-stories.json). The questions, choices and recorded outcomes are in [tour-decisions.json](../project/tour-decisions.json). Run `python docs/readme/story_tour.py --figures` to regenerate both guides, both offline players, the homepage examples and their illustrations. The clue drawings use the same HTML and CSS in the reader and in the GitHub image exports. Export uses Pillow, Playwright, Chromium, the bundled Inter faces and a Chinese sans-serif font such as Noto Sans CJK SC. Rebuild the downloadable edition with `python docs/project/package_site.py`.
 

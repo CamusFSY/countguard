@@ -4,7 +4,6 @@ import argparse
 from html import escape
 import json
 from pathlib import Path
-import xml.etree.ElementTree as ET
 
 from web_style import AMBER, FAMILY, INK, MUTED, PAPER, RULE, RUST, TEAL, WASH, svg_type
 
@@ -189,39 +188,6 @@ def draw(cases, first, mobile, origins):
     (HERE / f"{basename}{device}.svg").write_text("\n".join(pieces)+"\n", encoding="utf-8")
 
 
-def sharing_cover():
-    drawing = ET.parse(HERE / "decision-totals.svg").getroot()
-    for tag in ("metadata", "style"):
-        drawing.remove(drawing.find("{http://www.w3.org/2000/svg}" + tag))
-    inner = ET.tostring(drawing, encoding="unicode")
-    inner = inner.replace('width="960" height="365"', 'x="35" y="153" width="1210" height="460"')
-    inner = inner.replace('id="title"', 'id="frame-title"').replace('id="desc"', 'id="frame-desc"')
-    inner = inner.replace('aria-labelledby="title desc"', 'aria-labelledby="frame-title frame-desc"')
-    cover = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">',
-        '<title id="title">CountGuard</title><desc id="desc">Two public replies on synthetic Eunomia data. One total is released and one is blocked.</desc>',
-        svg_type(),
-        f'<rect width="1280" height="640" fill="{PAPER}"/>',
-        label(66, 110, "CountGuard", 81, weight=600),
-        label(1220, 100, "Disclosure control for aggregate SQL", 23, color=MUTED, anchor="end"),
-        f'<path d="M66 138H1219" stroke="{INK}" stroke-width="1.5"/>', inner, '</svg>',
-    ]
-    (HERE.parent / "project/social-preview.svg").write_text("\n".join(cover) + "\n", encoding="utf-8")
-
-
-def render_sharing_png():
-    from shutil import which
-    from playwright.sync_api import sync_playwright
-
-    project = HERE.parent / "project"
-    with sync_playwright() as driver, driver.chromium.launch(executable_path=which("chromium")) as browser:
-        page = browser.new_page(viewport={"width": 1280, "height": 640}, device_scale_factor=1)
-        cover = (project / "social-preview.svg").read_text(encoding="utf-8")
-        page.set_content("<style>body{margin:0}svg{display:block}</style>" + cover)
-        page.evaluate("document.fonts.ready")
-        page.screenshot(path=project / "social-preview.png")
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cover-png", action="store_true", help="also export the sharing cover in Chromium")
@@ -231,7 +197,7 @@ if __name__ == "__main__":
         origins = {}
         draw(cases, True, mobile, origins)
         draw(cases, False, mobile, origins)
-    ET.register_namespace("", "http://www.w3.org/2000/svg")
-    sharing_cover()
+    from cover import make_board, export_png
+    make_board("share")
     if args.cover_png:
-        render_sharing_png()
+        export_png(("share",))

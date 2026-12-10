@@ -94,9 +94,10 @@ def make_player(scenes, lang, other):
     return f'''<!doctype html>
 <html lang="{words["tag"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(words["intro"], quote=True)}">
-<title>{ui["title"]}</title><link rel="stylesheet" href="assets/scenario-reader.css"><link rel="stylesheet" href="assets/decision-room.css">
+<title>{ui["title"]}</title><link rel="icon" href="assets/countguard-mark.svg">
+<link rel="stylesheet" href="assets/scenario-reader.css"><link rel="stylesheet" href="assets/decision-room.css">
 <script defer src="assets/scenario-reader.js"></script></head><body><main class="tour-main">
-<header class="mast"><h1><i class="brand-mark" aria-hidden="true"></i>CountGuard <span>{ui["section"]}</span></h1><nav>
+<header class="mast"><h1><img class="brand-mark" src="assets/countguard-mark.svg" width="22" height="22" alt="">CountGuard <span>{ui["section"]}</span></h1><nav>
 <a href="{other["page"]}" hreflang="{other["tag"]}" lang="{other["tag"]}">{words["other"]}</a><a href="index.html#five-scenarios">{words["project"]}</a></nav></header>
 <div class="case-rail"><span class="attempts-wrap"><span class="attempts" hidden></span>
 <button type="button" class="restart" hidden>{'重玩' if lang == 'zh' else 'Restart'}</button></span>
@@ -161,7 +162,7 @@ def make_home_section(scenes):
     first = next(scene for scene in scenes if scene["id"] == "s3")
     data = first["decision"]["en"]
     cover = ['<a name="opening-decision"></a>', f'## {data["title"]}', data["setup"] + " All patients in the demo are synthetic.",
-             clue_image(first, "en", "docs/project/"), INTERFACE["en"]["start"], native_choices(first, "en", "docs/project/"),
+             INTERFACE["en"]["start"], native_choices(first, "en", "docs/project/"),
              "[Next · Read the audit entry for the same request](docs/project/scenarios.md#s5-output-check) · [用中文做这道题](docs/project/scenarios.zh-CN.md#s3-routine-task)"]
     before = old + "<!-- first-decision -->\n\n" + "\n\n".join(cover) + "\n\n<!-- /first-decision -->" + tail
     f.write_text(before + start + "\n\n" + "\n\n".join(lines) + "\n\n" + end + after, encoding="utf-8")

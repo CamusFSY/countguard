@@ -7,7 +7,11 @@
   <meta name="description" content="When can a SQL total reveal a count withheld earlier? See CountGuard check a new query against prior releases, then explore its evaluation on synthetic health data.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://raw.githubusercontent.com/CamusFSY/countguard/main/docs/project/social-preview.png">
-  <meta property="og:image:alt" content="CountGuard releases a total of 45 and blocks a second total in a synthetic cohort.">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="CountGuard. Can a total reveal a hidden count? The workbench shows the first query on a synthetic cohort.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/CamusFSY/countguard/main/docs/project/social-preview.png">
+  <link rel="icon" href="assets/countguard-mark.svg">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="CountGuard — disclosure control for aggregate SQL">
   <meta property="og:description" content="Choose what to release in five cases, then compare your decision with the recorded result.">
@@ -19,11 +23,10 @@
     :root { color-scheme:light; --ink:var(--cg-ink); --muted:var(--cg-muted); --line:var(--cg-rule); --link:var(--cg-teal); --paper:var(--cg-paper); --accent:var(--cg-teal); --on-accent:var(--cg-paper); }
     * { box-sizing:border-box; }
     body { margin:0; font:16px/1.55 "CountGuard Sans",Arial,sans-serif; font-variant-numeric:tabular-nums; background:var(--paper); color:var(--ink); }
-    main { max-width:76rem; margin:0 auto; padding:clamp(1.4rem,5.4vw,5.1rem) clamp(1.05rem,4.5vw,4rem) 2.2rem; }
+    main { max-width:76rem; margin:0 auto; padding:clamp(1rem,2.5vw,2.6rem) clamp(1.05rem,4.5vw,4rem) 2.2rem; }
     h2,h3,strong { font-weight:600; }
     h1,h2,p,figure { margin:0; }
     h1 { font-size:clamp(2.85rem,7.3vw,5.5rem); font-weight:600; line-height:1; letter-spacing:-.055em; }
-    .subject { color:var(--muted); font-size:clamp(1rem,1.65vw,1.31rem); margin:.4rem 0 1rem; }
     .project { display:grid; grid-template-columns:minmax(15rem,.73fr) minmax(0,1.27fr); gap:clamp(1.5rem,4vw,4rem);
       align-items:start; border-top:1px solid var(--line); padding-top:clamp(1.2rem,3vw,2.4rem); }
     .lead { font-size:clamp(1.45rem,2.55vw,2.35rem); line-height:1.14; letter-spacing:-.027em; font-weight:600; margin-bottom:.75rem; }
@@ -88,9 +91,11 @@
     .study-figure figcaption { margin-top:0; font-size:.94rem; }
     .study-figure h3 { color:var(--ink); }
     .study-figure figcaption a { display:inline-block; margin-top:.45rem; }
-    .paper-header { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.93fr); gap:clamp(2rem,5vw,5rem); align-items:center; }
-    .paper-header .body { max-width:38rem; }
-    .paper-header .actions { margin-top:.5rem; }
+    .paper-header h1,.paper-header h1 a,.paper-header h1 img { display:block; width:100%; }
+    .paper-header h1 img { height:auto; }
+    .cover-links { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.6rem 1.75rem; margin-top:1.1rem; }
+    .cover-links .body { max-width:40em; flex:1 1 27rem; }
+    .cover-links .actions { margin:0; }
     .query-study { border-top:1px solid var(--ink); padding-top:1rem; margin:clamp(1.2rem,3vw,2.3rem) 0 clamp(1.25rem,3vw,2.3rem); }
     .query-steps { border:0; padding:0; margin:0; min-inline-size:0; display:flex; align-items:baseline; flex-wrap:wrap; gap:.35rem; }
     .query-steps h2 { flex:1 1 18rem; margin:0 .6rem .4rem 0; letter-spacing:-.035em; font-size:clamp(1.22rem,2.15vw,1.7rem); line-height:1.2; }
@@ -107,10 +112,8 @@
     .case-policy { flex:0 0 100%; color:var(--muted); margin-top:.4rem; }
     .study-figure { grid-template-columns:minmax(13rem,.34fr) minmax(0,1fr); }
     @media(max-width:760px) {
-      .paper-header { grid-template-columns:1fr; gap:.5rem; }
       .overview picture { max-width:32rem; margin-inline:auto; }
       .tour figure { grid-template-columns:1fr; }
-      .paper-header .subject { margin-bottom:0; }
       .query-steps h2 { flex:0 0 100%; }
     }
     @media(max-width:760px) {
@@ -129,12 +132,9 @@
 <body>
 <main>
   <header class="paper-header">
-    <div>
-      <h1>CountGuard</h1>
-      <p class="subject">Disclosure control for aggregate SQL</p>
-    </div>
-    <div>
-      <p class="body">CountGuard checks each new SQL count against earlier releases. If a total would expose a hidden diagnosis count, the analyst or AI agent receives a withheld reply.</p>
+    <h1><a href="tour.html#s3"><img src="assets/readme-cover.png" width="1440" height="500" alt="CountGuard. Can a total reveal a hidden count? The workbench shows the first query. Neither total has been requested."></a></h1>
+    <div class="cover-links">
+      <p class="body">CountGuard checks each new SQL count against earlier releases. If publishing a total would reveal a hidden diagnosis count, the analyst or AI agent receives a withheld reply.</p>
       <nav class="actions" aria-label="Project resources">
         <a class="play-cases" href="tour.html#s3">Would you release this total? <span aria-hidden="true">→</span></a>
         <a id="play" href="../../demo/assets/console-walkthrough.mp4">Watch demo · 12 s</a>
