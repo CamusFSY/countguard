@@ -75,7 +75,7 @@
         ["Ask the same for men", "24 + 21 = 45", "Both decade counts were already public. The analyst could do this addition before asking, so the database returns 45."]
       ],
       "why": "The women’s small count is suppressed because of its size. The larger total is blocked because of what it would reveal.",
-      "table": [["Born in", "1950s", "1960s", "Both decades"], ["Women", "12", "Suppressed", "Blocked"], ["Men", "24", "21", "45"]],
+      "table": [["Group", "Born in the 1950s", "Born in the 1960s", "Total"], ["Women", "12", "Suppressed", "Blocked"], ["Men", "24", "21", "45"]],
       "alt": "Current workbench. The women’s row is 12, Suppressed, Blocked. The men’s row is 24, 21, 45."
     },
     "zh": {
@@ -88,7 +88,7 @@
         ["同样的问题问男性", "24 + 21 = 45", "男性两项小计 24 和 21 都已公开。研究者在提问前就能算出 45，所以系统可以回答。"]
       ],
       "why": "第一次隐藏的是人数过少的小计。第二次拦住合计，是因为它会把刚藏住的数重新暴露出来。",
-      "table": [["出生年代", "1950 年代", "1960 年代", "两代合计"], ["女性", "12", "隐藏", "拦截"], ["男性", "24", "21", "45"]],
+      "table": [["分组", "1950 年代出生", "1960 年代出生", "两代合计"], ["女性", "12", "隐藏", "拦截"], ["男性", "24", "21", "45"]],
       "alt": "当前工作台里女性一行是 12、小计隐藏、合计拦截。男性一行是 24、21、45。"
     }
   },

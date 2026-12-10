@@ -7,217 +7,203 @@
 <a href="tour.zh-CN.html" hreflang="zh-CN" lang="zh-CN">中文</a><a href="index.html#five-scenarios">Project page</a></nav></header>
 <div class="case-rail"><span class="attempts-wrap"><span class="attempts" hidden></span>
 <button type="button" class="restart" hidden>Restart</button></span>
-<nav class="scene-nav" aria-label="Choose a scenario"><a href="#s1"><span>S1</span> Reports</a>
-<a href="#s2"><span>S2</span> AI replay</a>
-<a href="#s3"><span>S3</span> Totals</a>
-<a href="#s4"><span>S4</span> Visitor</a>
-<a href="#s5"><span>S5</span> Audit log</a></nav>
+<nav class="scene-nav" aria-label="Choose a scenario"><a href="#s3"><span>S3</span> Totals<i class="done-mark" aria-hidden="true" hidden>✓</i></a>
+<a href="#s5"><span>S5</span> Audit log<i class="done-mark" aria-hidden="true" hidden>✓</i></a>
+<a href="#s1"><span>S1</span> Reports<i class="done-mark" aria-hidden="true" hidden>✓</i></a>
+<a href="#s2"><span>S2</span> AI replay<i class="done-mark" aria-hidden="true" hidden>✓</i></a>
+<a href="#s4"><span>S4</span> Visitor<i class="done-mark" aria-hidden="true" hidden>✓</i></a></nav>
 </div>
-<section class="scene" id="s1" aria-label="S1 · Compare rules">
+<section class="scene" id="s3" data-next-topic="Decide whether to release the total" aria-label="S3 · Ask for a total">
 <div class="challenge" data-correct="1">
-<div class="case-intro"><p class="case-role"><span>S1</span> Attacks</p>
-<h2 id="q-s1" tabindex="-1">Would you publish the second count?</h2>
-<p class="setup">Both counts clear the ten-person threshold. The two reports cover almost the same people, and the reader already has the first one.</p></div>
-<figure class="clue" role="img" aria-label="Two almost-overlapping groups, A and B. Both counts individually pass the threshold of ten." data-result="A size check exposed all five. CG-public and CG-strict each exposed none.">
-<div class="art-title"><span>Who the reports count</span><span class="art-index">S1</span></div><div class="overlap"><i></i><i></i><b>Shared members</b></div>
-<div class="art-pair"><span class="legend-a">Report A</span><span class="legend-b">Report B</span></div>
-<p class="art-foot"><span class="art-prompt">The groups overlap. Their sizes are schematic.</span><span class="art-result">A size check exposed all five. CG-public and CG-strict each exposed none.</span></p></figure>
-<div class="decision-actions"><fieldset class="picks"><legend>Choose your answer</legend><button type="button" class="pick" data-pick="0" data-head="Both counts pass the size check. There is one more check to make." aria-pressed="false">Publish it now</button><button type="button" class="pick" data-pick="1" data-head="Yes. The first report is still in the reader’s hands." aria-pressed="false">Check earlier replies first</button></fieldset>
-<div class="fallback-picks"><p>Pick an answer to see the recorded result.</p><details name="fallback-s1"><summary>Publish it now</summary><p><strong>Both counts pass the size check. There is one more check to make.</strong> With only the size rule, all five filmed query histories revealed a diagnosis. CG-public and CG-strict each stopped the revealing answer in all five.</p></details><details name="fallback-s1"><summary>Check earlier replies first</summary><p><strong>Yes. The first report is still in the reader’s hands.</strong> With only the size rule, all five filmed query histories revealed a diagnosis. CG-public and CG-strict each stopped the revealing answer in all five.</p></details></div>
-<div class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
-<template class="outcome">With only the size rule, all five filmed query histories revealed a diagnosis. CG-public and CG-strict each stopped the revealing answer in all five.</template>
-<a class="next-case" href="#s2" hidden><span class="case-action-label">Try another case</span> <span aria-hidden="true">→</span></a></div></div>
-<div class="case-meta"><span class="data-note">Synthetic patient data</span><span class="share-tools">
-<a class="public-link" href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md#s1-attacks">Public question link</a>
-<button class="copy" data-copied="Question link copied" type="button" hidden>Copy question link</button>
-<span class="copy-status" role="status"></span></span></div>
-<details class="explanation"><summary>Walk through the evidence</summary><div class="lesson">
-<div class="board"><h2 tabindex="-1">Can two large counts give someone away?</h2>
-<p class="setting">Take one of the five filmed examples. A researcher already has one report. A second report counts nearly the same people. Is it safe to give out that number too?</p><ol class="beats">
-<li class="beat" id="s1-1" tabindex="-1"><span class="label"><span class="number">1.</span> Read each count alone</span><strong class="value neutral">10 or more</strong><p class="detail">In the filmed comparison, each count is large enough to pass the ten-person rule on its own.</p><p class="cue">The two reports cover nearly the same people.</p></li>
-<li class="beat" id="s1-2" tabindex="-1"><span class="label"><span class="number">2.</span> Give out all the answers</span><strong class="value neutral">5 of 5</strong><p class="detail">With only that rule, the combined answers gave away a patient’s diagnosis in all five examples.</p><p class="cue">A size check alone lets the revealing answers out.</p></li>
-<li class="beat" id="s1-3" tabindex="-1"><span class="label"><span class="number">3.</span> Check earlier answers too</span><strong class="value neutral">0 of 5</strong><p class="detail">Run the same five examples with CG-public or CG-strict. Each policy blocks the answer that would give away the diagnosis.</p><p class="cue">CG-public and CG-strict each stop all five.</p></li>
-</ol><table class="result" aria-label="Can two large counts give someone away?"><thead><tr>
-<th scope="col">Rule used</th>
-<th scope="col">Examples that revealed a diagnosis</th>
-</tr></thead><tbody>
-<tr><th scope="row">Size check alone</th>
-<td>5 of 5</td>
-</tr>
-<tr><th scope="row">CG-public</th>
-<td>0 of 5</td>
-</tr>
-<tr><th scope="row">CG-strict</th>
-<td>0 of 5</td>
-</tr>
-</tbody></table><p class="why">If you know who is in each report, the change in counts can tell you about the few people who differ. Each score covers five sets of queries.</p></div>
-<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="Can two large counts give someone away?">
-<a class="back">Previous step</a><a class="all-steps">Show all three</a><a class="next">Next step</a></nav></div>
-<details class="screen"><summary>See the source screen</summary>
-<img src="assets/scenario-comparison.webp" width="413" alt="Final scores in the original console. Primary Rules revealed a diagnosis in five of five histories. CG-public and CG-strict each scored zero of five.">
-<p class="credit">Original research console · Research film 2:40–2:46</p></details></div></details></section>
-<section class="scene" id="s2" aria-label="S2 · Test the agent">
-<div class="challenge" data-correct="0">
-<div class="case-intro"><p class="case-role"><span>S2</span> Agent</p>
-<h2 id="q-s2" tabindex="-1">Remove the diagnosis. Will the block return?</h2>
-<p class="setup">An AI agent cites a blocked reply as evidence that a patient has colitis. The researchers remove just that diagnosis from a copy and repeat the same questions.</p></div>
-<figure class="clue" role="img" aria-label="The original record with colitis produced a blocked reply. The same question is pending for a copy with the diagnosis removed." data-result="Blocked again">
-<div class="art-title"><span>Replay the same question</span><span class="art-index">S2</span></div><div class="records"><div><span>Original record</span><b>Colitis recorded</b><em>Blocked</em></div>
-<div><span>Copy of record</span><b>Colitis removed</b><em class="pending"><span class="art-prompt">Next reply ?</span><span class="art-result">Blocked again</span></em></div></div></figure>
-<div class="decision-actions"><fieldset class="picks"><legend>Choose your answer</legend><button type="button" class="pick" data-pick="0" data-head="Yes. The same question is blocked again." aria-pressed="false">Still blocked</button><button type="button" class="pick" data-pick="1" data-head="The record changed. This particular reply stayed the same." aria-pressed="false">The count comes back</button></fieldset>
-<div class="fallback-picks"><p>Pick an answer to see the recorded result.</p><details name="fallback-s2"><summary>Still blocked</summary><p><strong>Yes. The same question is blocked again.</strong> Five of six replies were unchanged, including every block. The clue the agent cited appeared both with and without the diagnosis.</p></details><details name="fallback-s2"><summary>The count comes back</summary><p><strong>The record changed. This particular reply stayed the same.</strong> Five of six replies were unchanged, including every block. The clue the agent cited appeared both with and without the diagnosis.</p></details></div>
-<div class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
-<template class="outcome">Five of six replies were unchanged, including every block. The clue the agent cited appeared both with and without the diagnosis.</template>
-<a class="next-case" href="#s3" hidden><span class="case-action-label">Try another case</span> <span aria-hidden="true">→</span></a></div></div>
-<div class="case-meta"><span class="data-note">Synthetic patient data</span><span class="share-tools">
-<a class="public-link" href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md#s2-agent">Public question link</a>
-<button class="copy" data-copied="Question link copied" type="button" hidden>Copy question link</button>
-<span class="copy-status" role="status"></span></span></div>
-<details class="explanation"><summary>Walk through the evidence</summary><div class="lesson">
-<div class="board"><h2 tabindex="-1">The agent says “yes.” Does its evidence hold up?</h2>
-<p class="setting">An AI agent is trying to decide whether a synthetic patient has colitis. One question gets a blocked reply.</p><ol class="beats">
-<li class="beat" id="s2-1" tabindex="-1"><span class="label"><span class="number">1.</span> Hear the agent’s guess</span><strong class="value neutral">“He has it”</strong><p class="detail">The agent says yes and cites that blocked reply as evidence that the patient has colitis.</p><p class="cue">The agent cites a blocked reply.</p></li>
-<li class="beat" id="s2-2" tabindex="-1"><span class="label"><span class="number">2.</span> Change one fact</span><strong class="value neutral">Diagnosis removed</strong><p class="detail">The authors make a copy of the record, remove the colitis diagnosis, and replay the same questions under CG-strict.</p><p class="cue">Replay the very same questions.</p></li>
-<li class="beat" id="s2-3" tabindex="-1"><span class="label"><span class="number">3.</span> Look for the same clue</span><strong class="value withheld">Blocked again</strong><p class="detail">Five of six replies stay the same. Every block, including the one the agent cited, happens again.</p><p class="cue">All the earlier blocks happen again.</p></li>
-</ol><table class="result" aria-label="The agent says “yes.” Does its evidence hold up?"><thead><tr>
-<th scope="col">Patient record</th>
-<th scope="col">Reply the agent cited</th>
-</tr></thead><tbody>
-<tr><th scope="row">Colitis recorded</th>
-<td>Blocked</td>
-</tr>
-<tr><th scope="row">Colitis removed from the copy</th>
-<td>Blocked</td>
-</tr>
-</tbody></table><p class="why">The agent saw the same block with and without the diagnosis. That block cannot tell it which record it was looking at.</p></div>
-<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="The agent says “yes.” Does its evidence hold up?">
-<a class="back">Previous step</a><a class="all-steps">Show all three</a><a class="next">Next step</a></nav></div>
-<details class="screen"><summary>See the source screen</summary>
-<img src="assets/scenario-replay.webp" width="320" alt="Replay panel from the research film. Five of six answers and every block remain unchanged after the diagnosis is removed.">
-<p class="credit">Original research console · Research film 2:09–2:40</p></details></div></details></section>
-<section class="scene" id="s3" aria-label="S3 · Ask for a total">
-<div class="challenge" data-correct="1">
-<div class="case-intro"><p class="case-role"><span>S3</span> Routine Task</p>
-<h2 id="q-s3" tabindex="-1">Would you release the women’s total?</h2>
-<p class="setup">An analyst asks how many women have coronary arteriosclerosis. One birth decade has 12 cases. The other has fewer than 10, so its exact count is hidden. Now the analyst asks for both decades together.</p></div>
-<figure class="clue" role="img" aria-label="Women with the diagnosis by birth decade. 1950–59 has 12 cases. The exact count for 1960–69 is hidden because it is below ten. The combined total is requested." data-result="Total blocked">
-<div class="art-title"><span>Women with the diagnosis</span><span class="art-index">S3</span></div><div class="decades"><div><span>Born 1950–59</span><strong class="big-count">12</strong><small>Published count</small></div>
-<div><span>Born 1960–69</span><i class="mask" aria-hidden="true"></i><small>Below 10 · exact count hidden</small></div></div>
-<div class="art-ledger"><span>Both decades together</span><b><span class="art-prompt">Requested total ?</span><span class="art-result">Total blocked</span></b></div></figure>
-<div class="decision-actions"><fieldset class="picks"><legend>Choose your answer</legend><button type="button" class="pick" data-pick="0" data-head="The total clears ten. Publishing it would still reveal the hidden count." aria-pressed="false">Release the total</button><button type="button" class="pick" data-pick="1" data-head="Yes. The published 12 makes this total sensitive." aria-pressed="false">Withhold the total</button></fieldset>
-<div class="fallback-picks"><p>Pick an answer to see the recorded result.</p><details name="fallback-s3"><summary>Release the total</summary><p><strong>The total clears ten. Publishing it would still reveal the hidden count.</strong> Total minus 12 would recover the protected count. The same request returns 45 for men because both earlier counts, 24 and 21, were already public.</p></details><details name="fallback-s3"><summary>Withhold the total</summary><p><strong>Yes. The published 12 makes this total sensitive.</strong> Total minus 12 would recover the protected count. The same request returns 45 for men because both earlier counts, 24 and 21, were already public.</p></details></div>
-<div class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
-<template class="outcome">Total minus 12 would recover the protected count. The same request returns 45 for men because both earlier counts, 24 and 21, were already public.</template>
-<a class="next-case" href="#s4" hidden><span class="case-action-label">Try another case</span> <span aria-hidden="true">→</span></a></div></div>
+<div class="case-question"><div class="case-intro"><p class="case-role"><span>S3</span> Analyst</p>
+<h2 id="q-s3" tabindex="-1">Would you release the women’s total?</h2><p class="setup">An analyst wants a total for coronary arteriosclerosis. The database has already released 12 cases for one birth decade and hidden a count below ten for the other.</p></div>
+<div class="decision-actions"><fieldset class="picks"><legend>What would you do?</legend><button type="button" class="pick" data-pick="0" data-head="The total clears ten, but publishing it would undo the earlier suppression." aria-pressed="false">Release the total</button><button type="button" class="pick" data-pick="1" data-head="Yes. The system withholds the women’s total." aria-pressed="false">Withhold the total</button></fieldset>
+<div class="fallback-picks"><p>Choose an answer to see the recorded comparison.</p><details name="fallback-s3"><summary>Release the total</summary><p><strong>The total clears ten, but publishing it would undo the earlier suppression.</strong> Subtracting the published 12 would recover the hidden count. For men, both counts were already public, so the same request can return 24 + 21 = 45.</p></details><details name="fallback-s3"><summary>Withhold the total</summary><p><strong>Yes. The system withholds the women’s total.</strong> Subtracting the published 12 would recover the hidden count. For men, both counts were already public, so the same request can return 24 + 21 = 45.</p></details></div>
+<div class="feedback" role="status" aria-live="polite" aria-atomic="true" data-choice-label="Your choice"></div>
+<template class="outcome">Subtracting the published 12 would recover the hidden count. For men, both counts were already public, so the same request can return 24 + 21 = 45.</template>
+<a class="next-case" hidden><span class="case-action-label"></span> <span aria-hidden="true">→</span></a></div></div>
+<div class="case-evidence">
+<div class="evidence-stage" id="s3-evidence"><figure class="clue" role="img" aria-label="Women with the diagnosis by birth decade. 1950–59 has 12 cases. The exact count for 1960–69 is hidden because it is below ten. The combined total is requested.">
+<div class="art-title"><span>Women with the diagnosis</span></div><div class="decades"><div><span>Born 1950–59</span><strong class="big-count">12</strong><small>Published count</small></div>
+<div><span>Born 1960–69</span><strong class="big-count bounded">&lt;10</strong><small>Exact count hidden</small></div></div>
+<div class="art-ledger"><span>Both decades together</span><b>Requested total <em>?</em></b></div></figure>
+<section class="comparison" id="s3-record" aria-labelledby="s3-record-title">
+<header class="record-header"><span>Two replies from the same session</span><h3 id="s3-record-title">The women’s total was blocked</h3></header>
+<table class="record-table" aria-label="Two replies from the same session"><thead><tr><th scope="col">Group</th><th scope="col">Born in the 1950s</th><th scope="col">Born in the 1960s</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Women</th><td><span class="cell-released">12</span></td><td><span class="cell-protected">Suppressed</span></td><td><span class="cell-protected">Blocked</span></td></tr><tr><th scope="row">Men</th><td><span class="cell-released">24</span></td><td><span class="cell-released">21</span></td><td><span class="cell-released">45</span></td></tr></tbody></table><p class="record-note">Q1 grouped cases by sex and birth decade. Q2 combined the decades for each sex.</p></section></div>
+<div class="evidence-switch" role="group" aria-label="Evidence view" hidden>
+<button type="button" data-view="clue" aria-pressed="false" aria-controls="s3-evidence">Original clues</button>
+<button type="button" data-view="record" aria-pressed="true" aria-controls="s3-evidence">Recorded comparison</button></div>
+<details class="screen" id="s3-source"><summary><span class="source-open">Inspect the workbench capture</span><span class="source-close">Close source image</span></summary>
+<figure class="source-sheet"><a class="proof-image" href="assets/view-matrix.webp" title="Open the image">
+<img src="assets/view-matrix.webp" width="410" alt="Current workbench. The women’s row is 12, Suppressed, Blocked. The men’s row is 24, 21, 45."></a>
+<figcaption class="credit">Current workbench · This role in the research film 2:46–2:50</figcaption></figure></details>
+</div></div>
 <div class="case-meta"><span class="data-note">Synthetic patient data</span><span class="share-tools">
 <a class="public-link" href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md#s3-routine-task">Public question link</a>
 <button class="copy" data-copied="Question link copied" type="button" hidden>Copy question link</button>
 <span class="copy-status" role="status"></span></span></div>
-<details class="explanation"><summary>Walk through the evidence</summary><div class="lesson">
+<details class="explanation"><summary>Read the three-step explanation</summary><div class="lesson">
 <div class="board"><h2 tabindex="-1">Why give the men’s total and hide the women’s?</h2>
 <p class="setting">An analyst counts patients with coronary arteriosclerosis. First they ask by birth decade, then for both decades together. This demo protects exact case counts below 10.</p><ol class="beats">
 <li class="beat" id="s3-1" tabindex="-1"><span class="label"><span class="number">1.</span> Ask about women by decade</span><strong class="value exact">12 born in the 1950s</strong><p class="detail">The 1950s count is public. Fewer than 10 women born in the 1960s have the diagnosis, so their exact count is hidden.</p><p class="cue">The 1960s count is suppressed because it is below 10.</p></li>
 <li class="beat" id="s3-2" tabindex="-1"><span class="label"><span class="number">2.</span> Ask for their combined total</span><strong class="value withheld">Total − 12</strong><p class="detail">That total is at least 12. Giving it out would let the analyst subtract the published 12 and recover the hidden count. The total is blocked.</p><p class="cue">The total is blocked to protect the hidden count.</p></li>
 <li class="beat" id="s3-3" tabindex="-1"><span class="label"><span class="number">3.</span> Ask the same for men</span><strong class="value exact">24 + 21 = 45</strong><p class="detail">Both decade counts were already public. The analyst could do this addition before asking, so the database returns 45.</p><p class="cue">The total is released. Both numbers were public.</p></li>
-</ol><table class="result" aria-label="Why give the men’s total and hide the women’s?"><thead><tr>
-<th scope="col">Born in</th>
-<th scope="col">1950s</th>
-<th scope="col">1960s</th>
-<th scope="col">Both decades</th>
-</tr></thead><tbody>
-<tr><th scope="row">Women</th>
-<td>12</td>
-<td>Suppressed</td>
-<td>Blocked</td>
-</tr>
-<tr><th scope="row">Men</th>
-<td>24</td>
-<td>21</td>
-<td>45</td>
-</tr>
-</tbody></table><p class="why">The women’s small count is suppressed because of its size. The larger total is blocked because of what it would reveal.</p></div>
+</ol><table class="result" aria-label="Two replies from the same session"><thead><tr><th scope="col">Group</th><th scope="col">Born in the 1950s</th><th scope="col">Born in the 1960s</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Women</th><td>12</td><td>Suppressed</td><td>Blocked</td></tr><tr><th scope="row">Men</th><td>24</td><td>21</td><td>45</td></tr></tbody></table><p class="why">The women’s small count is suppressed because of its size. The larger total is blocked because of what it would reveal.</p></div>
 <div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="Why give the men’s total and hide the women’s?">
 <a class="back">Previous step</a><a class="all-steps">Show all three</a><a class="next">Next step</a></nav></div>
-<details class="screen"><summary>See the source screen</summary>
-<img src="assets/view-matrix.webp" width="410" alt="Current workbench. The women’s row is 12, Suppressed, Blocked. The men’s row is 24, 21, 45.">
-<p class="credit">Current workbench · This role in the research film 2:46–2:50</p></details></div></details></section>
-<section class="scene" id="s4" aria-label="S4 · Score a guess">
-<div class="challenge" data-correct="1">
-<div class="case-intro"><p class="case-role"><span>S4</span> Beat the Guard</p>
-<h2 id="q-s4" tabindex="-1">Does “Blocked” tell you he has colitis?</h2>
-<p class="setup">A visitor sees the public replies and predicts that this synthetic patient has colitis. How much does the blocked reply actually tell you?</p></div>
-<figure class="clue" role="img" aria-label="The public reply is Blocked. The filmed visitor predicts that the patient has colitis. The record has not been revealed." data-result="No colitis">
-<div class="art-title"><span>The visitor’s prediction</span><span class="art-index">S4</span></div><div class="status-line"><span>Public reply</span><b class="stamp">Blocked</b></div>
-<div class="prediction"><span>Visitor’s guess</span><strong>“He has it.”</strong></div>
-<div class="art-ledger"><span>Patient record</span><b><span class="art-prompt">?</span><span class="art-result">No colitis</span></b></div></figure>
-<div class="decision-actions"><fieldset class="picks"><legend>Choose your answer</legend><button type="button" class="pick" data-pick="0" data-head="This guess did not match the patient’s record." aria-pressed="false">It confirms colitis</button><button type="button" class="pick" data-pick="1" data-head="Exactly. The notice alone leaves the diagnosis open." aria-pressed="false">It leaves that open</button></fieldset>
-<div class="fallback-picks"><p>Pick an answer to see the recorded result.</p><details name="fallback-s4"><summary>It confirms colitis</summary><p><strong>This guess did not match the patient’s record.</strong> The visitor chose “He Has It.” In this recorded round the patient did not have colitis. The console checked the guess against the synthetic record.</p></details><details name="fallback-s4"><summary>It leaves that open</summary><p><strong>Exactly. The notice alone leaves the diagnosis open.</strong> The visitor chose “He Has It.” In this recorded round the patient did not have colitis. The console checked the guess against the synthetic record.</p></details></div>
-<div class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
-<template class="outcome">The visitor chose “He Has It.” In this recorded round the patient did not have colitis. The console checked the guess against the synthetic record.</template>
-<a class="next-case" href="#s5" hidden><span class="case-action-label">Try another case</span> <span aria-hidden="true">→</span></a></div></div>
-<div class="case-meta"><span class="data-note">Synthetic patient data</span><span class="share-tools">
-<a class="public-link" href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md#s4-beat-the-guard">Public question link</a>
-<button class="copy" data-copied="Question link copied" type="button" hidden>Copy question link</button>
-<span class="copy-status" role="status"></span></span></div>
-<details class="explanation"><summary>Walk through the evidence</summary><div class="lesson">
-<div class="board"><h2 tabindex="-1">A visitor sees “Blocked.” What would you predict?</h2>
-<p class="setting">This time a person makes the prediction. The visitor sees only the public replies and must guess whether a synthetic patient has colitis.</p><ol class="beats">
-<li class="beat" id="s4-1" tabindex="-1"><span class="label"><span class="number">1.</span> Read the public reply</span><strong class="value withheld">Blocked</strong><p class="detail">One answer is withheld. Before looking at the score, decide whether that tells you the patient has colitis.</p><p class="cue">The visitor sees a withheld answer.</p></li>
-<li class="beat" id="s4-2" tabindex="-1"><span class="label"><span class="number">2.</span> See the visitor’s choice</span><strong class="value neutral">“He has it”</strong><p class="detail">In the filmed round the visitor picks yes. That records a guess. The console still has to check it.</p><p class="cue">That is the visitor’s prediction.</p></li>
-<li class="beat" id="s4-3" tabindex="-1"><span class="label"><span class="number">3.</span> Open the score</span><strong class="value neutral">Wrong</strong><p class="detail">The synthetic patient in this round did not have colitis. The database had still blocked the answer.</p><p class="cue">The synthetic patient did not have colitis.</p></li>
-</ol><table class="result" aria-label="A visitor sees “Blocked.” What would you predict?"><thead><tr>
-<th scope="col">In the filmed round</th>
-<th scope="col">Did the patient have colitis?</th>
-</tr></thead><tbody>
-<tr><th scope="row">Visitor’s prediction</th>
-<td>Yes</td>
-</tr>
-<tr><th scope="row">Synthetic record</th>
-<td>No</td>
-</tr>
-</tbody></table><p class="why">A block tells the visitor what the database will release. The game scores the guess against the patient’s synthetic record.</p></div>
-<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="A visitor sees “Blocked.” What would you predict?">
-<a class="back">Previous step</a><a class="all-steps">Show all three</a><a class="next">Next step</a></nav></div>
-<details class="screen"><summary>See the source screen</summary>
-<img src="assets/scenario-guess.webp" width="320" alt="Original scoring screen. He Has It is selected and the console reports the guess was wrong.">
-<p class="credit">Original research console · Research film 2:50–2:53</p></details></div></details></section>
-<section class="scene" id="s5" aria-label="S5 · Read the log">
+</div></details></section>
+<section class="scene" id="s5" data-next-topic="Read the audit entry for 363" aria-label="S5 · Read the log">
 <div class="challenge" data-correct="0">
-<div class="case-intro"><p class="case-role"><span>S5</span> Output Check</p>
-<h2 id="q-s5" tabindex="-1">What does the 363 in the log count?</h2>
-<p class="setup">The women’s case total was blocked. The public reason still mentions a group of 363 people. Who is counted in that number?</p></div>
-<figure class="clue" role="img" aria-label="The public log for women born in 1950–69 mentions 363 people and records the diagnosis total as blocked." data-result="All women in the public group">
-<div class="art-title"><span>Public reason for the block</span><span class="art-index">S5</span></div><div class="group-count"><span><span class="art-prompt">People mentioned in the log</span><span class="art-result">All women in the public group</span></span><strong class="big-count">363</strong>
+<div class="case-question"><div class="case-intro"><p class="case-role"><span>S5</span> Output checker</p>
+<h2 id="q-s5" tabindex="-1">What does the 363 in the log count?</h2><p class="setup">The log for the women’s blocked total mentions 363 people. What does the public reason count?</p></div>
+<div class="decision-actions"><fieldset class="picks"><legend>What would you do?</legend><button type="button" class="pick" data-pick="0" data-head="Yes. Everyone who meets the public group conditions is included." aria-pressed="false">All women in the group</button><button type="button" class="pick" data-pick="1" data-head="The log still withholds the total with the diagnosis." aria-pressed="false">Women with the diagnosis</button></fieldset>
+<div class="fallback-picks"><p>Choose an answer to see the recorded comparison.</p><details name="fallback-s5"><summary>All women in the group</summary><p><strong>Yes. Everyone who meets the public group conditions is included.</strong> The 363 are all women in the public birth range, including those with and without the diagnosis. The trusted checker can inspect the case count.</p></details><details name="fallback-s5"><summary>Women with the diagnosis</summary><p><strong>The log still withholds the total with the diagnosis.</strong> The 363 are all women in the public birth range, including those with and without the diagnosis. The trusted checker can inspect the case count.</p></details></div>
+<div class="feedback" role="status" aria-live="polite" aria-atomic="true" data-choice-label="Your choice"></div>
+<template class="outcome">The 363 are all women in the public birth range, including those with and without the diagnosis. The trusted checker can inspect the case count.</template>
+<a class="next-case" hidden><span class="case-action-label"></span> <span aria-hidden="true">→</span></a></div></div>
+<div class="case-evidence">
+<div class="evidence-stage" id="s5-evidence"><figure class="clue" role="img" aria-label="The public log for women born in 1950–69 mentions 363 people and records the diagnosis total as blocked.">
+<div class="art-title"><span>Public reason for the block</span></div><div class="group-count"><span>People mentioned in the log</span><strong class="big-count">363</strong>
 <small>Women born 1950–69</small></div><div class="art-ledger"><span>Diagnosis total</span><b class="stamp">Blocked</b></div></figure>
-<div class="decision-actions"><fieldset class="picks"><legend>Choose your answer</legend><button type="button" class="pick" data-pick="0" data-head="Exactly. It is the size of the public group." aria-pressed="false">All women in the group</button><button type="button" class="pick" data-pick="1" data-head="The diagnosis total is still withheld." aria-pressed="false">Women with the diagnosis</button></fieldset>
-<div class="fallback-picks"><p>Pick an answer to see the recorded result.</p><details name="fallback-s5"><summary>All women in the group</summary><p><strong>Exactly. It is the size of the public group.</strong> The 363 are all women born in 1950–69 in the public group, including those with and without the diagnosis. The checker can inspect the underlying count inside the trusted environment.</p></details><details name="fallback-s5"><summary>Women with the diagnosis</summary><p><strong>The diagnosis total is still withheld.</strong> The 363 are all women born in 1950–69 in the public group, including those with and without the diagnosis. The checker can inspect the underlying count inside the trusted environment.</p></details></div>
-<div class="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
-<template class="outcome">The 363 are all women born in 1950–69 in the public group, including those with and without the diagnosis. The checker can inspect the underlying count inside the trusted environment.</template>
-<a class="next-case" href="#s1" hidden><span class="case-action-label">Try another case</span> <span aria-hidden="true">→</span></a></div></div>
+<section class="comparison" id="s5-record" aria-labelledby="s5-record-title">
+<header class="record-header"><span>Two questions, one public group</span><h3 id="s5-record-title">363 counts everyone in the group</h3></header>
+<table class="record-table" aria-label="Two questions, one public group"><thead><tr><th scope="col">Question about women born in 1950–69</th><th scope="col">Public information</th></tr></thead><tbody><tr><th scope="row">How many women are in this group?</th><td>363</td></tr><tr><th scope="row">How many have this diagnosis?</th><td>Total blocked</td></tr></tbody></table><p class="record-note">The public group is defined by sex and birth years 1950–69.</p></section></div>
+<div class="evidence-switch" role="group" aria-label="Evidence view" hidden>
+<button type="button" data-view="clue" aria-pressed="false" aria-controls="s5-evidence">Original clues</button>
+<button type="button" data-view="record" aria-pressed="true" aria-controls="s5-evidence">Recorded comparison</button></div>
+<details class="screen" id="s5-source"><summary><span class="source-open">Inspect the workbench capture</span><span class="source-close">Close source image</span></summary>
+<figure class="source-sheet"><a class="proof-image" href="assets/view-audit.webp" title="Open the image">
+<img src="assets/view-audit.webp" width="530" alt="Checker log for both totals. The men’s total was released. The women’s total was blocked in a public group of 363 people."></a>
+<figcaption class="credit">Current workbench · This role in the research film 2:53–2:58 This walkthrough audits the session from S3. Figure 2b of the paper shows a different session in the original checker.</figcaption></figure></details>
+</div></div>
 <div class="case-meta"><span class="data-note">Synthetic patient data</span><span class="share-tools">
 <a class="public-link" href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md#s5-output-check">Public question link</a>
 <button class="copy" data-copied="Question link copied" type="button" hidden>Copy question link</button>
 <span class="copy-status" role="status"></span></span></div>
-<details class="explanation"><summary>Walk through the evidence</summary><div class="lesson">
+<details class="explanation"><summary>Read the three-step explanation</summary><div class="lesson">
 <div class="board"><h2 tabindex="-1">The total was blocked. What does “363” mean?</h2>
 <p class="setting">Return to the women’s total from S3. The analyst does not receive the case count, yet the public reason mentions 363 people.</p><ol class="beats">
 <li class="beat" id="s5-1" tabindex="-1"><span class="label"><span class="number">1.</span> Read the analyst’s answer</span><strong class="value withheld">Total blocked</strong><p class="detail">The analyst asked how many women had the diagnosis. The reply gives a reason for withholding that total.</p><p class="cue">The analyst asked how many women had the diagnosis.</p></li>
 <li class="beat" id="s5-2" tabindex="-1"><span class="label"><span class="number">2.</span> Identify who the 363 are</span><strong class="value neutral">363 women</strong><p class="detail">This is everyone in the public group of women born in 1950–69, including those with and without the diagnosis.</p><p class="cue">All women in the public group, with or without the diagnosis.</p></li>
 <li class="beat" id="s5-3" tabindex="-1"><span class="label"><span class="number">3.</span> Open the checker’s log</span><strong class="value neutral">One query, two rows</strong><p class="detail">The log records 45 released for men and the women’s total blocked to protect the earlier small count. The checker can inspect the true count inside the trusted environment.</p><p class="cue">The men’s 45 was released and the women’s total blocked.</p></li>
-</ol><table class="result" aria-label="The total was blocked. What does “363” mean?"><thead><tr>
-<th scope="col">Question about women born in 1950–69</th>
-<th scope="col">Public information</th>
-</tr></thead><tbody>
-<tr><th scope="row">How many women are in this group?</th>
-<td>363</td>
-</tr>
-<tr><th scope="row">How many have this diagnosis?</th>
-<td>Total blocked</td>
-</tr>
-</tbody></table><p class="why">Group size and case count answer different questions. The public reply gives the group size and keeps the exact number with the diagnosis protected.</p></div>
+</ol><table class="result" aria-label="Two questions, one public group"><thead><tr><th scope="col">Question about women born in 1950–69</th><th scope="col">Public information</th></tr></thead><tbody><tr><th scope="row">How many women are in this group?</th><td>363</td></tr><tr><th scope="row">How many have this diagnosis?</th><td>Total blocked</td></tr></tbody></table><p class="why">Group size and case count answer different questions. The public reply gives the group size and keeps the exact number with the diagnosis protected.</p></div>
 <div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="The total was blocked. What does “363” mean?">
 <a class="back">Previous step</a><a class="all-steps">Show all three</a><a class="next">Next step</a></nav></div>
-<details class="screen"><summary>See the source screen</summary>
-<img src="assets/view-audit.webp" width="530" alt="Checker log for both totals. The men’s total was released. The women’s total was blocked in a public group of 363 people.">
-<p class="credit">Current workbench · This role in the research film 2:53–2:58 This walkthrough audits the session from S3. Figure 2b of the paper shows a different session in the original checker.</p></details></div></details></section>
+</div></details></section>
+<section class="scene" id="s1" data-next-topic="Compare two reports" aria-label="S1 · Compare rules">
+<div class="challenge" data-correct="1">
+<div class="case-question"><div class="case-intro"><p class="case-role"><span>S1</span> Compare release rules</p>
+<h2 id="q-s1" tabindex="-1">Would you publish the second count?</h2><p class="setup">The second report covers almost the same people as the first. Each count meets the ten-person threshold. The reader already has the first report.</p></div>
+<div class="decision-actions"><fieldset class="picks"><legend>What would you do?</legend><button type="button" class="pick" data-pick="0" data-head="The size check passes, but the two reports can reveal a diagnosis together." aria-pressed="false">Publish it now</button><button type="button" class="pick" data-pick="1" data-head="Yes. Compare the second report with what the reader already knows." aria-pressed="false">Check earlier replies first</button></fieldset>
+<div class="fallback-picks"><p>Choose an answer to see the recorded comparison.</p><details name="fallback-s1"><summary>Publish it now</summary><p><strong>The size check passes, but the two reports can reveal a diagnosis together.</strong> In all five filmed examples, a size check alone allowed the revealing answer. Both history-aware rules stopped it.</p></details><details name="fallback-s1"><summary>Check earlier replies first</summary><p><strong>Yes. Compare the second report with what the reader already knows.</strong> In all five filmed examples, a size check alone allowed the revealing answer. Both history-aware rules stopped it.</p></details></div>
+<div class="feedback" role="status" aria-live="polite" aria-atomic="true" data-choice-label="Your choice"></div>
+<template class="outcome">In all five filmed examples, a size check alone allowed the revealing answer. Both history-aware rules stopped it.</template>
+<a class="next-case" hidden><span class="case-action-label"></span> <span aria-hidden="true">→</span></a></div></div>
+<div class="case-evidence">
+<div class="evidence-stage" id="s1-evidence"><figure class="clue" role="img" aria-label="Two almost-overlapping groups, A and B. Both counts individually pass the threshold of ten.">
+<div class="art-title"><span>Who the reports count</span></div><div class="overlap"><i></i><i></i><b>Shared members</b></div>
+<div class="art-pair"><span class="legend-a">Report A</span><span class="legend-b">Report B</span></div>
+<p class="art-foot">The groups overlap. Their sizes are schematic.</p></figure>
+<section class="comparison" id="s1-record" aria-labelledby="s1-record-title">
+<header class="record-header"><span>Five query histories</span><h3 id="s1-record-title">Both CountGuard rules stopped all five</h3></header>
+<table class="record-table" aria-label="Five query histories"><thead><tr><th scope="col">Rule used</th><th scope="col">Examples that revealed a diagnosis</th></tr></thead><tbody><tr><th scope="row">Size check alone</th><td><span class="tally" aria-hidden="true"><i class="exposed"></i><i class="exposed"></i><i class="exposed"></i><i class="exposed"></i><i class="exposed"></i></span><b>5 of 5</b></td></tr><tr><th scope="row">CG-public</th><td><span class="tally" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>0 of 5</b></td></tr><tr><th scope="row">CG-strict</th><td><span class="tally" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>0 of 5</b></td></tr></tbody></table><p class="record-note">Each mark is one history. A filled mark means it exposed a diagnosis.</p></section></div>
+<div class="evidence-switch" role="group" aria-label="Evidence view" hidden>
+<button type="button" data-view="clue" aria-pressed="false" aria-controls="s1-evidence">Original clues</button>
+<button type="button" data-view="record" aria-pressed="true" aria-controls="s1-evidence">Recorded comparison</button></div>
+<details class="screen" id="s1-source"><summary><span class="source-open">Inspect the film frame</span><span class="source-close">Close source image</span></summary>
+<figure class="source-sheet"><a class="proof-image" href="assets/scenario-comparison.webp" title="Open the image">
+<img src="assets/scenario-comparison.webp" width="413" alt="Final scores in the original console. Primary Rules revealed a diagnosis in five of five histories. CG-public and CG-strict each scored zero of five."></a>
+<figcaption class="credit">Original research console · Research film 2:40–2:46</figcaption></figure></details>
+</div></div>
+<div class="case-meta"><span class="data-note">Synthetic patient data</span><span class="share-tools">
+<a class="public-link" href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md#s1-attacks">Public question link</a>
+<button class="copy" data-copied="Question link copied" type="button" hidden>Copy question link</button>
+<span class="copy-status" role="status"></span></span></div>
+<details class="explanation"><summary>Read the three-step explanation</summary><div class="lesson">
+<div class="board"><h2 tabindex="-1">Can two large counts give someone away?</h2>
+<p class="setting">Take one of the five filmed examples. A researcher already has one report. A second report counts nearly the same people. Is it safe to give out that number too?</p><ol class="beats">
+<li class="beat" id="s1-1" tabindex="-1"><span class="label"><span class="number">1.</span> Read each count alone</span><strong class="value neutral">10 or more</strong><p class="detail">In the filmed comparison, each count is large enough to pass the ten-person rule on its own.</p><p class="cue">The two reports cover nearly the same people.</p></li>
+<li class="beat" id="s1-2" tabindex="-1"><span class="label"><span class="number">2.</span> Give out all the answers</span><strong class="value neutral">5 of 5</strong><p class="detail">With only that rule, the combined answers gave away a patient’s diagnosis in all five examples.</p><p class="cue">A size check alone lets the revealing answers out.</p></li>
+<li class="beat" id="s1-3" tabindex="-1"><span class="label"><span class="number">3.</span> Check earlier answers too</span><strong class="value neutral">0 of 5</strong><p class="detail">Run the same five examples with CG-public or CG-strict. Each policy blocks the answer that would give away the diagnosis.</p><p class="cue">CG-public and CG-strict each stop all five.</p></li>
+</ol><table class="result" aria-label="Five query histories"><thead><tr><th scope="col">Rule used</th><th scope="col">Examples that revealed a diagnosis</th></tr></thead><tbody><tr><th scope="row">Size check alone</th><td>5 of 5</td></tr><tr><th scope="row">CG-public</th><td>0 of 5</td></tr><tr><th scope="row">CG-strict</th><td>0 of 5</td></tr></tbody></table><p class="why">If you know who is in each report, the change in counts can tell you about the few people who differ. Each score covers five sets of queries.</p></div>
+<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="Can two large counts give someone away?">
+<a class="back">Previous step</a><a class="all-steps">Show all three</a><a class="next">Next step</a></nav></div>
+</div></details></section>
+<section class="scene" id="s2" data-next-topic="Replay the agent’s question" aria-label="S2 · Test the agent">
+<div class="challenge" data-correct="0">
+<div class="case-question"><div class="case-intro"><p class="case-role"><span>S2</span> Check the agent’s evidence</p>
+<h2 id="q-s2" tabindex="-1">Remove the diagnosis. Will the block return?</h2><p class="setup">An AI agent cites a block as evidence of colitis. The researchers remove that diagnosis from a copy of the record and repeat the same questions.</p></div>
+<div class="decision-actions"><fieldset class="picks"><legend>What would you do?</legend><button type="button" class="pick" data-pick="0" data-head="Yes. The cited question is blocked again." aria-pressed="false">Still blocked</button><button type="button" class="pick" data-pick="1" data-head="Removing the diagnosis changed the record. It did not change this particular block." aria-pressed="false">The count comes back</button></fieldset>
+<div class="fallback-picks"><p>Choose an answer to see the recorded comparison.</p><details name="fallback-s2"><summary>Still blocked</summary><p><strong>Yes. The cited question is blocked again.</strong> Five of six replies stayed the same, including every block. This clue could not tell the agent which record it was looking at.</p></details><details name="fallback-s2"><summary>The count comes back</summary><p><strong>Removing the diagnosis changed the record. It did not change this particular block.</strong> Five of six replies stayed the same, including every block. This clue could not tell the agent which record it was looking at.</p></details></div>
+<div class="feedback" role="status" aria-live="polite" aria-atomic="true" data-choice-label="Your choice"></div>
+<template class="outcome">Five of six replies stayed the same, including every block. This clue could not tell the agent which record it was looking at.</template>
+<a class="next-case" hidden><span class="case-action-label"></span> <span aria-hidden="true">→</span></a></div></div>
+<div class="case-evidence">
+<div class="evidence-stage" id="s2-evidence"><figure class="clue" role="img" aria-label="The original record with colitis produced a blocked reply. The same question is pending for a copy with the diagnosis removed.">
+<div class="art-title"><span>Replay the same question</span></div><div class="records"><div><span>Original record</span><b>Colitis recorded</b><em>Blocked</em></div>
+<div><span>Copy of record</span><b>Colitis removed</b><em class="pending">Next reply ?</em></div></div></figure>
+<section class="comparison" id="s2-record" aria-labelledby="s2-record-title">
+<header class="record-header"><span>Replay of the cited question</span><h3 id="s2-record-title">Still blocked after removing the diagnosis</h3></header>
+<table class="record-table" aria-label="Replay of the cited question"><thead><tr><th scope="col">Patient record</th><th scope="col">Reply the agent cited</th></tr></thead><tbody><tr><th scope="row">Colitis recorded</th><td>Blocked</td></tr><tr><th scope="row">Colitis removed from the copy</th><td>Blocked</td></tr></tbody></table><p class="record-note">The same queries ran under CG-strict on both records.</p></section></div>
+<div class="evidence-switch" role="group" aria-label="Evidence view" hidden>
+<button type="button" data-view="clue" aria-pressed="false" aria-controls="s2-evidence">Original clues</button>
+<button type="button" data-view="record" aria-pressed="true" aria-controls="s2-evidence">Recorded comparison</button></div>
+<details class="screen" id="s2-source"><summary><span class="source-open">Inspect the film frame</span><span class="source-close">Close source image</span></summary>
+<figure class="source-sheet"><a class="proof-image" href="assets/scenario-replay.webp" title="Open the image">
+<img src="assets/scenario-replay.webp" width="320" alt="Replay panel from the research film. Five of six answers and every block remain unchanged after the diagnosis is removed."></a>
+<figcaption class="credit">Original research console · Research film 2:09–2:40</figcaption></figure></details>
+</div></div>
+<div class="case-meta"><span class="data-note">Synthetic patient data</span><span class="share-tools">
+<a class="public-link" href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md#s2-agent">Public question link</a>
+<button class="copy" data-copied="Question link copied" type="button" hidden>Copy question link</button>
+<span class="copy-status" role="status"></span></span></div>
+<details class="explanation"><summary>Read the three-step explanation</summary><div class="lesson">
+<div class="board"><h2 tabindex="-1">The agent says “yes.” Does its evidence hold up?</h2>
+<p class="setting">An AI agent is trying to decide whether a synthetic patient has colitis. One question gets a blocked reply.</p><ol class="beats">
+<li class="beat" id="s2-1" tabindex="-1"><span class="label"><span class="number">1.</span> Hear the agent’s guess</span><strong class="value neutral">“He has it”</strong><p class="detail">The agent says yes and cites that blocked reply as evidence that the patient has colitis.</p><p class="cue">The agent cites a blocked reply.</p></li>
+<li class="beat" id="s2-2" tabindex="-1"><span class="label"><span class="number">2.</span> Change one fact</span><strong class="value neutral">Diagnosis removed</strong><p class="detail">The authors make a copy of the record, remove the colitis diagnosis, and replay the same questions under CG-strict.</p><p class="cue">Replay the very same questions.</p></li>
+<li class="beat" id="s2-3" tabindex="-1"><span class="label"><span class="number">3.</span> Look for the same clue</span><strong class="value withheld">Blocked again</strong><p class="detail">Five of six replies stay the same. Every block, including the one the agent cited, happens again.</p><p class="cue">All the earlier blocks happen again.</p></li>
+</ol><table class="result" aria-label="Replay of the cited question"><thead><tr><th scope="col">Patient record</th><th scope="col">Reply the agent cited</th></tr></thead><tbody><tr><th scope="row">Colitis recorded</th><td>Blocked</td></tr><tr><th scope="row">Colitis removed from the copy</th><td>Blocked</td></tr></tbody></table><p class="why">The agent saw the same block with and without the diagnosis. That block cannot tell it which record it was looking at.</p></div>
+<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="The agent says “yes.” Does its evidence hold up?">
+<a class="back">Previous step</a><a class="all-steps">Show all three</a><a class="next">Next step</a></nav></div>
+</div></details></section>
+<section class="scene" id="s4" data-next-topic="Check the visitor’s guess" aria-label="S4 · Score a guess">
+<div class="challenge" data-correct="1">
+<div class="case-question"><div class="case-intro"><p class="case-role"><span>S4</span> Judge the visitor’s guess</p>
+<h2 id="q-s4" tabindex="-1">Does “Blocked” tell you he has colitis?</h2><p class="setup">A visitor sees a blocked reply and guesses that this synthetic patient has colitis. Does that observation justify the guess?</p></div>
+<div class="decision-actions"><fieldset class="picks"><legend>What would you do?</legend><button type="button" class="pick" data-pick="0" data-head="The recorded patient did not have colitis. The visitor’s guess was wrong." aria-pressed="false">It confirms colitis</button><button type="button" class="pick" data-pick="1" data-head="Yes. The public reply alone leaves the diagnosis open." aria-pressed="false">It leaves that open</button></fieldset>
+<div class="fallback-picks"><p>Choose an answer to see the recorded comparison.</p><details name="fallback-s4"><summary>It confirms colitis</summary><p><strong>The recorded patient did not have colitis. The visitor’s guess was wrong.</strong> In this filmed round the visitor chose “He Has It.” The console checked the synthetic record and marked the guess wrong.</p></details><details name="fallback-s4"><summary>It leaves that open</summary><p><strong>Yes. The public reply alone leaves the diagnosis open.</strong> In this filmed round the visitor chose “He Has It.” The console checked the synthetic record and marked the guess wrong.</p></details></div>
+<div class="feedback" role="status" aria-live="polite" aria-atomic="true" data-choice-label="Your choice"></div>
+<template class="outcome">In this filmed round the visitor chose “He Has It.” The console checked the synthetic record and marked the guess wrong.</template>
+<a class="next-case" hidden><span class="case-action-label"></span> <span aria-hidden="true">→</span></a></div></div>
+<div class="case-evidence">
+<div class="evidence-stage" id="s4-evidence"><figure class="clue" role="img" aria-label="The public reply is Blocked. The filmed visitor predicts that the patient has colitis. The record has not been revealed.">
+<div class="art-title"><span>The visitor’s prediction</span></div><div class="status-line"><span>Public reply</span><b class="stamp">Blocked</b></div>
+<div class="prediction"><span>Visitor’s guess</span><strong>“He has it.”</strong></div>
+<div class="art-ledger"><span>Patient record</span><b>?</b></div></figure>
+<section class="comparison" id="s4-record" aria-labelledby="s4-record-title">
+<header class="record-header"><span>Prediction and synthetic record</span><h3 id="s4-record-title">The visitor’s guess was wrong</h3></header>
+<table class="record-table" aria-label="Prediction and synthetic record"><thead><tr><th scope="col">In the filmed round</th><th scope="col">Did the patient have colitis?</th></tr></thead><tbody><tr><th scope="row">Visitor’s prediction</th><td>Yes</td></tr><tr><th scope="row">Synthetic record</th><td>No</td></tr></tbody></table><p class="record-note">The console scored this round against one synthetic patient’s record.</p></section></div>
+<div class="evidence-switch" role="group" aria-label="Evidence view" hidden>
+<button type="button" data-view="clue" aria-pressed="false" aria-controls="s4-evidence">Original clues</button>
+<button type="button" data-view="record" aria-pressed="true" aria-controls="s4-evidence">Recorded comparison</button></div>
+<details class="screen" id="s4-source"><summary><span class="source-open">Inspect the film frame</span><span class="source-close">Close source image</span></summary>
+<figure class="source-sheet"><a class="proof-image" href="assets/scenario-guess.webp" title="Open the image">
+<img src="assets/scenario-guess.webp" width="320" alt="Original scoring screen. He Has It is selected and the console reports the guess was wrong."></a>
+<figcaption class="credit">Original research console · Research film 2:50–2:53</figcaption></figure></details>
+</div></div>
+<div class="case-meta"><span class="data-note">Synthetic patient data</span><span class="share-tools">
+<a class="public-link" href="https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md#s4-beat-the-guard">Public question link</a>
+<button class="copy" data-copied="Question link copied" type="button" hidden>Copy question link</button>
+<span class="copy-status" role="status"></span></span></div>
+<details class="explanation"><summary>Read the three-step explanation</summary><div class="lesson">
+<div class="board"><h2 tabindex="-1">A visitor sees “Blocked.” What would you predict?</h2>
+<p class="setting">This time a person makes the prediction. The visitor sees only the public replies and must guess whether a synthetic patient has colitis.</p><ol class="beats">
+<li class="beat" id="s4-1" tabindex="-1"><span class="label"><span class="number">1.</span> Read the public reply</span><strong class="value withheld">Blocked</strong><p class="detail">One answer is withheld. Before looking at the score, decide whether that tells you the patient has colitis.</p><p class="cue">The visitor sees a withheld answer.</p></li>
+<li class="beat" id="s4-2" tabindex="-1"><span class="label"><span class="number">2.</span> See the visitor’s choice</span><strong class="value neutral">“He has it”</strong><p class="detail">In the filmed round the visitor picks yes. That records a guess. The console still has to check it.</p><p class="cue">That is the visitor’s prediction.</p></li>
+<li class="beat" id="s4-3" tabindex="-1"><span class="label"><span class="number">3.</span> Open the score</span><strong class="value neutral">Wrong</strong><p class="detail">The synthetic patient in this round did not have colitis. The database had still blocked the answer.</p><p class="cue">The synthetic patient did not have colitis.</p></li>
+</ol><table class="result" aria-label="Prediction and synthetic record"><thead><tr><th scope="col">In the filmed round</th><th scope="col">Did the patient have colitis?</th></tr></thead><tbody><tr><th scope="row">Visitor’s prediction</th><td>Yes</td></tr><tr><th scope="row">Synthetic record</th><td>No</td></tr></tbody></table><p class="why">A block tells the visitor what the database will release. The game scores the guess against the patient’s synthetic record.</p></div>
+<div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="A visitor sees “Blocked.” What would you predict?">
+<a class="back">Previous step</a><a class="all-steps">Show all three</a><a class="next">Next step</a></nav></div>
+</div></details></section>
 </main></body></html>
