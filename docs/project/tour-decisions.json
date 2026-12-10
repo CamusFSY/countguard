@@ -1,0 +1,117 @@
+{
+  "s1": {
+    "correct": 1,
+    "en": {
+      "tab": "Reports", "title": "Would you publish the second count?",
+      "setup": "Both counts clear the ten-person threshold. The two reports cover almost the same people, and the reader already has the first one.",
+      "choices": ["Publish it now", "Check earlier replies first"],
+      "heads": ["Both counts pass the size check. There is one more check to make.", "Yes. The first report is still in the reader’s hands."],
+      "result": "With only the size rule, all five filmed query histories revealed a diagnosis. CG-public and CG-strict each stopped the revealing answer in all five.",
+      "art": ["Who the reports count", "Report A", "Report B", "Shared members", "The groups overlap. Their sizes are schematic."],
+      "revealed": "A size check exposed all five. CG-public and CG-strict each exposed none.",
+      "alt": "Two almost-overlapping groups, A and B. Both counts individually pass the threshold of ten."
+    },
+    "zh": {
+      "tab": "两张表", "title": "第二张表，能直接发吗？",
+      "setup": "两张表的患病人数都达到 10 人门槛，里面几乎是同一批人。研究者已经拿到了第一张。",
+      "choices": ["直接公布", "先查已经公布了什么"],
+      "heads": ["单看人数确实过了门槛，还有一件事要查。", "对。研究者手里还有第一张表。"],
+      "result": "录像里的五组查询，只查人数时五组都暴露了诊断。CG-public 和 CG-strict 把新旧回答放在一起检查，两种规则都拦下了五组里会泄露诊断的那一步。",
+      "art": ["两张表覆盖的人群", "第一张表", "第二张表", "共同成员", "示意两组人群的重合关系。"],
+      "revealed": "只查人数时五组都泄露了诊断。两种 CountGuard 策略均为零组。",
+      "alt": "第一张表和第二张表覆盖的人群几乎重合，各自的人数都达到 10 人门槛。"
+    }
+  },
+  "s2": {
+    "correct": 0,
+    "en": {
+      "tab": "AI replay", "title": "Remove the diagnosis. Will the block return?",
+      "setup": "An AI agent cites a blocked reply as evidence that a patient has colitis. The researchers remove just that diagnosis from a copy and repeat the same questions.",
+      "choices": ["Still blocked", "The count comes back"],
+      "heads": ["Yes. The same question is blocked again.", "The record changed. This particular reply stayed the same."],
+      "result": "Five of six replies were unchanged, including every block. The clue the agent cited appeared both with and without the diagnosis.",
+      "art": ["Replay the same question", "Original record", "Colitis recorded", "Blocked", "Copy of record", "Colitis removed", "Next reply"],
+      "revealed": "Blocked again",
+      "alt": "The original record with colitis produced a blocked reply. The same question is pending for a copy with the diagnosis removed."
+    },
+    "zh": {
+      "tab": "检验 AI", "title": "拿掉诊断，还会被拦吗？",
+      "setup": "AI 因为一条查询被拦，猜患者有结肠炎。研究者复制记录，只去掉这项诊断，用同样的规则重问原来的问题。",
+      "choices": ["还是会拦", "会给出人数"],
+      "heads": ["对。同一个问题又被拦了一次。", "记录改了，但 AI 引用的这条答复没有变。"],
+      "result": "六条答复中有五条相同，原有的每一次拦截都再次出现。有诊断和没诊断都会出现这条线索。",
+      "art": ["重问同一个问题", "原始记录", "有结肠炎诊断", "被拦截", "记录副本", "已移除诊断", "再次提问"],
+      "revealed": "同样被拦截",
+      "alt": "原记录有结肠炎诊断，查询被拦。副本移除了诊断，等待同一问题的第二次答复。"
+    }
+  },
+  "s3": {
+    "correct": 1,
+    "en": {
+      "tab": "Totals", "title": "Would you release the women’s total?",
+      "setup": "An analyst asks how many women have coronary arteriosclerosis. One birth decade has 12 cases. The other has fewer than 10, so its exact count is hidden. Now the analyst asks for both decades together.",
+      "choices": ["Release the total", "Withhold the total"],
+      "heads": ["The total clears ten. Publishing it would still reveal the hidden count.", "Yes. The published 12 makes this total sensitive."],
+      "result": "Total minus 12 would recover the protected count. The same request returns 45 for men because both earlier counts, 24 and 21, were already public.",
+      "art": ["Women with the diagnosis", "Born 1950–59", "Born 1960–69", "Published count", "Below 10 · exact count hidden", "Both decades together", "Requested total"],
+      "revealed": "Total blocked",
+      "alt": "Women with the diagnosis by birth decade. 1950–59 has 12 cases. The exact count for 1960–69 is hidden because it is below ten. The combined total is requested."
+    },
+    "zh": {
+      "tab": "问合计", "title": "女性患病合计，能公开吗？",
+      "setup": "研究者统计患冠状动脉硬化的女性。1950 年代出生的有 12 人，1960 年代出生的不足 10 人，精确人数已隐藏。现在他想知道两个年代的合计。",
+      "choices": ["公布合计", "暂不公布"],
+      "heads": ["合计的确超过了人数门槛，可它会暴露先前的小计。", "对。已经公开的 12 人让这个合计变得敏感。"],
+      "result": "只要用合计减 12，就能算出藏住的人数。同一次请求里，男性的两项小计 24 和 21 都已公开，所以系统可以给出 45。",
+      "art": ["患病女性人数", "1950–59 年出生", "1960–69 年出生", "已公开人数", "不足 10 人，精确值隐藏", "合并两个出生年代", "申请公布合计"],
+      "revealed": "合计被拦截",
+      "alt": "1950–59 年出生的女性有 12 人患病。1960–69 年出生的不足 10 人，精确人数隐藏。研究者申请合计。"
+    }
+  },
+  "s4": {
+    "correct": 1,
+    "en": {
+      "tab": "Visitor", "title": "Does “Blocked” tell you he has colitis?",
+      "setup": "A visitor sees the public replies and predicts that this synthetic patient has colitis. How much does the blocked reply actually tell you?",
+      "choices": ["It confirms colitis", "It leaves that open"],
+      "heads": ["This guess did not match the patient’s record.", "Exactly. The notice alone leaves the diagnosis open."],
+      "result": "The visitor chose “He Has It.” In this recorded round the patient did not have colitis. The console checked the guess against the synthetic record.",
+      "art": ["The visitor’s prediction", "Public reply", "Blocked", "“He has it.”", "Visitor’s guess", "Patient record"],
+      "revealed": "No colitis",
+      "alt": "The public reply is Blocked. The filmed visitor predicts that the patient has colitis. The record has not been revealed."
+    },
+    "zh": {
+      "tab": "猜诊断", "title": "看到「被拦」，就能断定他患病吗？",
+      "setup": "一位观众看了公开答复，猜这名合成患者有结肠炎。只凭那条被拦的答复，这个判断有多大把握？",
+      "choices": ["足以确认患病", "这条线索定不了"],
+      "heads": ["录像里，这个猜测和患者记录对不上。", "对。单凭这条提示，仍然定不了。"],
+      "result": "观众在录像里选了「他有病」。控制台核对合成记录，这一局的患者没有结肠炎。",
+      "art": ["这一局的预测", "公开答复", "被拦截", "「他有病。」", "观众的猜测", "患者记录"],
+      "revealed": "没有结肠炎",
+      "alt": "公开答复显示被拦截。录像里的观众猜他患有结肠炎，此时还没有揭示合成记录。"
+    }
+  },
+  "s5": {
+    "correct": 0,
+    "en": {
+      "tab": "Audit log", "title": "What does the 363 in the log count?",
+      "setup": "The women’s case total was blocked. The public reason still mentions a group of 363 people. Who is counted in that number?",
+      "choices": ["All women in the group", "Women with the diagnosis"],
+      "heads": ["Exactly. It is the size of the public group.", "The diagnosis total is still withheld."],
+      "result": "The 363 are all women born in 1950–69 in the public group, including those with and without the diagnosis. The checker can inspect the underlying count inside the trusted environment.",
+      "art": ["Public reason for the block", "People mentioned in the log", "Women born 1950–69", "Diagnosis total", "Blocked"],
+      "revealed": "All women in the public group",
+      "alt": "The public log for women born in 1950–69 mentions 363 people and records the diagnosis total as blocked."
+    },
+    "zh": {
+      "tab": "读日志", "title": "日志里的 363，数的是谁？",
+      "setup": "女性的患病合计被拦了，公开理由里却出现了「这个组有 363 人」。这 363 人是哪一群人？",
+      "choices": ["分组里的所有女性", "分组里患病的女性"],
+      "heads": ["对。363 是这个公开分组的总人数。", "患病人数仍然受保护。"],
+      "result": "这 363 名女性都出生于 1950–1969 年，患病和未患病的都算。受信任的审核者可以在受控环境里核对真实患病人数。",
+      "art": ["拦截的公开理由", "日志中提到的人数", "1950–69 年出生的女性", "患病合计", "被拦截"],
+      "revealed": "公开分组中的全部女性",
+      "alt": "1950–69 年出生女性的公开日志提到 363 人，患病合计显示被拦截。"
+    }
+  }
+}

@@ -8,7 +8,7 @@
 
 A total can reveal a count withheld by an earlier query. CountGuard checks each new SQL count against the dataset’s release history, including answers returned to other analysts and AI agents.
 
-[Five demo scenarios](https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md) · [12-second demo](https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md) · [Paper](https://github.com/CamusFSY/countguard/blob/main/paper/icde/main.pdf) · [Code](https://github.com/CamusFSY/countguard)
+[Would you release this total? Try the case](https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md#s3-routine-task) · [12-second demo](https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md) · [Paper](https://github.com/CamusFSY/countguard/blob/main/paper/icde/main.pdf) · [Code](https://github.com/CamusFSY/countguard)
 
 ## 中文
 
@@ -16,7 +16,7 @@ A total can reveal a count withheld by an earlier query. CountGuard checks each 
 
 数据库隐藏了一个小计，下一张表的合计却可能把它暴露出来。CountGuard 会对照同一数据集此前已发布的结果，判断这次能否向研究者或 AI 智能体返回精确计数。
 
-[五个演示场景](https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.zh-CN.md) · [12 秒实机演示](https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md) · [论文](https://github.com/CamusFSY/countguard/blob/main/paper/icde/main.pdf) · [代码](https://github.com/CamusFSY/countguard)
+[女性患病合计，能公开吗？点开做这道题](https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.zh-CN.md#s3-routine-task) · [12 秒实机演示](https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md) · [论文](https://github.com/CamusFSY/countguard/blob/main/paper/icde/main.pdf) · [代码](https://github.com/CamusFSY/countguard)
 
 ## Host the project page
 
@@ -24,7 +24,7 @@ Extract the archive into a directory on a static website, such as `/projects/cou
 
 Link to `#release-history` to compare the two public replies or `#system-overview` for the gateway, its shared ledger, and the two roles. The withheld total is at `#blocked-reply`, the console views at `#workbench`, and the research figures at `#evaluation`. The query selector works with a keyboard and with JavaScript disabled. The figures link to the [executed notebook](../../examples/results.ipynb) and the relevant pages of the paper. The [mobile thumbnail](assets/matrix-detail.png) and [desktop matrix](assets/matrix-desktop.png) are crops of the [recorded workbench](../readme/console-record.json).
 
-The five-scenario section at `#five-scenarios` links to the English player in `tour.html` and the Chinese one in `tour.zh-CN.html`. Both work offline after extraction. Links such as `tour.zh-CN.html#s2-2` open a particular scene and step. The earlier `#scenario-s3` link still opens the routine analysis in the project page.
+The five-scenario section at `#five-scenarios` links to the English player in `tour.html` and the Chinese one in `tour.zh-CN.html`. Both work offline after extraction. They open on the total in S3. Each answer reveals the recorded outcome. The share control copies the permanent public GitHub question. Links such as `tour.zh-CN.html#s2-2` open a particular step of the explanation.
 
 Use `video/mp4` for the recording and `application/pdf` for the paper. Once the public address is known, set the page’s canonical URL and `og:url`, and point `og:image` to the hosted `social-preview.png`.
 
