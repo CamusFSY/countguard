@@ -61,7 +61,7 @@ The women’s small count is suppressed because of its size. The larger total is
 
 <img src="assets/view-matrix.webp" width="410" alt="Current workbench. The women’s row is 12, Suppressed, Blocked. The men’s row is 24, 21, 45.">
 
-*Current workbench · This role in the research film 2:46–2:50* · [Both public replies](../readme/console-record.json) · [12-second recording](README.md)
+*Current workbench · This role in the research film 2:46–2:50* · [Film chapters](../../paper/video/README.md#s3) · [Both public replies](../readme/console-record.json) · [12-second recording](README.md)
 
 </details>
 
@@ -122,7 +122,7 @@ Group size and case count answer different questions. The public reply gives the
 
 <img src="assets/view-audit.webp" width="530" alt="Checker log for both totals. The men’s total was released. The women’s total was blocked in a public group of 363 people.">
 
-*Current workbench · This role in the research film 2:53–2:58 This walkthrough audits the session from S3. Figure 2b of the paper shows a different session in the original checker.* · [Full checker screen](../../demo/assets/output-check.png) · [Figure 2b](../../paper/icde/fig_console_b.pdf)
+*Current workbench · This role in the research film 2:53–2:58 This walkthrough audits the session from S3. Figure 2b of the paper shows a different session in the original checker.* · [Film chapters](../../paper/video/README.md#s5) · [Full checker screen](../../demo/assets/output-check.png) · [Figure 2b](../../paper/icde/fig_console_b.pdf)
 
 </details>
 
@@ -183,7 +183,7 @@ If you know who is in each report, the change in counts can tell you about the f
 
 <img src="assets/scenario-comparison.webp" width="413" alt="Final scores in the original console. Primary Rules revealed a diagnosis in five of five histories. CG-public and CG-strict each scored zero of five.">
 
-*Original research console · Research film 2:40–2:46* · [Figure 2a](../../paper/icde/selected/fig_console_a.pdf)
+*Original research console · Research film 2:40–2:46* · [Film chapters](../../paper/video/README.md#s1) · [Figure 2a](../../paper/icde/selected/fig_console_a.pdf)
 
 </details>
 
@@ -244,7 +244,7 @@ The agent saw the same block with and without the diagnosis. That block cannot t
 
 <img src="assets/scenario-replay.webp" width="320" alt="Replay panel from the research film. Five of six answers and every block remain unchanged after the diagnosis is removed.">
 
-*Original research console · Research film 2:09–2:40* · [Agent and replay in Section V](../../paper/icde/main.pdf#page=2)
+*Original research console · Research film 2:09–2:40* · [Film chapters](../../paper/video/README.md#s2) · [Agent and replay in Section V](../../paper/icde/main.pdf#page=2)
 
 </details>
 
@@ -305,7 +305,7 @@ A block tells the visitor what the database will release. The game scores the gu
 
 <img src="assets/scenario-guess.webp" width="320" alt="Original scoring screen. He Has It is selected and the console reports the guess was wrong.">
 
-*Original research console · Research film 2:50–2:53* · [Prediction results in Figure 3](../../paper/icde/selected/fig3.pdf)
+*Original research console · Research film 2:50–2:53* · [Film chapters](../../paper/video/README.md#s4) · [Prediction results in Figure 3](../../paper/icde/selected/fig3.pdf)
 
 </details>
 

@@ -1,16 +1,34 @@
-# Local console and MCP server
+# Run the CountGuard workbench
 
-Use the [quick start](../README.md#run-the-console) to install the dependencies and synthetic Eunomia data. The public workbench runs **Routine task** and **Output check**. The **Recordings** tab includes a walkthrough of this build and the original five-scenario research film.
+Submit two requests as the analyst, then open the second one as the trusted checker. On the synthetic cohort, the men’s total is **45** and the women’s total is **Blocked**. The same decisions appear in the [12-second recording](../docs/project/README.md).
 
-The [five-scenario guide](../docs/project/scenarios.md) pairs each research scenario with a recorded screen and explains which decisions appear in this workbench. [中文导览](../docs/project/scenarios.zh-CN.md)
+## Start the workbench
 
-![The live CountGuard result matrix, with women’s total selected after two routine requests.](assets/routine-task.png)
+Use Python 3.12 on Linux or macOS. Run the following in a terminal. Setup downloads and verifies the synthetic Eunomia data. The last command starts a fresh ledger for this example.
 
-1. With a fresh ledger, leave **Coronary arteriosclerosis** selected. **Run breakdown** returns counts by sex and birth decade. **Run totals** asks for counts by sex across both decades.
-2. Select a cell. When both requests have run, the line connects the two birth decades with the total for the selected sex. **Cell detail** shows the decision. The request history lets you return to the matrix as it stood after an earlier request for that diagnosis.
-3. **Inspect request** opens the corresponding entry in **Output check**. Expand **Executed SQL** to read the query. **Show underlying counts** is an explicit action in the trusted checker. Returning to the researcher view clears the checker display.
+~~~sh
+git clone https://github.com/CamusFSY/countguard.git
+cd countguard
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python data/fetch_eunomia.py
+LG_MODE=lg-strict LG_STATE_DIR="$(mktemp -d)" python demo/web/server.py
+~~~
 
-[Current walkthrough](assets/console-walkthrough.mp4?raw=1) · [Phone screenshot](assets/routine-task-mobile.png) · [Output checker](assets/output-check.png) · [Original S3 screen](../video/public/ui4/u2.jpg) · [Original research film](../paper/video/README.md)
+Open [the local workbench](http://127.0.0.1:8600). After setup, the two roles and both recordings work offline.
+
+| Action | What you should see |
+| --- | --- |
+| Leave **Coronary arteriosclerosis** selected and choose **Run breakdown**. | Q1 splits both groups by birth decade. Men have 24 and 21 cases. Women have 12 and one count below 10, shown as **Suppressed**. |
+| Choose **Run totals**. | Q2 returns **45** for men. For women, subtracting 12 from an exact total would reveal the suppressed count, so the total is **Blocked**. |
+| Select the women’s total, then **Inspect request**. | The trusted checker opens Q2. The two rows show the rule behind each decision. Underlying counts are hidden until the checker explicitly reveals them. |
+
+![The live CountGuard workbench after Q2. The selected women’s total connects to its two birth-decade cells.](assets/routine-task.png)
+
+Use the request history to revisit either matrix. In **Output check**, expand **Executed SQL** to see the query. The [original research film](../paper/video/README.md) covers all five scenarios. In the workbench, choose **Recordings** to play the short walkthrough or jump to a chapter of the research film.
+
+[Illustrated cases](../docs/project/scenarios.md) · [中文导览](../docs/project/scenarios.zh-CN.md) · [Output checker screenshot](assets/output-check.png) · [Phone screenshot](assets/routine-task-mobile.png)
 
 ## Connect an MCP client
 

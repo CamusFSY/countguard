@@ -8,6 +8,7 @@
 | [Live workbench](../../demo/assets/routine-task.png) | [Running UI](../../demo/web/static/) · [Browser recorder](render.py) | [Public responses, capture sizes and screenshot hashes](console-record.json) |
 | [Decade counts](decision-decades.svg) · [Totals by sex](decision-totals.svg) | [Editable vector drawing script](decision_figure.py) | The two [public replies](console-record.json) contain 24, 21 and 12 in the breakdown and 45 in the totals. |
 | [Console gallery](workbench-views.webp) · [Phone layout](workbench-views-mobile.webp) | [Capture and layout script](workbench_views.py) | [Original panels](../project/README.md#the-workbench-in-three-views) |
+| [Figure 3B in context](../project/assets/paper-detail.webp) · [Three film stills](../project/assets/film-stills.webp) | [Paper and film layout script](research_media.py) | The detail is cropped from page 3 of the [committed PDF](../../paper/icde/main.pdf). Film images are frames from the [original master](../../paper/video/README.md). |
 | [Repository cover](../project/assets/readme-cover.png) · [Social cover](../project/social-preview.png) · [Chinese two-image story](../project/homepage-entry.md#中文分享图) | [Editable banner](../project/assets/readme-cover.svg) · [Cover generator](cover.py) | [Original Q1 workbench capture](../project/assets/first-query.webp) and its [unmodified cell crop](../project/assets/first-query-detail.webp). The second Chinese image uses the [Q2 workbench capture](../project/assets/matrix-desktop.png). |
 | [Two workload results](policy-results.png) · [Phone layout](policy-results-mobile.png) | [Executed notebook and Matplotlib plot](../../examples/results.ipynb) | [Fresh agent sessions](../../data/results/r16_deepseek_agent_summary.csv) · [Routine exact-return shares](../../paper/icde/selected/table1-data.csv) |
 | [System overview](query-path.svg) · [Phone layout](query-path-mobile.svg) | [Vector drawing script](query_path.py) | The query path and two roles in [Section II of the paper](../../paper/icde/main.pdf#page=2) and the [gateway implementation](../../src/lineageguard/gateway.py) |
@@ -38,6 +39,8 @@ python docs/readme/decision_figure.py
 python docs/readme/hidden_total.py
 python docs/readme/scenario_crops.py
 ~~~
+
+Run `python docs/readme/research_media.py` with Pillow, PyMuPDF and FFmpeg to rebuild the paper detail, film stills and film poster. Edit the [WebVTT chapter track](../../paper/video/chapters.vtt) and run `python docs/project/film_index.py` to update both chapter lists. The workbench reads the same track.
 
 Run `python docs/readme/cover.py` to export the banner, the 1,280 × 640 sharing cover and the two 1,080 × 1,080 Chinese cards. The generator uses the workbench’s gate mark, Inter, the paper’s STIX italic, and Noto Sans CJK SC on the rendering machine for Chinese lettering. With a fresh local console, `python docs/readme/cover.py --capture-url http://127.0.0.1:8600` recaptures the first reply and the selected cell. It verifies the returned rows before saving the pixels.
 

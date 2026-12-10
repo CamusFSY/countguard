@@ -70,8 +70,14 @@
     <section id="film" hidden aria-labelledby="film-title">
       <div class="context"><span>CountGuard <b>/</b> Recordings</span></div>
       <div class="title-row"><div><h1 id="film-title">Console recordings</h1><p class="subtitle">Follow the current workbench or watch the original five-scenario research demonstration.</p></div></div>
-      <label for="recording">Recording</label><select id="recording"><option value="/walkthrough">Current console walkthrough</option><option value="/film">Original research demonstration · 3:52</option></select>
-      <video controls preload="none" src="/walkthrough" aria-label="Selected CountGuard recording"></video>
+      <div class="recording-options">
+        <div><label for="recording">Recording</label><select id="recording"><option value="/walkthrough">Current workbench · 12 s</option><option value="/film">Original research film · 3:52</option></select></div>
+        <div id="chapter-picker" hidden><label for="film-chapter">Chapter</label><select id="film-chapter"></select></div>
+      </div>
+      <figure class="recording-screen">
+        <video id="recording-player" controls playsinline preload="none" src="/walkthrough" poster="/walkthrough/poster" aria-label="Selected CountGuard recording"></video>
+        <figcaption id="recording-caption">The current workbench, from the first breakdown to the trusted checker.</figcaption>
+      </figure>
     </section>
     <p id="error" role="alert"></p><p id="notice" class="sr" role="status"></p>
   </main>

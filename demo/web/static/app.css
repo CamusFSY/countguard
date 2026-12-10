@@ -587,15 +587,33 @@ pre {
     0.88rem/1.6 JetBrains,
     monospace;
 }
-#recording {
-  max-width: 27rem;
+.recording-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.4rem;
 }
-video {
+.recording-options > div {
+  max-width: 100%;
+}
+.recording-options select {
+  max-width: 100%;
+}
+.recording-screen {
+  margin: 1.2rem 0;
+  padding: clamp(0.55rem, 1.5vw, 1.2rem);
+  background: #142b2c;
+  color: #eff5f2;
+}
+.recording-screen figcaption {
+  font-size: 0.9rem;
+  margin-top: 0.7rem;
+}
+.recording-screen video {
   display: block;
   width: 100%;
   max-height: 65vh;
-  margin-top: 1rem;
-  background: var(--cg-paper);
+  aspect-ratio: 16 / 9;
+  background: #0b1a1a;
 }
 #error:not(:empty) {
   border-left: 3px solid var(--cg-rust);

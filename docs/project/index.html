@@ -108,6 +108,8 @@
     .query-frame picture,.query-frame img { display:block; width:100%; height:auto; }
     .query-frame object { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; pointer-events:none; }
     #step-decades:checked ~ .frames #frame-decades,#step-totals:checked ~ .frames #frame-totals { display:block; }
+    .q2-note,.query-study:has(#step-totals:checked) .q1-note { display:none; }
+    .query-study:has(#step-totals:checked) .q2-note { display:inline; }
     .figure-note { color:var(--muted); font-size:.88rem; margin-top:.5rem; }
     .case-policy { flex:0 0 100%; color:var(--muted); margin-top:.4rem; }
     .study-figure { grid-template-columns:minmax(13rem,.34fr) minmax(0,1fr); }
@@ -128,16 +130,19 @@
       :root { color-scheme:dark; --paper:#142324; --ink:#eff5f2; --muted:#c0ceca; --line:#637e79; --link:#a9dad1; --accent:#a9dad1; --on-accent:#102d2c; }
     }
   </style>
+  <link rel="stylesheet" href="assets/publication.css">
 </head>
 <body>
 <main>
+<header class="pub-nav"><a class="identity" href="index.html"><img src="assets/countguard-mark.svg" alt="" width="24" height="24">CountGuard</a>
+  <nav class="links" aria-label="Project"><a href="index.html" aria-current="page">Overview</a><a href="tour.html#s3">Try five cases</a><a href="watch.html">Research film</a><a href="evidence.html">Evidence</a></nav></header>
   <header class="paper-header">
     <h1><a href="tour.html#s3"><img src="assets/readme-cover.png" width="1440" height="500" alt="CountGuard. Can a total reveal a hidden count? The workbench shows the first query. Neither total has been requested."></a></h1>
     <div class="cover-links">
       <p class="body">CountGuard checks each new SQL count against earlier releases. If publishing a total would reveal a hidden diagnosis count, the analyst or AI agent receives a withheld reply.</p>
       <nav class="actions" aria-label="Project resources">
         <a class="play-cases" href="tour.html#s3">Would you release this total? <span aria-hidden="true">→</span></a>
-        <a id="play" href="../../demo/assets/console-walkthrough.mp4">Watch demo · 12 s</a>
+        <a class="play-walkthrough" href="../../demo/assets/console-walkthrough.mp4">Watch demo · 12 s</a>
         <span class="document-links"><a href="../../paper/icde/main.pdf" type="application/pdf" aria-label="Paper (PDF, four pages)">Paper</a>
           <a href="https://github.com/CamusFSY/countguard">Code</a></span>
       </nav>
@@ -147,9 +152,9 @@
     <fieldset class="query-steps">
       <legend class="sr-only">Choose the recorded query</legend>
       <h2 id="query-title">Can the second query reveal a hidden count?</h2>
-      <input class="sr-only" type="radio" name="query" id="step-decades" aria-controls="frame-decades">
+      <input class="sr-only" type="radio" name="query" id="step-decades" aria-controls="frame-decades" checked>
       <label for="step-decades">Q1 · By decade</label>
-      <input class="sr-only" type="radio" name="query" id="step-totals" aria-controls="frame-totals" checked>
+      <input class="sr-only" type="radio" name="query" id="step-totals" aria-controls="frame-totals">
       <label for="step-totals">Q2 · Totals</label>
       <p class="case-policy">This demo protects exact diagnosis counts below <strong>10</strong>. The first query counts people with coronary arteriosclerosis by birth decade. The second asks for totals across both decades.</p>
       <div class="frames">
@@ -167,7 +172,7 @@
         </div>
       </div>
     </fieldset>
-    <p class="figure-note">Fewer than 10 women born in the 1960s have the diagnosis, so that count is suppressed. The combined total is at least 12. It is blocked because subtracting the published 12 would reveal the suppressed count. <a href="../readme/console-record.json">Recorded replies from the synthetic cohort</a></p>
+    <p class="figure-note"><span class="q1-note">Only one group has both decade counts. Select <strong>Q2 · Totals</strong> to see what the analyst can learn across both decades.</span><span class="q2-note">Subtracting the published 12 from the women’s total would reveal the suppressed count. The men’s total adds two counts already public.</span> <a href="../readme/console-record.json">Both recorded replies</a></p>
   </section>
   <section class="overview" id="system-overview" aria-labelledby="overview-title">
     <div class="reply-heading">
@@ -190,12 +195,12 @@
         <a href="tour.zh-CN.html" lang="zh-CN">中文版 · 试做五题</a>
       </nav>
     </div>
-    <p>Begin with the analyst’s request (S3), then inspect the same request in the audit log (S5). Both run in the current workbench. The <a href="https://github.com/CamusFSY/countguard/blob/main/paper/video/README.md">research film</a> covers all five scenarios.</p>
+    <p>Begin with the analyst’s request (S3), then inspect the same request in the audit log (S5). Both run in the current workbench. The <a href="watch.html">research film</a> covers all five scenarios.</p>
     <details id="scenario-s3" name="tour-scene" open>
       <summary>S3 · Why suppress a small count and block a larger total?</summary>
       <figure>
         <figcaption>Fewer than 10 women born in the 1960s had the diagnosis. The two-decade total was at least 12. Publishing it would reveal the protected count because the analyst could subtract the 12 already released for the 1950s.
-          <small>Routine Task · Current workbench view. Research film, 2:46–2:50 · <a href="tour.html#s3">Follow this example</a></small></figcaption>
+          <small>Routine Task · Current workbench view. Research film, <a href="watch.html#s3">2:46–2:50</a> · <a href="tour.html#s3">Follow this example</a></small></figcaption>
         <img width="382" src="assets/view-matrix.webp" alt="The women’s row shows 12, Suppressed and Blocked. The men’s two public counts add to 45.">
       </figure>
     </details>
@@ -203,7 +208,7 @@
       <summary>S5 · How can the trusted checker verify a decision?</summary>
       <figure>
         <figcaption>The log ties each public result to its rule. Here the men’s total was released exactly and the women’s total was blocked to protect an earlier cell. Inside the trusted environment, the checker can also inspect the underlying count.
-          <small>Output Check · Current workbench view. Research film, 2:53–2:58 · <a href="tour.html#s5">Follow this example</a></small></figcaption>
+          <small>Output Check · Current workbench view. Research film, <a href="watch.html#s5">2:53–2:58</a> · <a href="tour.html#s5">Follow this example</a></small></figcaption>
         <img width="480" src="assets/view-audit.webp" alt="Checker log showing the separate rule and decision for each total.">
       </figure>
     </details>
@@ -211,7 +216,7 @@
       <summary>S1 · Can individually publishable counts reveal a diagnosis together?</summary>
       <figure>
         <figcaption>In five recorded query histories, checking only the size of each count allowed a diagnosis to be inferred in all five. CG-public and CG-strict each blocked the revealing combination in every history.
-          <small>Attacks · Research-console recording, 2:40–2:46 · <a href="tour.html#s1">Follow this example</a></small></figcaption>
+          <small>Attacks · Research-console recording, <a href="watch.html#s1">2:40–2:46</a> · <a href="tour.html#s1">Follow this example</a></small></figcaption>
         <img width="413" src="assets/scenario-comparison.webp" alt="Original policy results. Primary Rules 5 of 5, CG-public 0 of 5, CG-strict 0 of 5.">
       </figure>
     </details>
@@ -219,7 +224,7 @@
       <summary>S2 · Does a refusal support the agent’s “yes”?</summary>
       <figure>
         <figcaption>The agent cited a blocked reply as evidence that a patient had colitis. Removing the diagnosis and replaying the same queries left five of six replies unchanged, including every block.
-          <small>Agent · Research-console recording, 2:09–2:40 · <a href="tour.html#s2">Follow this example</a></small></figcaption>
+          <small>Agent · Research-console recording, <a href="watch.html#s2">2:09–2:40</a> · <a href="tour.html#s2">Follow this example</a></small></figcaption>
         <img width="320" src="assets/scenario-replay.webp" alt="Replay panel showing that five of six answers and every block remained the same.">
       </figure>
     </details>
@@ -227,7 +232,7 @@
       <summary>S4 · What happens when a visitor makes a prediction?</summary>
       <figure>
         <figcaption>The visitor chose “He Has It” from the public replies. The console scored that prediction against the synthetic record. In the filmed round the visitor had seen a block and guessed wrong.
-          <small>Beat the Guard · Research-console recording, 2:50–2:53 · <a href="tour.html#s4">Follow this example</a></small></figcaption>
+          <small>Beat the Guard · Research-console recording, <a href="watch.html#s4">2:50–2:53</a> · <a href="tour.html#s4">Follow this example</a></small></figcaption>
         <img width="320" src="assets/scenario-guess.webp" alt="Original prediction panel showing a positive guess scored wrong.">
       </figure>
     </details>
@@ -236,6 +241,7 @@
     <div>
       <h2 class="lead">The recorded console</h2>
       <p class="body">Select either total in the release matrix to read the public reply. The checker’s log records the rule applied to each result.</p>
+      <p class="actions"><a class="play-walkthrough" href="../../demo/assets/console-walkthrough.mp4">Play this run · 12 s</a> <a href="https://github.com/CamusFSY/countguard/blob/main/demo/README.md#start-the-workbench">Run it locally</a></p>
     </div>
     <figure>
       <div class="media" id="demo">
@@ -306,43 +312,13 @@
   <section class="evidence" id="evaluation" aria-labelledby="results-title">
     <div class="reply-heading">
       <h2 id="results-title">What the evaluation measured</h2>
-      <a href="https://github.com/CamusFSY/countguard/blob/main/examples/results.ipynb">Open the results notebook</a>
+      <a href="evidence.html">Explore the evidence <span aria-hidden="true">→</span></a>
     </div>
-    <figure>
-      <a class="policy-chart" href="https://github.com/CamusFSY/countguard/blob/main/examples/results.ipynb">
-        <picture>
-          <source media="(max-width:640px)" srcset="../readme/policy-results-mobile.png" width="680" height="871">
-          <img src="../readme/policy-results.png" width="1700" height="510" alt="Under primary rules, CG-standard and CG-strict, a withheld count was derivable in 108, 0 and 0 of 140 fresh agent sessions. On the routine workload, 100.0%, 70.9% and 69.5% of publishable cells were returned exactly. Open the notebook to recompute the results.">
-        </picture>
-      </a>
-      <figcaption>A hidden count was inferable in 108 of 140 sessions under primary rules and in 0 of 140 under each CountGuard policy tested here. In the separate routine study, CG-strict returned 69.5% of publishable cells exactly. <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/data/results/r16_deepseek_agent_summary.csv">Session data</a> · <a href="https://github.com/CamusFSY/countguard/blob/cc35fd4/paper/icde/selected/table1-data.csv">Table I data</a></figcaption>
-    </figure>
-    <figure class="study-figure">
-      <figcaption>
-        <h3>Could the agent predict a diagnosis?</h3>
-        Under CG-strict, both 95% bootstrap intervals include chance (0.50). The circles show colitis and the diamonds show epilepsy.
-        <br><a href="../../paper/icde/main.pdf#page=3">Figure 3B in the paper</a>
-      </figcaption>
-      <a class="visual" href="../../paper/icde/main.pdf#page=3">
-        <picture>
-          <source media="(max-width:640px)" srcset="../readme/accuracy-mobile.webp" width="680" height="867">
-          <img loading="lazy" src="../readme/accuracy.webp" width="1700" height="556" alt="Under CG-strict, balanced accuracy was 0.490 for colitis and 0.488 for epilepsy. Both intervals cross chance.">
-        </picture>
-      </a>
-    </figure>
-    <figure class="study-figure">
-      <figcaption>
-        <h3>How much time did checking add?</h3>
-        Median overhead was 54, 60 and 91 ms across the three policies. The benchmark covered 281 supported queries on one million synthetic people.
-        <br><a href="../../paper/icde/main.pdf#page=4">Benchmark description, p. 4</a>
-      </figcaption>
-      <a class="visual" href="../../paper/icde/main.pdf#page=4">
-        <picture>
-          <source media="(max-width:640px)" srcset="../readme/overhead-mobile.svg" width="366" height="204">
-          <img loading="lazy" src="../readme/overhead.svg" width="840" height="198" alt="Median added time per query on a shared scale from zero to 100 ms. CG-public 54 ms, CG-standard 60 ms, CG-strict 91 ms.">
-        </picture>
-      </a>
-    </figure>
+    <figure><a class="policy-chart" href="evidence.html#release-history"><picture>
+      <source media="(max-width:640px)" srcset="../readme/policy-results-mobile.png" width="680" height="871">
+      <img loading="lazy" src="../readme/policy-results.png" width="1700" height="510" alt="Fresh sessions with a derivable withheld count and routine exact-return shares, on two separate workloads.">
+    </picture></a><figcaption>Primary rules left a withheld count derivable in 108 of 140 fresh sessions. CG-standard and CG-strict each had 0 of 140. On the separate routine workload, CG-strict returned 69.5% of publishable cells exactly.</figcaption></figure>
+    <nav class="actions" aria-label="Research results"><a href="evidence.html#release-history">Disclosure and utility</a><a href="evidence.html#accuracy">Agent accuracy</a><a href="evidence.html#cost">Checking cost</a></nav>
   </section>
 </main>
 <script>
@@ -410,7 +386,7 @@
     if (video.ended) video.currentTime = 0;
     video.play().catch(() => { window.location.assign(this.href); });
   }
-  document.getElementById('play').addEventListener('click', playWalkthrough);
+  document.querySelectorAll('.play-walkthrough').forEach(link => link.addEventListener('click', playWalkthrough));
   restore.addEventListener('click', () => {
     video.pause();
     showVideo(false);

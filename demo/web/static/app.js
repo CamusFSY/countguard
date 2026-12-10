@@ -491,11 +491,56 @@ function route() {
     loadAudit();
   }
 }
-byId('recording').addEventListener('change', (event) => {
-  const video = document.querySelector('video');
-  video.pause();
-  video.src = event.target.value;
-  video.load();
+const recordingPlayer = byId('recording-player');
+const chapterSelect = byId('film-chapter');
+
+byId('recording').addEventListener('change', event => {
+  const isFilm = event.target.value === '/film';
+  recordingPlayer.pause();
+  recordingPlayer.querySelector('track')?.remove();
+  byId('chapter-picker').hidden = true;
+  chapterSelect.replaceChildren();
+  recordingPlayer.preload = isFilm ? 'metadata' : 'none';
+  recordingPlayer.src = event.target.value;
+  recordingPlayer.poster = event.target.value + '/poster';
+  byId('recording-caption').textContent = isFilm
+    ? 'The original five-scenario console. Select a chapter to cue the film.'
+    : 'The current workbench, from the first breakdown to the trusted checker.';
+  if (isFilm) {
+    const track = document.createElement('track');
+    track.kind = 'chapters';
+    track.srclang = 'en';
+    track.label = 'Film chapters';
+    track.src = '/film/chapters.vtt';
+    track.addEventListener('load', () => {
+      if (!track.isConnected) return;
+      for (const cue of track.track.cues) {
+        const minutes = Math.floor(cue.startTime / 60);
+        const seconds = String(cue.startTime % 60).padStart(2, '0');
+        chapterSelect.add(new Option(`${minutes}:${seconds} · ${cue.text}`, cue.startTime));
+      }
+      byId('chapter-picker').hidden = !chapterSelect.length;
+      syncFilmChapter();
+    });
+    recordingPlayer.append(track);
+    track.track.mode = 'hidden';
+  }
+  recordingPlayer.load();
+});
+function syncFilmChapter() {
+  if (recordingPlayer.seeking || !chapterSelect.length) return;
+  let selected = chapterSelect.options[0];
+  for (const option of chapterSelect.options) {
+    if (Number(option.value) > recordingPlayer.currentTime + 0.001) break;
+    selected = option;
+  }
+  chapterSelect.value = selected.value;
+}
+recordingPlayer.addEventListener('timeupdate', syncFilmChapter);
+recordingPlayer.addEventListener('seeked', syncFilmChapter);
+chapterSelect.addEventListener('change', () => {
+  recordingPlayer.removeAttribute('poster');
+  recordingPlayer.currentTime = Number(chapterSelect.value);
 });
 document.querySelector('.skip').addEventListener('click', (event) => {
   event.preventDefault();

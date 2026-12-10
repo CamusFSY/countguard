@@ -1,8 +1,8 @@
-# CountGuard demonstration film
+# Rebuild the research film
 
 The archived film runs for 3 min 52 s at 1920 × 1080 and 30 frames per second, with H.264 video and AAC stereo audio. The Remotion composition is named `CountGuard`. Its sequence timing follows the recorded narration in `public/audio`, the transcript in `narration/script.json` and the word times in `src/words.json`. The console sequence uses the recorded frames in `public/ui4`.
 
-[Final film](../paper/video/countguard_demo.mp4) · [Music, narration and font credits](MUSIC_CREDITS.md)
+[Watch the original and find a chapter](../paper/video/README.md) · [Download the final film](../paper/video/countguard_demo.mp4?raw=1) · [Music, narration and font credits](MUSIC_CREDITS.md)
 
 From this directory, use Node.js and npm with the supplied lockfile.
 

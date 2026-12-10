@@ -1,8 +1,18 @@
 # Experimental records
 
-These CSVs contain measurements on synthetic data. Study labels such as `r16` identify the original runs. Configuration names beginning with `LG` or containing `-LG-` use the gateway's research name. The paper uses CG-public, CG-standard and CG-strict.
+The agent study counts **sessions**. Table I measures **cells**. Use the row that matches the claim you want to check.
 
-The [executed results notebook](../../examples/results.ipynb) combines the two diagnosis groups in the fresh-session study and checks the three routine exact-return shares against Table I.
+| Published result | How to recover it |
+| --- | --- |
+| 108/140 under primary rules, 0/140 each under CG-standard and CG-strict | In the [fresh-session summary](r16_deepseek_agent_summary.csv), sum `sessions_supp_new` across diagnoses within a policy. Sum `n` for the denominator. |
+| 69.5% of publishable cells returned exactly under CG-strict | In [Table I](../../paper/icde/selected/table1-data.csv), read `exact_share` for `D4FSDRT-LG-strict+range+totals`. This workload has 50 sessions sharing a ledger and 5,487 publishable cells. |
+| Median checking overhead of 54, 60 and 91 ms | The [Cost paragraph on p. 4](../../paper/icde/main.pdf#page=4) reports the medians for 281 supported queries on one million synthetic people. |
+
+[Read the paper](../../paper/README.md) · [Recompute the first two results](../../examples/results.ipynb)
+
+## Study inventory
+
+These CSVs contain measurements on synthetic data. Study labels such as `r16` identify the original runs. Configuration names beginning with `LG` or containing `-LG-` use the gateway's research name. The paper uses CG-public, CG-standard and CG-strict.
 
 | To check | Start here |
 | --- | --- |
