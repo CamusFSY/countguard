@@ -1,6 +1,6 @@
 # Five privacy decisions with CountGuard
 
-[中文](scenarios.zh-CN.md) · [Paper, Section V](../../paper/icde/main.pdf#page=2) · [Film chapters](../../paper/video/README.md) · [Download the step-by-step player](countguard-site.zip?raw=1)
+[中文](scenarios.zh-CN.md) · [Demo section, pp. 2–3](../../paper/icde/main.pdf#page=2) · [Film chapters](../../paper/video/README.md) · [Download the step-by-step player](countguard-site.zip?raw=1)
 
 All the patients are synthetic. The demo protects exact diagnosis counts below 10 and checks new answers against earlier releases. Pick a reply and compare it with the recorded outcome. All five scenarios appear in the research film. The current local workbench runs S3 and S5.
 
@@ -244,7 +244,7 @@ The agent saw the same block with and without the diagnosis. That block cannot t
 
 <img src="assets/scenario-replay.webp" width="320" alt="Replay panel from the research film. Five of six answers and every block remain unchanged after the diagnosis is removed.">
 
-*Original research console · Research film 2:09–2:40* · [Film chapters](../../paper/video/README.md#s2) · [Agent and replay in Section V](../../paper/icde/main.pdf#page=2)
+*Original research console · Research film 2:09–2:40* · [Film chapters](../../paper/video/README.md#s2) · [Agent and replay in Section IV](../../paper/icde/main.pdf#page=2)
 
 </details>
 
