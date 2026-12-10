@@ -1,6 +1,6 @@
 # CountGuard · 五个隐私判断
 
-[English](scenarios.md) · [论文第五节](../../paper/icde/main.pdf#page=2) · [录像时间索引](../../paper/video/README.md) · [下载逐步演示](countguard-site.zip?raw=1)
+[English](scenarios.md) · [论文第四节 · 演示场景](../../paper/icde/main.pdf#page=2) · [录像时间索引](../../paper/video/README.md) · [下载逐步演示](countguard-site.zip?raw=1)
 
 这里用的都是合成患者数据。演示会隐藏不足 10 人的精确患病人数，还会检查新回答能否泄露先前隐藏的信息。 每道题都可以先作答，再看记录里发生了什么。五个场景都能在研究录像中看到。S3 和 S5 还可以在本地工作台亲手操作。
 
