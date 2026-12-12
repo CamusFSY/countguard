@@ -7,15 +7,16 @@
 </p>
 
 <p align="center">
-  <a href="paper/icde/main.pdf#page=2"><img src="docs/project/assets/reader-banner.png" width="100%" alt="In the trusted checker’s view, 239 men include 48 colitis cases. Removing one man leaves 47 cases among 238 men. The difference would reveal his diagnosis, so CountGuard blocks the second answer."></a>
+  <a href="https://camusfsy.github.io/countguard/"><img src="docs/project/assets/reader-banner.png" width="100%" alt="Open the interactive CountGuard project page. In the trusted checker’s view, 239 men include 48 colitis cases. Removing one man leaves 47 cases among 238 men. The difference would reveal his diagnosis, so CountGuard blocks the second answer."></a>
 </p>
 
 <p align="center">
-  <a href="paper/icde/main.pdf"><img src="docs/project/assets/link-paper.svg" width="102" height="26" alt="Read the paper (PDF)"></a>&nbsp;
-  <a href="docs/project/README.md"><img src="docs/project/assets/link-film.svg" width="115" height="26" alt="Watch the 12-second demo"></a>&nbsp;
-  <a href="#opening-decision"><img src="docs/project/assets/link-demo.svg" width="91" height="26" alt="Try a case"></a>&nbsp;
-  <a href="demo/README.md#start-the-workbench"><img src="docs/project/assets/link-run.svg" width="94" height="26" alt="Run locally"></a>&nbsp;
-  <a href="docs/project/scenarios.zh-CN.md"><img src="docs/project/assets/link-zh.svg" width="83" height="26" alt="中文导览"></a>
+  <a href="https://camusfsy.github.io/countguard/"><img src="docs/project/assets/link-site.svg" width="98" height="26" alt="Project page"></a>&nbsp;
+  <a href="paper/icde/main.pdf"><img src="docs/project/assets/link-paper.svg" width="95" height="26" alt="Read the paper (PDF)"></a>&nbsp;
+  <a href="docs/project/README.md"><img src="docs/project/assets/link-film.svg" width="108" height="26" alt="Watch the 12-second demo"></a>&nbsp;
+  <a href="https://camusfsy.github.io/countguard/tour.html#s3"><img src="docs/project/assets/link-demo.svg" width="81" height="26" alt="Try a case"></a>&nbsp;
+  <a href="demo/README.md#start-the-workbench"><img src="docs/project/assets/link-run.svg" width="84" height="26" alt="Run locally"></a>&nbsp;
+  <a href="https://camusfsy.github.io/countguard/tour.zh-CN.html#s3"><img src="docs/project/assets/link-zh.svg" width="72" height="26" alt="中文导览"></a>
 </p>
 
 **CountGuard is a SQL gateway for analysts and AI agents.** Before returning a count, it checks what someone could learn by combining that count with earlier answers on the same dataset.
@@ -360,7 +361,7 @@ The short walkthrough shows the current workbench. Figure 2 and the original 3:5
 
 ## Reproduce and cite
 
-[Download the interactive reader](docs/project/countguard-site.zip?raw=1) and open `index.html` after extraction. It includes the five cases in English and Chinese, both recordings, the paper and source data. [Project links and sharing artwork](docs/project/homepage-entry.md)
+Open the [interactive project page](https://camusfsy.github.io/countguard/) or [download it for offline use](docs/project/countguard-site.zip?raw=1). The archive includes the five cases in English and Chinese, both recordings, the paper and source data. Extract it and open `index.html`. [Project links and sharing artwork](docs/project/homepage-entry.md)
 
 - [Build the paper and regenerate its figures and Table I](paper/figures/README.md)
 - [Find the experimental record behind each reported result](data/results/README.md)

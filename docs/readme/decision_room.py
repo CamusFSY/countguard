@@ -98,7 +98,7 @@ def clue_image(scene, lang, prefix=""):
             f'width="552" alt="{escape(data["alt"], quote=True)}">')
 
 
-def challenge(scene, lang, guide, anchor, source_credit):
+def challenge(scene, lang, page, source_credit):
     data = scene["decision"][lang]
     ui = INTERFACE[lang]
     sid = scene["id"]
@@ -108,7 +108,7 @@ def challenge(scene, lang, guide, anchor, source_credit):
                        f'data-head="{escape(head, quote=True)}" aria-pressed="false">{escape(label)}</button>')
         fallback.append(f'<details name="fallback-{sid}"><summary>{escape(label)}</summary>'
                         f'<p><strong>{escape(head)}</strong> {escape(data["result"])}</p></details>')
-    share_url = f'https://github.com/CamusFSY/countguard/blob/main/docs/project/{guide}#{anchor}'
+    share_url = f'https://camusfsy.github.io/countguard/{page}#{sid}'
     heading = escape(data["title"])
     if lang == "zh" and "，" in heading:
         first, rest = heading.split("，", 1)

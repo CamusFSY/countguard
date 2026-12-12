@@ -2,7 +2,7 @@
 
 Why can the console return 45 for men and withhold the total for women? This 12-second recording follows two requests against the synthetic Eunomia cohort.
 
-[Run these two requests yourself](../../demo/README.md#start-the-workbench) · [Five illustrated cases](scenarios.md) · [中文导览](scenarios.zh-CN.md)
+[Project page](https://camusfsy.github.io/countguard/) · [Run these two requests yourself](../../demo/README.md#start-the-workbench) · [Five illustrated cases](scenarios.md) · [中文导览](scenarios.zh-CN.md)
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="../../demo/assets/routine-task.png">

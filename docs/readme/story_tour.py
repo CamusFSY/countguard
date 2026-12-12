@@ -86,7 +86,7 @@ def make_player(scenes, lang, other):
     articles = []
     for s in scenes:
         articles.append(f'''<section class="scene" id="{s["id"]}" data-next-topic="{escape(s["decision"][lang]["nextTopic"], quote=True)}" aria-label="{s["id"].upper()} · {escape(s[lang]["short"])}">
-{challenge(s, lang, words["guide"], slug(s), credit(s, lang))}
+{challenge(s, lang, words["page"], credit(s, lang))}
 <details class="explanation"><summary>{ui["proof"]}</summary><div class="lesson">
 {board(s, lang)}
 <div class="controls"><span class="progress" role="status"></span><nav class="steps-nav" aria-label="{escape(s[lang]["question"])}">

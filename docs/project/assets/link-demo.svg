@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="91" height="26" viewBox="0 0 91 26">
+<svg xmlns="http://www.w3.org/2000/svg" width="81" height="26" viewBox="0 0 81 26">
 <title>Try a case</title>
 <metadata>Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: fonts-inter
@@ -140,6 +140,6 @@ License: GPL-2+
           .plate {fill:#142b46;stroke:#4b6380} .label {fill:#ffffff}
           .note {fill:#c9d7e8} .cut {stroke:#4b6380}
         }</style>
-<rect class="plate" x=".5" y=".5" width="90" height="25" rx="4.5"/>
-<text class="label" x="45.5" y="17.4" text-anchor="middle" font-size="12.7" letter-spacing="-0.27" font-weight="600">Try a case</text>
+<rect class="plate" x=".5" y=".5" width="80" height="25" rx="4.5"/>
+<text class="label" x="40.5" y="17.4" text-anchor="middle" font-size="12.7" letter-spacing="-0.27" font-weight="600">Try a case</text>
 </svg>

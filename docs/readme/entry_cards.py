@@ -6,11 +6,12 @@ from web_style import BLUE, ICE, NAVY, NIGHT_CARD, NIGHT_TEXT, PAPER, ROOT, svg_
 ASSETS = ROOT / "docs/project/assets"
 # Natural widths in CSS pixels. A narrow README can wrap between links.
 BADGES = (
-    ("paper", "Paper", "PDF", 102),
-    ("film", "Demo", "0:12", 115),
-    ("demo", "Try a case", "", 91),
-    ("run", "Run locally", "", 94),
-    ("zh", "中文导览", "", 83),
+    ("site", "Project page", "", 98),
+    ("paper", "Paper", "PDF", 95),
+    ("film", "Demo", "0:12", 108),
+    ("demo", "Try a case", "", 81),
+    ("run", "Run locally", "", 84),
+    ("zh", "中文导览", "", 72),
 )
 HEIGHT = 26
 
@@ -23,7 +24,7 @@ def badge(key, label, info, width):
               if key == "zh" else "")
     size, tracking = (12.3, .55) if key == "zh" else (12.7, -.27)
     # Only playback needs a glyph. Short headings describe the rest.
-    if film:
+    if key == "site":
         theme = f""".plate {{fill:{BLUE};stroke:{BLUE}}}
         .label {{fill:{PAPER}}} .note {{fill:#e1f3ff}} .cut {{stroke:#63b4e8}}
         @media (prefers-color-scheme:dark) {{
@@ -42,7 +43,7 @@ def badge(key, label, info, width):
         f'<rect class="plate" x=".5" y=".5" width="{width - 1}" height="{HEIGHT - 1}" rx="4.5"/>',
     ]
     if film:
-        content.append('<path class="label" d="M11 8.3l7.9 4.7-7.9 4.7Z"/>')
+        content.append('<path class="label" d="M8.5 8.3l7.9 4.7-7.9 4.7Z"/>')
     content.append(f'<text class="label" x="{split / 2 + (6 if film else 0)}" y="17.4" text-anchor="middle" '
                    f'font-size="{size}" letter-spacing="{tracking}" font-weight="600"{family}>{escape(label)}</text>')
     if info:

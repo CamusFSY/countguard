@@ -29,7 +29,7 @@ The workbench and the web figures follow the [film’s colour scheme](../../vide
 
 The [editable layout](frontispiece.html) supplies the README banner and the [landscape sharing image](../project/reader-share.png). [The replay chart](ledger_comparison.py) reads the [replay CSV](../../data/results/r32/pooling_r16_deepseek.csv) and draws [both measures](../project/assets/ledger-comparison.svg) on the same scale. The interactive reader uses its HTML table for the ledger switch. The [five case links](case_index.py) open the English and Chinese guides. Their times come from the story records and are checked against the [film chapter track](../../paper/video/chapters.vtt).
 
-The five [resource links](entry_cards.py) use their natural widths at 26 px high. Paper format and recording length are part of the links. Each SVG has a dark theme and an accessible label in the README. In the [interactive reader](../project/index.html) these links are HTML with keyboard focus and offline playback. The local setup link opens GitHub.
+The six [resource links](entry_cards.py) use their natural widths at 26 px high. Paper format and recording length are part of the links. Each SVG has a dark theme and an accessible label in the README. The cover and the first link open the [project page](https://camusfsy.github.io/countguard/). Its own navigation uses HTML for keyboard focus and offline playback. The local setup link opens GitHub.
 
 Run these commands with Python, Pillow, FontTools, Playwright and Chromium.
 
