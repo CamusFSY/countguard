@@ -1,6 +1,6 @@
 # Project page and sharing materials
 
-[Download the standalone project page](countguard-site.zip?raw=1) · [Landscape sharing cover](social-preview.png?raw=1) · [Editable cover](social-preview.svg) · [Project mark](assets/countguard-mark.svg)
+[Download the standalone project page](countguard-site.zip?raw=1) · [Landscape sharing cover](reader-share.png?raw=1) · [Editable cover](../readme/frontispiece.html) · [Project mark](assets/countguard-mark.svg)
 
 ## English
 
@@ -35,15 +35,16 @@ Extract [the offline edition](countguard-site.zip?raw=1) into one directory and 
 
 | Link from a personal site to… | What the visitor can do |
 | --- | --- |
-| `index.html` | Compare the two public replies from the current workbench. |
+| `index.html` | Decide whether to release a total. Compare the two recorded replies. |
+| `index.html#release` or `index.html#withhold` | Open the recorded explanation for a particular choice. |
 | `tour.html#s3` or `tour.zh-CN.html#s3` | Play the same five cases in English or Chinese. |
 | `watch.html#s3` or `watch.html#s5` | Begin at the routine request or its audit in the original 3:52 film. Select Play to start. |
 | `evidence.html#release-history`, `#accuracy` or `#cost` | Read the result, see its denominator, and open the included CSV or the exact paper page. |
 
-Link to `#release-history` to compare the two public replies or `#system-overview` for the gateway, its shared ledger, and the two roles. The withheld total is at `#blocked-reply`, the console views at `#workbench`, and the research figures at `#evaluation`. The query selector works with a keyboard and with JavaScript disabled. The evidence reader links to the [executed notebook on GitHub](../../examples/results.ipynb). Both recordings, the PDF, the three source CSVs, the public replies and the visual assets are included in the archive. The [mobile thumbnail](assets/matrix-detail.png) and [desktop matrix](assets/matrix-desktop.png) are crops of the [recorded workbench](../readme/console-record.json).
+Link to `#release-history` to compare the two public replies or `#system-overview` for the gateway, its shared ledger, and the two roles. The withheld total is at `#blocked-reply`, the console views at `#workbench`, and the research figures at `#evaluation`. The query selector works with a keyboard and with JavaScript disabled. The evidence reader links to the [executed notebook on GitHub](../../examples/results.ipynb). Both recordings, the PDF, the source CSVs, the public replies and the visual assets are included in the archive. The [mobile thumbnail](assets/matrix-detail.png) and [desktop matrix](assets/matrix-desktop.png) are crops of the [recorded workbench](../readme/console-record.json).
 
 The five-scenario section at `#five-scenarios` links to the English player in `tour.html` and the Chinese one in `tour.zh-CN.html`. Both work offline after extraction. They open on the total in S3. Each answer opens a comparison of the recorded results. The source screenshot is one control away. The first follow-up opens the audit of the same request in S5. The share control copies the permanent public GitHub question. Links such as `tour.zh-CN.html#s2-2` open a particular step of the explanation.
 
-Use `video/mp4` for the recording and `application/pdf` for the paper. Once the public address is known, set the page’s canonical URL and `og:url`, and point `og:image` to the hosted `social-preview.png`.
+Use `video/mp4` for the recording and `application/pdf` for the paper. Once the public address is known, set the page’s canonical URL and `og:url`, and point `og:image` to the hosted `reader-share.png`.
 
 To rebuild the archive from the current paper, recording and [page source](index.html), run `python3 docs/project/package_site.py` at the repository root.

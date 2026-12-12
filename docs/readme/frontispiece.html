@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CountGuard · Illustration</title>
+<style>
+@font-face{font-family:Inter;src:url('../project/assets/type/countguard-400.woff')}
+@font-face{font-family:Inter;font-weight:600;src:url('../project/assets/type/countguard-600.woff')}
+@font-face{font-family:Instrument;src:url('../project/assets/type/InstrumentSerif-Regular.ttf')}
+@font-face{font-family:Instrument;font-style:italic;src:url('../project/assets/type/InstrumentSerif-Italic.ttf')}
+*{box-sizing:border-box}body{margin:0}
+main{position:relative;width:1440px;height:520px;overflow:hidden;color:#103b36;background:#f6f4eb;font:400 24px/1.4 Inter,sans-serif}
+header{position:absolute;top:49px;left:62px;display:flex;align-items:center;gap:14px;font:600 41px/1 Inter;letter-spacing:-2.3px}
+header img{width:47px}
+h1{position:absolute;top:151px;left:60px;font:400 99px/1.02 Instrument;letter-spacing:-3px;margin:0}
+em{color:#924324}
+p{position:absolute;bottom:47px;left:62px;margin:0;font-size:26px;letter-spacing:-.5px;max-width:540px}
+.tray{position:absolute;width:816px;right:-3px;top:-42px}
+.tag{position:absolute;display:flex;align-items:center;gap:11px;font:600 25px/1.3 Inter;letter-spacing:-.7px}
+.tag::before{content:"";display:block;width:12px;height:12px;background:currentColor;border-radius:50%}
+.tag b{font:400 21px/1.3 Inter;color:#38524b}
+.one{left:711px;top:435px}.two{left:1100px;top:48px;color:#8d3416}
+svg{position:absolute;left:0;top:0}
+@media(min-height:600px){
+main{height:720px}
+header{top:93px}h1{top:236px}p{bottom:108px} .tray{top:56px}.one{top:533px}.two{top:154px}svg{top:98px}}
+</style></head>
+<body>
+<main>
+<header><img src="../project/assets/countguard-mark.svg" alt="">CountGuard</header>
+<h1>Would you release<br><em>the total?</em></h1>
+<p>One count is public. The other is below 10 and hidden. Can their sum give it away?</p>
+<img src="../project/assets/counting-tray.webp" class="tray" alt="Twelve visible counters next to a single opaque lid.">
+<svg viewBox="0 0 1440 520" width="1440" height="520" aria-hidden="true"><path d="M717 431V374L751 340" stroke="#18483f" fill="none" stroke-width="1.6"/><path d="M1106 87v33l28 28" stroke="#99512e" fill="none" stroke-width="1.6"/></svg>
+<div class="tag one">12 cases <b>· 1950s</b></div><div class="tag two">Hidden <b>· 1960s</b></div>
+</main></body></html>

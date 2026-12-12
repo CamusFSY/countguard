@@ -25,4 +25,16 @@ These CSVs contain measurements on synthetic data. Study labels such as `r16` id
 
 In the agent summaries, `uc` denotes ulcerative colitis, `n` counts sessions, and `ci_lo` and `ci_hi` bound the confidence interval for balanced accuracy. For Figure 3B, sum `sessions_supp_new` across the two diagnoses to recover the numerator printed under each policy. A session can contribute at most one to that numerator.
 
+## Read the ledger replay
+
+The [replay CSV](r32/pooling_r16_deepseek.csv) has one row for 2,135 queries from 146 sessions. The `per_session_pooled_` columns combine answers already released in separate sessions. The `one_ledger_` columns replay those same queries in order against one shared, seeded ledger. Both use CG-strict.
+
+| Suffix | What it counts | Separate | Shared |
+| --- | --- | ---: | ---: |
+| `released` | Exact releases | 508 | 227 |
+| `withheld_derivable` | Withheld counts with an inferred value | 245 | 1 |
+| `withheld_derivable_value_matched` | Inferred values equal to the recorded count | 229 | 0 |
+
+The one inference in the shared replay disagreed with the record. Zero refers to exact matches in this replay. The [adaptive study](r32/shared_agent_summary.csv) lets the agent choose its next query. Figure 3B [counts sessions](r16_deepseek_agent_summary.csv), so its denominator is different.
+
 The input cohort is kept separately from these results. The [fetch script](../fetch_eunomia.py) verifies the pinned [Eunomia GiBleed archive](https://github.com/OHDSI/EunomiaDatasets/tree/3d349dcdd79cc346b8e36eb837e49feffe7f7497) and extracts the three tables used by the console.

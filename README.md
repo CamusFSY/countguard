@@ -1,120 +1,52 @@
 <a name="countguard"></a>
 
-<h1><a href="#opening-decision"><img src="docs/project/assets/readme-cover.png" width="100%" alt="CountGuard. Can a total reveal a hidden count? The real workbench shows the first query. Neither total has been requested."></a></h1>
+<h1><a href="#opening-decision"><img src="docs/project/assets/reader-banner.png" width="100%" alt="CountGuard. Would you release the total? The 1950s tray shows twelve cases. An opaque lid covers the 1960s count, which is below ten."></a></h1>
 
-CountGuard checks each new SQL count against what the same dataset has already released. If a total would let an analyst or AI agent recover a hidden diagnosis count, CountGuard withholds it.
+**[Try five cases](#walk-through-all-five-demos)**　·　[Watch 12 seconds](docs/project/README.md)　·　[Read the paper](paper/icde/main.pdf)　·　[Run locally](demo/README.md#start-the-workbench)　·　[中文互动版](docs/project/scenarios.zh-CN.md)
 
-<p>
-  <a href="#opening-decision"><img src="docs/project/assets/link-demo.svg" width="191" height="34" alt="Try the demo · 5 cases"></a>
-  <a href="docs/project/README.md"><img src="docs/project/assets/link-film.svg" width="127" height="34" alt="Watch the 12-second recording"></a>
-  <a href="paper/icde/main.pdf"><img src="docs/project/assets/link-paper.svg" width="148" height="34" alt="Read the four-page paper"></a>
-</p>
-
-[Run the workbench](demo/README.md#start-the-workbench) · [Check the paper’s results](paper/README.md#check-a-result) · [Research film chapters](paper/video/README.md) · [中文互动版](docs/project/scenarios.zh-CN.md) · [中文分享图](docs/project/homepage-entry.md#中文分享图)
-
-<!-- first-decision -->
+CountGuard checks each new SQL count against earlier answers on the same dataset. Try one decision from the workbench.
 
 <a name="opening-decision"></a>
+<a name="would-you-release-the-womens-total"></a>
 
-## Would you release the women’s total?
+## Can the analyst publish one total for both decades?
 
-An analyst wants a total for coronary arteriosclerosis. The database has already released 12 cases for one birth decade and hidden a count below ten for the other. All patients in the demo are synthetic.
-
-Choose an answer to see the recorded comparison.
+A researcher is counting women with coronary arteriosclerosis in a synthetic cohort. The database returned **12** cases for women born in the 1950s. It hid the count for the 1960s because it was **below 10**. The researcher now wants the two groups combined.
 
 <details>
-<summary>Release the total</summary>
+<summary><strong>Release the total</strong>　It must be at least 12.</summary>
 
-**The total clears ten, but publishing it would undo the earlier suppression.** Subtracting the published 12 would recover the hidden count. For men, both counts were already public, so the same request can return 24 + 21 = 45.
+The total passes the size check. The earlier answer creates a second problem. Anyone who sees the total can subtract 12 and recover the exact count that the database just hid.
 
-**Two replies from the same session**
-
-<table class="result" aria-label="Two replies from the same session"><thead><tr><th scope="col">Group</th><th scope="col">Born in the 1950s</th><th scope="col">Born in the 1960s</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Women</th><td>12</td><td>Suppressed</td><td>Blocked</td></tr><tr><th scope="row">Men</th><td>24</td><td>21</td><td>45</td></tr></tbody></table>
-
-Q1 grouped cases by sex and birth decade. Q2 combined the decades for each sex. [Inspect the workbench capture](docs/project/assets/view-matrix.webp)
+**CountGuard blocks this total.** The same query returns 45 for men because the database has already released both parts, 24 and 21.
 
 </details>
 
 <details>
-<summary>Withhold the total</summary>
+<summary><strong>Withhold the total</strong>　It could give away the missing count.</summary>
 
-**Yes. The system withholds the women’s total.** Subtracting the published 12 would recover the hidden count. For men, both counts were already public, so the same request can return 24 + 21 = 45.
+**CountGuard made the same decision.** The database has already published one of the two parts. The other part would be easy to recover.
 
-**Two replies from the same session**
+`women’s total − 12 = hidden count for the 1960s`
 
-<table class="result" aria-label="Two replies from the same session"><thead><tr><th scope="col">Group</th><th scope="col">Born in the 1950s</th><th scope="col">Born in the 1960s</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Women</th><td>12</td><td>Suppressed</td><td>Blocked</td></tr><tr><th scope="row">Men</th><td>24</td><td>21</td><td>45</td></tr></tbody></table>
-
-Q1 grouped cases by sex and birth decade. Q2 combined the decades for each sex. [Inspect the workbench capture](docs/project/assets/view-matrix.webp)
+For men, both 24 and 21 were already public. Returning 45 reveals nothing new.
 
 </details>
-
-[Next · Read the audit entry for the same request](docs/project/scenarios.md#s5-output-check) · [用中文做这道题](docs/project/scenarios.zh-CN.md#s3-routine-task)
-
-<!-- /first-decision -->
 
 <a name="why-does-one-total-get-released-and-the-other-withheld"></a>
-
 <a name="two-questions-about-the-same-patients"></a>
-
 <details>
-<summary>See the two original queries, the release decision, and the public replies</summary>
+<summary><strong>Compare the two rows</strong>　Open the recorded workbench and the public replies.</summary>
 
-Suppose the members of a small group are known. Publishing that every member has a condition discloses each person’s diagnosis. To protect small counts, **this demo withholds the exact number whenever fewer than 10 people in a group have the diagnosis**. Here an analyst counts patients with coronary arteriosclerosis by sex and birth decade, then asks for totals by sex across the same two decades. All the patients are synthetic.
+[![The recorded matrix. The women’s row shows 12, Suppressed and Blocked. The men’s row shows 24, 21 and 45.](docs/project/assets/view-matrix.webp)](docs/project/README.md#the-workbench-in-three-views)
 
-<a href="docs/project/README.md#the-two-recorded-queries">
-  <picture>
-    <source media="(max-width: 760px)" srcset="docs/readme/hidden-total-mobile.svg">
-    <img src="docs/readme/hidden-total.svg" width="100%" alt="The demo protects exact diagnosis counts below 10. For women, the first query releases 12 for the 1950s and suppresses the 1960s count because fewer than 10 have the diagnosis. The total would reveal that count after subtracting 12, so it is blocked. Both men’s counts are public and 24 + 21 = 45 is released.">
-  </picture>
-</a>
+The first query grouped cases by sex and birth decade. **Suppressed** marks a count below the threshold. The second query combined the decades. **Blocked** means that publishing the total would reveal the earlier count.
 
-For women born in the 1960s, **Suppressed** means the case count fell below 10. The women’s total is already at least 12. It is **Blocked** because **total − 12** would disclose that earlier count. The same rules release the men’s **24 + 21 = 45** because both counts are already public.
-
-This example is **S3** in the paper. [Walk through all five examples](#walk-through-all-five-demos) · [五个场景的中文讲解](docs/project/scenarios.zh-CN.md)
-
-<details>
-<summary>See the first query, broken down by birth decade</summary>
-
-<picture>
-  <source media="(max-width: 640px)" srcset="docs/readme/decision-decades-mobile.svg">
-  <img src="docs/readme/decision-decades.svg" width="100%" alt="First public reply. The men’s counts for the 1950s and 1960s are 24 and 21. The women’s counts are 12 and suppressed.">
-</picture>
+[Query breakdown](docs/project/README.md#the-two-recorded-queries) · [Both public replies in JSON](docs/readme/console-record.json) · [Open the full console capture](demo/assets/routine-task.png)
 
 </details>
 
-<details>
-<summary><strong>45 released</strong> · Inspect the men’s total</summary>
-
-The earlier reply already contained both decade counts, 24 and 21. The second reply returns their sum.
-
-```json
-{
-  "group": [8507],
-  "status": "released",
-  "count": 45
-}
-```
-
-</details>
-
-<details>
-<summary><strong>Total blocked</strong> · Inspect the women’s total</summary>
-
-The earlier reply withheld the count for the 1960s. Publishing the total would reveal it. The 363 people mentioned in the response form the public group. The diagnosis count is withheld.
-
-```json
-{
-  "group": [8532],
-  "status": "blocked",
-  "reason": "would reveal a suppressed cell (group of 363 public persons)"
-}
-```
-
-</details>
-
-[Full workbench](demo/assets/routine-task.png?v=workbench) · [Both recorded replies](docs/readme/console-record.json) · [Full-size console views](docs/project/README.md#the-workbench-in-three-views)
-
-</details>
+[Next · What does 363 mean in the checker log?](docs/project/scenarios.md#s5-output-check) · [用中文做这道题](docs/project/scenarios.zh-CN.md#s3-routine-task)
 
 <!-- five-demos -->
 
@@ -122,7 +54,7 @@ The earlier reply withheld the count for the 1960s. Publishing the total would r
 
 Start with the analyst’s total (S3), then check the same request in the audit log (S5). The remaining cases compare rules and examine what an AI agent or a visitor can infer. [English casebook](docs/project/scenarios.md) · [中文版](docs/project/scenarios.zh-CN.md)
 
-[S3 · Return to the opening decision](#opening-decision)
+[S3 · Decide whether to release the total](#opening-decision)
 
 <details>
 <summary><strong>S5 · Output Check</strong> — What does the 363 in the log count?</summary>
@@ -287,6 +219,12 @@ An analyst in the web console and an AI agent using the Model Context Protocol (
 
 The caller sees an exact count or a reason for withholding it. A trusted checker can inspect the underlying count and the rule that determined the reply. [Figure 1 and system design, p. 2](paper/icde/main.pdf#page=2)
 
+### What changes when another session asks?
+
+An analyst can combine answers from several sessions. Pooling the answers from 146 independent CG-strict sessions recovered **229** withheld counts that matched the records. Replaying the same 2,135 queries with one shared ledger produced **0** such matches in this run. The cost was fewer exact answers, **227** instead of **508**.
+
+[See the replay data](data/results/r32/pooling_r16_deepseek.csv) · [Read the experiment on page 4](paper/icde/main.pdf#page=4)
+
 ## What the paper measured
 
 With primary small-cell rules, at least one withheld count could be inferred in **108 of 140** fresh agent sessions. CG-standard and CG-strict each had **0 of 140**. In a separate test, 50 routine sessions shared a release history. CG-strict returned **69.5% of 5,487 publishable cells** exactly.
@@ -379,6 +317,9 @@ On the synthetic cohort, run the decade breakdown, request totals, then inspect 
 The short walkthrough shows the current workbench. Figure 2 and the original 3:52 film document the earlier research console and its five scenarios. [Original demonstration film](paper/video/countguard_demo.mp4?raw=1) · [Film chapters](paper/video/README.md)
 
 ## Reproduce and cite
+
+[Download the interactive reader](docs/project/countguard-site.zip?raw=1) and open `index.html` after extraction. It includes the five cases in English and Chinese, both recordings, the paper and source data. [Project links and sharing artwork](docs/project/homepage-entry.md)
+
 
 - [Build the paper and regenerate its figures and Table I](paper/figures/README.md)
 - [Find the experimental record behind each reported result](data/results/README.md)

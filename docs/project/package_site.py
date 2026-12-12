@@ -33,7 +33,15 @@ LINKED_FILES = {
     "../readme/overhead-mobile.svg": "assets/overhead-mobile.svg",
 }
 VISUALS = (
-    "assets/readme-cover.png", "assets/countguard-mark.svg", "social-preview.zh-CN.png", "social-answer.zh-CN.png",
+    "reader-share.png",
+    "assets/reader-banner.png",
+    "assets/reader.css",
+    "assets/first-case.js",
+    "assets/counting-tray.webp",
+    "assets/type/InstrumentSerif-Regular.ttf",
+    "assets/type/InstrumentSerif-Italic.ttf",
+    "assets/type/LICENSE-InstrumentSerif.txt",
+    "assets/countguard-mark.svg", "social-preview.zh-CN.png", "social-answer.zh-CN.png",
     "assets/publication.css", "assets/film-player.js", "assets/film-poster.webp",
     "social-preview.png", "assets/scenario-reader.css", "assets/decision-room.css", "assets/scenario-reader.js",
     "assets/matrix-geometry.css", "assets/matrix-detail.png", "assets/matrix-desktop.png",

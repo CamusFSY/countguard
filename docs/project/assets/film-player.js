@@ -13,7 +13,9 @@
     loadingCopy = true;
     status.textContent = "Loading the film for chapter selection…";
     try {
-      const response = await fetch(film.querySelector("source").src);
+      // A paused stream may hold the cache entry for this same URL.
+      // Read a complete response without waiting on that partial request.
+      const response = await fetch(film.querySelector("source").src, {cache: "no-store"});
       if (!response.ok) throw new Error("Film request failed");
       const copy = URL.createObjectURL(await response.blob());
       const resume = !film.paused;
