@@ -6,14 +6,9 @@
   </picture>
 </p>
 
-<a href="paper/icde/main.pdf#page=2"><img src="docs/project/assets/reader-banner.png" width="100%" alt="In the trusted checker’s view, 239 men include 48 colitis cases. Removing one man leaves 47 cases among 238 men. The difference would reveal his diagnosis, so CountGuard blocks the second answer."></a>
-
 <p align="center">
-  <a href="paper/icde/main.pdf"><strong>Paper</strong></a> &nbsp; · &nbsp;
-  <a href="docs/project/README.md">12-second demo</a> &nbsp; · &nbsp;
-  <a href="#opening-decision">Try one decision</a> &nbsp; · &nbsp;
-  <a href="demo/README.md#start-the-workbench">Run locally</a> &nbsp; · &nbsp;
-  <a href="docs/project/scenarios.zh-CN.md">中文导览</a>
+  <a href="paper/icde/main.pdf#page=2"><img src="docs/project/assets/reader-banner.png" width="100%" alt="In the trusted checker’s view, 239 men include 48 colitis cases. Removing one man leaves 47 cases among 238 men. The difference would reveal his diagnosis, so CountGuard blocks the second answer."></a><br>
+  <a href="paper/icde/main.pdf"><img src="docs/project/assets/link-paper.svg" width="20%" alt="Paper"></a><a href="docs/project/README.md"><img src="docs/project/assets/link-film.svg" width="20%" alt="12-second demo"></a><a href="#opening-decision"><img src="docs/project/assets/link-demo.svg" width="20%" alt="Try one decision"></a><a href="demo/README.md#start-the-workbench"><img src="docs/project/assets/link-run.svg" width="20%" alt="Run locally"></a><a href="docs/project/scenarios.zh-CN.md"><img src="docs/project/assets/link-zh.svg" width="20%" alt="中文导览"></a>
 </p>
 
 **CountGuard is a SQL gateway for analysts and AI agents.** Before returning a count, it checks what someone could learn by combining that count with earlier answers on the same dataset.

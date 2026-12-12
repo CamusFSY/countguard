@@ -5,7 +5,7 @@ from html import escape
 import json
 from pathlib import Path
 
-from web_style import AMBER, FAMILY, INK, MUTED, PAPER, RULE, RUST, TEAL, WASH, svg_type
+from web_style import FAMILY, INK, MUTED, PAPER, RULE, RELEASE, BLUE, SOFT, WASH, svg_type
 
 HERE = Path(__file__).resolve().parent
 DECADES = (1950, 1960)
@@ -40,14 +40,14 @@ def dots(x, y, count, group, decade, origins, *, merge=False):
         else:
             origins[key] = (cx, cy)
         parts.append(f'<g class="unit" data-position="{key}"{motion}><circle cx="{cx:g}" cy="{cy:g}" '
-                     f'r="1.85" fill="{TEAL}"/></g>')
+                     f'r="1.85" fill="{BLUE}"/></g>')
     return "".join(parts) + "</g>"
 
 
 def redaction(x, y):
     # This mark describes a decision. Its size is independent of the hidden count.
     return (f'<g class="redaction" aria-hidden="true"><rect x="{x:g}" y="{y:g}" width="30" height="8" '
-            f'fill="{AMBER}" stroke="{RUST}" stroke-width=".7"/><rect x="{x:g}" y="{y:g}" '
+            f'fill="{SOFT}" stroke="{MUTED}" stroke-width=".7"/><rect x="{x:g}" y="{y:g}" '
             'width="30" height="8" fill="url(#hatch)"/></g>')
 
 
@@ -110,7 +110,7 @@ def case_row(case, index, first, mobile, origins):
     if not first:
         band_top = top + 23 if mobile else top + 7
         band_height = 89 if mobile else 84
-        fill, edge = (WASH, TEAL) if released else (AMBER, RUST)
+        fill, edge = (SOFT, INK) if released else (WASH, BLUE)
         parts.append(f'<rect x="{result}" y="{band_top}" width="{right-result}" height="{band_height}" fill="{fill}"/>')
         parts.append(f'<path d="M{result+1} {band_top}v{band_height}" stroke="{edge}" stroke-width="2"/>')
     rx = result + (11 if mobile else 14)
@@ -120,11 +120,11 @@ def case_row(case, index, first, mobile, origins):
 
     for x, row, decade in zip((a, b), earlier, DECADES, strict=True):
         if row["status"] == "released":
-            parts.append(label(x, value_y, row["count"], 35 if mobile else 40, weight=600, color=TEAL))
+            parts.append(label(x, value_y, row["count"], 35 if mobile else 40, weight=600, color=INK))
             if first:
                 parts.append(dots(x + 2, dot_y, row["count"], group, decade, origins))
         else:
-            parts.append(label(x, value_y-2, "Suppressed", 16 if mobile else 22, weight=600, color=RUST))
+            parts.append(label(x, value_y-2, "Suppressed", 16 if mobile else 22, weight=600, color=MUTED))
             parts.append(redaction(x, dot_y - 2))
     if first:
         parts.append(label(rx, value_y-2, "Not asked", 16 if mobile else 21, color=MUTED))
@@ -132,17 +132,17 @@ def case_row(case, index, first, mobile, origins):
         parts.append(label(87 if mobile else 239, value_y-5, "+", 21, color=MUTED))
         parts.append(arrow(219 if mobile else 445, value_y-11, 16 if mobile else 25))
         if released:
-            parts.append(label(rx, value_y, total["count"], 38 if mobile else 43, weight=600, color=TEAL))
+            parts.append(label(rx, value_y, total["count"], 38 if mobile else 43, weight=600, color=INK))
             parts.append(label(rx+(54 if mobile else 68), value_y-4, "Released",
-                               12 if mobile else 15, weight=600, color=TEAL))
+                               12 if mobile else 15, weight=600, color=RELEASE))
             dot_x = rx + 2
             for decade, row in zip(DECADES, earlier, strict=True):
                 count = row["count"]
                 parts.append(dots(dot_x, dot_y, count, group, decade, origins, merge=True))
                 dot_x += ((count + 2) // 3) * 5 + 3
         else:
-            parts.append(label(rx, value_y-1, "Blocked", 24 if mobile else 33, weight=600, color=RUST))
-            parts.append(label(rx, dot_y+8, "No count returned", 12 if mobile else 14, color=RUST))
+            parts.append(label(rx, value_y-1, "Blocked", 24 if mobile else 33, weight=600, color=BLUE))
+            parts.append(label(rx, dot_y+8, "No count returned", 12 if mobile else 14, color=MUTED))
     for i, line in enumerate(explanation(first, released, earlier, mobile)):
         parts.append(label(reason_x, reason_y+20*i, line, 15 if mobile else 16, color=INK))
     return parts
@@ -159,7 +159,7 @@ def draw(cases, first, mobile, origins):
     margin = 19 if mobile else 29
     pieces = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
               f'<title id="title">{title}</title><desc id="desc">{details}</desc>', svg_type(),
-              f'<defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="{RUST}" stroke-width="1"/></pattern></defs>',
+              f'<defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="{MUTED}" stroke-width="1"/></pattern></defs>',
               f'<rect width="{width}" height="{height}" fill="{PAPER}"/>',
               label(margin, 32 if mobile else 36, title, 24 if mobile else 29, weight=600)]
     if mobile and not first:
@@ -178,7 +178,7 @@ def draw(cases, first, mobile, origins):
     for i, case in enumerate(cases):
         pieces.extend(case_row(case, i, first, mobile, origins))
     legend_y = 440 if mobile else 338
-    pieces.extend([f'<circle cx="{margin+2}" cy="{legend_y-4}" r="2" fill="{TEAL}"/>',
+    pieces.extend([f'<circle cx="{margin+2}" cy="{legend_y-4}" r="2" fill="{BLUE}"/>',
                    label(margin+12, legend_y, "One dot = one person counted", 13, color=MUTED)])
     key_x = margin if mobile else 400
     key_y = legend_y+22 if mobile else legend_y

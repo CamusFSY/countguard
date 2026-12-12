@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke-linecap="round" role="img" aria-label="CountGuard">
-  <rect width="40" height="40" rx="9" fill="#185a5a"/>
+  <rect width="40" height="40" rx="9" fill="#0072b2"/>
   <path d="M11 12h9m8 0h3M8 28h12m8 0h2M7 20h9" stroke="#ffffff" stroke-width="2.65"/>
   <circle cx="18.7" cy="20" r="2.45" fill="#ffffff"/>
-  <path d="M24 7v26" stroke="#a6dcd1" stroke-width="3.2"/>
+  <path d="M24 7v26" stroke="#95cfff" stroke-width="3.2"/>
 </svg>

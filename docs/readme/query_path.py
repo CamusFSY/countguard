@@ -3,7 +3,7 @@
 from html import escape
 from pathlib import Path
 
-from web_style import INK, MUTED, PAPER, RULE, RUST, TEAL, WASH, svg_type
+from web_style import INK, MUTED, PAPER, RULE, RELEASE, BLUE, WASH, svg_type
 
 HERE = Path(__file__).resolve().parent
 DESCRIPTION = (
@@ -43,20 +43,20 @@ def client(x, y, name, role):
 
 
 def storage(x, y, width, height, title, details, *, ledger=False, compact=False):
-    color = TEAL if ledger else MUTED
+    color = BLUE if ledger else MUTED
     content = [panel(x, y, width, height, highlight=ledger)]
     if ledger:
-        content.append(f'<path d="M{x+1} {y+3}v{height-6}" stroke="{TEAL}" stroke-width="2"/>')
-    content.append(text(x+14, y+26, title, 15.5 if compact else 17, color=TEAL if ledger else INK, bold=True))
+        content.append(f'<path d="M{x+1} {y+3}v{height-6}" stroke="{BLUE}" stroke-width="2"/>')
+    content.append(text(x+14, y+26, title, 15.5 if compact else 17, color=BLUE if ledger else INK, bold=True))
     content.append(lines(x+14, y+(43 if compact else 48), details, 14, color=color, step=18))
     return ''.join(content)
 
 
 def public_reply(x, y):
     return ''.join([text(x, y, "Public reply", 21, bold=True),
-                    text(x, y+29, "Exact count", 17, color=TEAL, bold=True),
+                    text(x, y+29, "Exact count", 17, color=RELEASE, bold=True),
                     text(x+107, y+29, "or", 14, color=MUTED),
-                    text(x, y+53, "Suppressed / Blocked", 15, color=RUST, bold=True),
+                    text(x, y+53, "Suppressed / Blocked", 15, color=BLUE, bold=True),
                     text(x, y+74, "with a reason", 15, color=MUTED)])
 
 

@@ -50,7 +50,7 @@ button {
   cursor: pointer;
 }
 a {
-  color: var(--cg-teal);
+  color: var(--cg-blue);
   text-underline-offset: 0.2em;
 }
 button:focus-visible,
@@ -58,7 +58,7 @@ a:focus-visible,
 select:focus-visible,
 summary:focus-visible,
 input:focus-visible {
-  outline: 3px solid var(--cg-teal);
+  outline: 3px solid var(--cg-blue);
   outline-offset: 3px;
 }
 .sr,
@@ -79,7 +79,7 @@ input:focus-visible {
   padding: 0.6rem;
 }
 .mast {
-  background: var(--cg-ink);
+  background: var(--cg-navy);
   border-bottom: 1px solid var(--cg-night-rule);
 }
 .mast-inner,
@@ -125,14 +125,14 @@ main {
   white-space: nowrap;
 }
 .mast nav a:hover {
-  color: var(--cg-mint);
+  color: var(--cg-ice);
 }
 .mast nav a[aria-current] {
-  border-bottom-color: var(--cg-mint);
+  border-bottom-color: var(--cg-ice);
   color: var(--cg-paper);
 }
 .mast a:focus-visible {
-  outline-color: var(--cg-mint);
+  outline-color: var(--cg-ice);
   outline-offset: -4px;
 }
 
@@ -248,14 +248,14 @@ legend {
 }
 .query-action.primary {
   color: var(--cg-paper);
-  border-color: var(--cg-teal);
-  background: var(--cg-teal);
+  border-color: var(--cg-blue);
+  background: var(--cg-blue);
 }
 .query-action.primary small {
   color: var(--cg-wash);
 }
 .query-action:hover {
-  border-color: var(--cg-teal);
+  border-color: var(--cg-blue);
   background: var(--cg-wash);
 }
 .query-action.primary:hover {
@@ -297,7 +297,7 @@ select:disabled {
 }
 .history button[aria-pressed='true'] {
   background: var(--cg-wash);
-  box-shadow: inset 2px 0 var(--cg-teal);
+  box-shadow: inset 2px 0 var(--cg-blue);
 }
 .query-no,
 .rule-line span {
@@ -305,7 +305,7 @@ select:disabled {
 }
 .query-no {
   font-size: 0.73rem;
-  color: var(--cg-teal);
+  color: var(--cg-blue);
 }
 .history-count {
   margin-left: auto;
@@ -325,7 +325,7 @@ select:disabled {
   color: var(--cg-ink);
   background: var(--cg-paper);
   padding: clamp(1.1rem, 2.2vw, 2.1rem);
-  border-top: 3px solid var(--cg-teal);
+  border-top: 3px solid var(--cg-blue);
   box-shadow: inset 0 0 0 1px var(--cg-rule);
 }
 .matrix-title {
@@ -340,7 +340,7 @@ select:disabled {
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--cg-teal);
+  color: var(--cg-blue);
   margin-bottom: 0.28rem;
 }
 .matrix-title h2 {
@@ -427,32 +427,39 @@ table {
 }
 .value[aria-pressed='true'] {
   background: var(--cg-wash);
-  border-color: var(--cg-teal);
+  border-color: var(--cg-blue);
 }
 .value:focus-visible {
-  outline-color: var(--cg-teal);
+  outline-color: var(--cg-blue);
   outline-offset: 2px;
 }
 .value-main {
   font:
     600 clamp(1.72rem, 3vw, 3.05rem) / 1.1 Inter,
     Arial, sans-serif;
-  color: var(--cg-teal);
+  color: var(--cg-ink);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.045em;
 }
 .value.blocked .value-main,
 .value.suppressed .value-main {
-  color: var(--cg-rust);
+  color: var(--cg-muted);
   font:
     600 clamp(0.86rem, 1.57vw, 1.47rem) / 1.3 Inter,
     Arial,
     sans-serif;
   letter-spacing: -0.035em;
 }
-.value:is(.suppressed, .blocked)[aria-pressed='true'] {
-  background: var(--cg-amber);
-  border-color: var(--cg-rust);
+.value.blocked .value-main {
+  color: var(--cg-blue);
+}
+.value.released .value-sub {
+  color: var(--cg-release);
+  font-weight: 600;
+}
+.value.suppressed[aria-pressed='true'] {
+  background: var(--cg-surface);
+  border-color: var(--cg-muted);
 }
 .value-sub {
   margin-top: 0.15rem;
@@ -508,12 +515,15 @@ table {
 .decision-mark {
   font-size: 0.79rem;
   font-weight: 600;
-  color: var(--cg-teal);
+  color: var(--cg-release);
 }
-.decision-mark.blocked,
+.decision-mark.blocked {
+  color: var(--cg-blue);
+  border-bottom: 2px solid currentColor;
+}
 .decision-mark.suppressed {
-  color: var(--cg-rust);
-  border-bottom: 2px solid var(--cg-rust);
+  color: var(--cg-muted);
+  border-bottom: 2px dashed currentColor;
 }
 .rule-line {
   font-size: 0.85rem;
@@ -546,7 +556,7 @@ table {
 .toggle input {
   width: 1.1rem;
   height: 1.1rem;
-  accent-color: var(--cg-teal);
+  accent-color: var(--cg-blue);
 }
 .audit-table {
   width: 100%;
@@ -555,7 +565,7 @@ table {
 }
 .audit-table thead {
   background: var(--cg-wash);
-  border-top: 2px solid var(--cg-teal);
+  border-top: 2px solid var(--cg-blue);
   color: var(--cg-ink);
 }
 .audit-table th,
@@ -580,7 +590,7 @@ table {
 }
 summary {
   cursor: pointer;
-  color: var(--cg-teal);
+  color: var(--cg-blue);
   font-weight: 600;
 }
 pre {
@@ -941,7 +951,7 @@ pre {
 }
 
 #inspect.next {
-  background: var(--cg-teal);
+  background: var(--cg-blue);
   color: var(--cg-paper);
   text-decoration: none;
   padding: 0.3rem 0.62rem;

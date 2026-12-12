@@ -8,7 +8,7 @@
         "height": 752
       },
       "device_scale_factor": 2,
-      "sha256": "4bf344559371958c62fb3b6dca9716c928b2fb4132e37dcef1b352862effcdf3",
+      "sha256": "add49cc5036f4487959655f8eec94db2d7644ea25aabdf381e192b703f46cda8",
       "matrix": {
         "crop": [
           661,
@@ -38,7 +38,7 @@
         "height": 752
       },
       "device_scale_factor": 2,
-      "sha256": "a18eebc1361289e89983a98f7df123c6c6e6f5c927fb990fb61637d3242835b5"
+      "sha256": "7acafcb4a56c740ecba2881785818997f832ca47be0b0a512e8da795c0e0039d"
     },
     "routine-task-mobile.png": {
       "viewport": {
@@ -46,7 +46,7 @@
         "height": 844
       },
       "device_scale_factor": 2,
-      "sha256": "6095adc074ce5812d7b7c9a92e4c9ffb9b7ef23a74b6da82ad1940dd39103002",
+      "sha256": "a77a620fd05690c7d2385b334e137f7ecc2a92f42033440f406aa986085e8d39",
       "matrix": {
         "crop": [
           32,

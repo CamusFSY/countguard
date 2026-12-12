@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 from decision_figure import arrow, checked_rows, label, rule
-from web_style import AMBER, INK, MUTED, PAPER, RUST, TEAL, svg_type
+from web_style import WASH, INK, MUTED, PAPER, RELEASE, BLUE, svg_type
 
 HERE = Path(__file__).resolve().parent
 
@@ -16,10 +16,10 @@ def first_query(x, y, width, known, threshold, mobile):
         label(0, 8, "First query", 15, color=MUTED, weight=600),
         label(0, 36, "How many women per decade?", 20 if mobile else 23, weight=600),
         label(0, 77, "Born in the 1950s", 18),
-        label(width, 79, known, 29, color=TEAL, weight=600, anchor="end"),
+        label(width, 79, known, 29, color=INK, weight=600, anchor="end"),
         rule(0, 93, width),
         label(0, 123, "Born in the 1960s", 18),
-        label(width, 123, "Suppressed", 21, color=RUST, weight=600, anchor="end"),
+        label(width, 123, "Suppressed", 21, color=MUTED, weight=600, anchor="end"),
         label(width, 145, f"Fewer than {threshold} cases", 15, color=MUTED, anchor="end"),
     ]
     return f'<g transform="translate({x} {y})">' + "".join(rows) + "</g>"
@@ -29,11 +29,11 @@ def second_query(x, y, width, known, mobile):
     rows = [
         label(0, 8, "Second query", 15, color=MUTED, weight=600),
         label(0, 36, "How many across both decades?", 20 if mobile else 23, weight=600),
-        f'<rect x="0" y="53" width="{width}" height="108" fill="{AMBER}"/>',
-        f'<path d="M1 53v108" stroke="{RUST}" stroke-width="2"/>',
+        f'<rect x="0" y="53" width="{width}" height="108" fill="{WASH}"/>',
+        f'<path d="M1 53v108" stroke="{BLUE}" stroke-width="2"/>',
         label(15, 80, f"If this total (at least {known}) were released", 16, color=MUTED),
         label(15, 112, f"Total − {known} = hidden 1960s count", 20.5 if mobile else 25, weight=600),
-        label(15, 143, "CountGuard blocks the total.", 18, color=RUST, weight=600),
+        label(15, 143, "CountGuard blocks the total.", 18, color=BLUE, weight=600),
     ]
     return f'<g transform="translate({x} {y})">' + "".join(rows) + "</g>"
 
@@ -92,9 +92,9 @@ def draw(record, mobile):
     pieces.extend([
         label(inset, 543 if mobile else 368, "For men, both counts were public.", 16 if mobile else 18),
         label(inset if mobile else 496, 569 if mobile else 369,
-              f"{first} + {second} = {total}", 23 if mobile else 27, color=TEAL, weight=600),
+              f"{first} + {second} = {total}", 23 if mobile else 27, color=INK, weight=600),
         label(right, 568 if mobile else 368, "Total released", 16 if mobile else 18,
-              color=TEAL, weight=600, anchor="end"),
+              color=RELEASE, weight=600, anchor="end"),
         "</svg>",
     ])
     suffix = "-mobile" if mobile else ""

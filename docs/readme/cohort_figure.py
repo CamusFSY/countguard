@@ -1,7 +1,7 @@
 """A unit chart of the two synthetic queries in the opening example of the paper."""
 import ast
 
-from web_style import ROOT, MINT, COPPER, NIGHT_RULE, NIGHT_TEXT, PAPER, svg_type
+from web_style import ROOT, ICE, COPPER, NIGHT_RULE, NIGHT_TEXT, PAPER, svg_type
 
 ASSETS = ROOT / "docs/project/assets"
 
@@ -38,7 +38,7 @@ def plot(checker):
         elements.append(f'<text x="0" y="{top+18}" fill="{NIGHT_TEXT}" font-size="25">{group} men</text>')
         if i and not checker:
             elements += [
-                f'<text x="0" y="{top+98}" fill="{COPPER}" font-weight="600" font-size="63" letter-spacing="-3">Blocked</text>',
+                f'<text x="0" y="{top+98}" fill="{ICE}" font-weight="600" font-size="63" letter-spacing="-3">Blocked</text>',
                 f'<path d="M299 {top+67}H680" stroke="{NIGHT_RULE}" stroke-width="3" stroke-dasharray="8 11"/>',
             ]
             continue
@@ -49,7 +49,7 @@ def plot(checker):
                 style = (f'r="13" fill="{COPPER}"' if i == 0 else
                          f'r="12" fill="none" stroke="{COPPER}" stroke-width="3" stroke-dasharray="5 5"')
             else:
-                style = f'r="12" fill="{MINT}"'
+                style = f'r="12" fill="{ICE}"'
             elements.append(f'<circle cx="{x}" cy="{y}" {style}/>')
     elements.append('</svg>')
     return "\n".join(elements)+'\n'

@@ -178,7 +178,7 @@ L 284.58 83.050715
 L 284.58 72.860965
 L 103.788 72.860965
 z
-" clip-path="url(#pe13125edb2)" style="fill: #e8f2ef"/>
+" clip-path="url(#pe13125edb2)" style="fill: #e8f2fa"/>
    </g>
    <g id="patch_4">
     <path d="M 103.788 106.209238
@@ -186,7 +186,7 @@ L 284.58 106.209238
 L 284.58 96.019488
 L 103.788 96.019488
 z
-" clip-path="url(#pe13125edb2)" style="fill: #e8f2ef"/>
+" clip-path="url(#pe13125edb2)" style="fill: #e8f2fa"/>
    </g>
    <g id="patch_5">
     <path d="M 103.788 129.367761
@@ -194,42 +194,42 @@ L 284.58 129.367761
 L 284.58 119.178011
 L 103.788 119.178011
 z
-" clip-path="url(#pe13125edb2)" style="fill: #e8f2ef"/>
+" clip-path="url(#pe13125edb2)" style="fill: #e8f2fa"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
       <defs>
-       <path id="md5cf2467df" d="M 0 0
+       <path id="m1aeeae1f6f" d="M 0 0
 L 0 3
-" style="stroke: #9eb6b1; stroke-width: 0.8"/>
+" style="stroke: #bccbd9; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#md5cf2467df" x="103.788" y="138.168" style="fill: #9eb6b1; stroke: #9eb6b1; stroke-width: 0.8"/>
+       <use xlink:href="#m1aeeae1f6f" x="103.788" y="138.168" style="fill: #bccbd9; stroke: #bccbd9; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
-      <text style="font-size: 9px; font-family: 'CountGuard Sans'; text-anchor: middle; fill: #4c585e" x="103.788" y="151.7155" transform="rotate(-0 103.788 151.7155)">0</text>
+      <text style="font-size: 9px; font-family: 'CountGuard Sans'; text-anchor: middle; fill: #4a5260" x="103.788" y="151.7155" transform="rotate(-0 103.788 151.7155)">0</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_2">
       <g>
-       <use xlink:href="#md5cf2467df" x="194.184" y="138.168" style="fill: #9eb6b1; stroke: #9eb6b1; stroke-width: 0.8"/>
+       <use xlink:href="#m1aeeae1f6f" x="194.184" y="138.168" style="fill: #bccbd9; stroke: #bccbd9; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
-      <text style="font-size: 9px; font-family: 'CountGuard Sans'; text-anchor: middle; fill: #4c585e" x="194.184" y="151.7155" transform="rotate(-0 194.184 151.7155)">50</text>
+      <text style="font-size: 9px; font-family: 'CountGuard Sans'; text-anchor: middle; fill: #4a5260" x="194.184" y="151.7155" transform="rotate(-0 194.184 151.7155)">50</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_3">
       <g>
-       <use xlink:href="#md5cf2467df" x="284.58" y="138.168" style="fill: #9eb6b1; stroke: #9eb6b1; stroke-width: 0.8"/>
+       <use xlink:href="#m1aeeae1f6f" x="284.58" y="138.168" style="fill: #bccbd9; stroke: #bccbd9; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
-      <text style="font-size: 9px; font-family: 'CountGuard Sans'; text-anchor: middle; fill: #4c585e" x="284.58" y="151.7155" transform="rotate(-0 284.58 151.7155)">100%</text>
+      <text style="font-size: 9px; font-family: 'CountGuard Sans'; text-anchor: middle; fill: #4a5260" x="284.58" y="151.7155" transform="rotate(-0 284.58 151.7155)">100%</text>
      </g>
     </g>
    </g>
@@ -240,7 +240,7 @@ L 257.732388 83.050715
 L 257.732388 72.860965
 L 103.788 72.860965
 z
-" clip-path="url(#pe13125edb2)" style="fill: #185a5a"/>
+" clip-path="url(#pe13125edb2)" style="fill: #0072b2"/>
    </g>
    <g id="patch_7">
     <path d="M 103.788 106.209238
@@ -248,7 +248,7 @@ L 232.023766 106.209238
 L 232.023766 96.019488
 L 103.788 96.019488
 z
-" clip-path="url(#pe13125edb2)" style="fill: #185a5a"/>
+" clip-path="url(#pe13125edb2)" style="fill: #0072b2"/>
    </g>
    <g id="patch_8">
     <path d="M 103.788 129.367761
@@ -256,30 +256,30 @@ L 229.423119 129.367761
 L 229.423119 119.178011
 L 103.788 119.178011
 z
-" clip-path="url(#pe13125edb2)" style="fill: #185a5a"/>
+" clip-path="url(#pe13125edb2)" style="fill: #0072b2"/>
    </g>
    <g id="patch_9">
     <path d="M 103.788 138.168
 L 284.58 138.168
-" style="fill: none; stroke: #9eb6b1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #bccbd9; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_4">
-    <text style="font-size: 10.5px; font-family: 'CountGuard Sans'; text-anchor: end; fill: #17232a" x="91.13256" y="80.829395" transform="rotate(-0 91.13256 80.829395)">CG-public</text>
+    <text style="font-size: 10.5px; font-family: 'CountGuard Sans'; text-anchor: end; fill: #1b1f24" x="91.13256" y="80.829395" transform="rotate(-0 91.13256 80.829395)">CG-public</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 10.3px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #17232a" x="290.90772" y="80.651543" transform="rotate(-0 290.90772 80.651543)">85.2%</text>
+    <text style="font-size: 10.3px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #1b1f24" x="290.90772" y="80.651543" transform="rotate(-0 290.90772 80.651543)">85.2%</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 10.5px; font-family: 'CountGuard Sans'; text-anchor: end; fill: #17232a" x="91.13256" y="103.86241" transform="rotate(-0 91.13256 103.86241)">CG-standard</text>
+    <text style="font-size: 10.5px; font-family: 'CountGuard Sans'; text-anchor: end; fill: #1b1f24" x="91.13256" y="103.86241" transform="rotate(-0 91.13256 103.86241)">CG-standard</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 10.3px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #17232a" x="290.90772" y="103.810066" transform="rotate(-0 290.90772 103.810066)">70.9%</text>
+    <text style="font-size: 10.3px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #1b1f24" x="290.90772" y="103.810066" transform="rotate(-0 290.90772 103.810066)">70.9%</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 10.5px; font-family: 'CountGuard Sans'; text-anchor: end; fill: #17232a" x="91.13256" y="127.020933" transform="rotate(-0 91.13256 127.020933)">CG-strict</text>
+    <text style="font-size: 10.5px; font-family: 'CountGuard Sans'; text-anchor: end; fill: #1b1f24" x="91.13256" y="127.020933" transform="rotate(-0 91.13256 127.020933)">CG-strict</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 10.3px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #17232a" x="290.90772" y="126.968589" transform="rotate(-0 290.90772 126.968589)">69.5%</text>
+    <text style="font-size: 10.3px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #1b1f24" x="290.90772" y="126.968589" transform="rotate(-0 290.90772 126.968589)">69.5%</text>
    </g>
   </g>
   <g id="axes_2">
@@ -294,62 +294,62 @@ z
    <g id="LineCollection_1">
     <path d="M 78.678 246.30264
 L 220.968 246.30264
-" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #9eb6b1; stroke-width: 0.7"/>
+" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #bccbd9; stroke-width: 0.7"/>
    </g>
    <g id="LineCollection_2">
     <path d="M 78.678 269.461163
 L 220.968 269.461163
-" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #9eb6b1; stroke-width: 0.7"/>
+" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #bccbd9; stroke-width: 0.7"/>
    </g>
    <g id="LineCollection_3">
     <path d="M 78.678 292.619686
 L 220.968 292.619686
-" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #9eb6b1; stroke-width: 0.7"/>
+" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #bccbd9; stroke-width: 0.7"/>
    </g>
    <g id="LineCollection_4">
     <path d="M 129.674736 246.30264
 L 162.48681 246.30264
-" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #17232a; stroke-width: 2.5"/>
+" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #1b1f24; stroke-width: 2.5"/>
    </g>
    <g id="LineCollection_5">
     <path d="M 169.700913 269.461163
 L 172.817064 269.461163
-" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #17232a; stroke-width: 2.5"/>
+" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #1b1f24; stroke-width: 2.5"/>
    </g>
    <g id="LineCollection_6">
     <path d="M 169.03215 292.619686
 L 171.337248 292.619686
-" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #17232a; stroke-width: 2.5"/>
+" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #1b1f24; stroke-width: 2.5"/>
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_4">
      <g id="line2d_4">
       <g>
-       <use xlink:href="#md5cf2467df" x="78.678" y="306.5148" style="fill: #9eb6b1; stroke: #9eb6b1; stroke-width: 0.8"/>
+       <use xlink:href="#m1aeeae1f6f" x="78.678" y="306.5148" style="fill: #bccbd9; stroke: #bccbd9; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_10">
-      <text style="font-size: 9px; font-family: 'CountGuard Sans'; text-anchor: middle; fill: #4c585e" x="78.678" y="320.0623" transform="rotate(-0 78.678 320.0623)">0</text>
+      <text style="font-size: 9px; font-family: 'CountGuard Sans'; text-anchor: middle; fill: #4a5260" x="78.678" y="320.0623" transform="rotate(-0 78.678 320.0623)">0</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_5">
       <g>
-       <use xlink:href="#md5cf2467df" x="149.823" y="306.5148" style="fill: #9eb6b1; stroke: #9eb6b1; stroke-width: 0.8"/>
+       <use xlink:href="#m1aeeae1f6f" x="149.823" y="306.5148" style="fill: #bccbd9; stroke: #bccbd9; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_11">
-      <text style="font-size: 9px; font-family: 'CountGuard Sans'; text-anchor: middle; fill: #4c585e" x="149.823" y="320.0623" transform="rotate(-0 149.823 320.0623)">50</text>
+      <text style="font-size: 9px; font-family: 'CountGuard Sans'; text-anchor: middle; fill: #4a5260" x="149.823" y="320.0623" transform="rotate(-0 149.823 320.0623)">50</text>
      </g>
     </g>
     <g id="xtick_6">
      <g id="line2d_6">
       <g>
-       <use xlink:href="#md5cf2467df" x="220.968" y="306.5148" style="fill: #9eb6b1; stroke: #9eb6b1; stroke-width: 0.8"/>
+       <use xlink:href="#m1aeeae1f6f" x="220.968" y="306.5148" style="fill: #bccbd9; stroke: #bccbd9; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_12">
-      <text style="font-size: 9px; font-family: 'CountGuard Sans'; text-anchor: middle; fill: #4c585e" x="220.968" y="320.0623" transform="rotate(-0 220.968 320.0623)">100%</text>
+      <text style="font-size: 9px; font-family: 'CountGuard Sans'; text-anchor: middle; fill: #4a5260" x="220.968" y="320.0623" transform="rotate(-0 220.968 320.0623)">100%</text>
      </g>
     </g>
    </g>
@@ -358,7 +358,7 @@ L 171.337248 292.619686
     <path d="M 129.674736 246.30264
 " clip-path="url(#p6b121b0230)" style="fill: none; stroke: #1f77b4; stroke-width: 1.5; stroke-linecap: square"/>
     <defs>
-     <path id="m90c5b8fefa" d="M 0 3.5
+     <path id="mf24fc6a77b" d="M 0 3.5
 C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874
 C 3.131218 1.81853 3.5 0.928211 3.5 0
 C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874
@@ -368,95 +368,95 @@ C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0
 C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874
 C -1.81853 3.131218 -0.928211 3.5 0 3.5
 z
-" style="stroke: #4c585e; stroke-width: 1.7"/>
+" style="stroke: #4a5260; stroke-width: 1.7"/>
     </defs>
     <g clip-path="url(#p6b121b0230)">
-     <use xlink:href="#m90c5b8fefa" x="129.674736" y="246.30264" style="fill: #ffffff; stroke: #4c585e; stroke-width: 1.7"/>
+     <use xlink:href="#mf24fc6a77b" x="129.674736" y="246.30264" style="fill: #ffffff; stroke: #4a5260; stroke-width: 1.7"/>
     </g>
    </g>
    <g id="line2d_8">
     <path d="M 169.700913 269.461163
 " clip-path="url(#p6b121b0230)" style="fill: none; stroke: #ff7f0e; stroke-width: 1.5; stroke-linecap: square"/>
     <g clip-path="url(#p6b121b0230)">
-     <use xlink:href="#m90c5b8fefa" x="169.700913" y="269.461163" style="fill: #ffffff; stroke: #4c585e; stroke-width: 1.7"/>
+     <use xlink:href="#mf24fc6a77b" x="169.700913" y="269.461163" style="fill: #ffffff; stroke: #4a5260; stroke-width: 1.7"/>
     </g>
    </g>
    <g id="line2d_9">
     <path d="M 169.03215 292.619686
 " clip-path="url(#p6b121b0230)" style="fill: none; stroke: #2ca02c; stroke-width: 1.5; stroke-linecap: square"/>
     <g clip-path="url(#p6b121b0230)">
-     <use xlink:href="#m90c5b8fefa" x="169.03215" y="292.619686" style="fill: #ffffff; stroke: #4c585e; stroke-width: 1.7"/>
+     <use xlink:href="#mf24fc6a77b" x="169.03215" y="292.619686" style="fill: #ffffff; stroke: #4a5260; stroke-width: 1.7"/>
     </g>
    </g>
    <g id="patch_11">
     <path d="M 78.678 306.5148
 L 220.968 306.5148
-" style="fill: none; stroke: #9eb6b1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #bccbd9; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_13">
-    <text style="font-size: 10.5px; font-family: 'CountGuard Sans'; text-anchor: end; fill: #17232a" x="68.7177" y="249.050687" transform="rotate(-0 68.7177 249.050687)">Order 4</text>
+    <text style="font-size: 10.5px; font-family: 'CountGuard Sans'; text-anchor: end; fill: #1b1f24" x="68.7177" y="249.050687" transform="rotate(-0 68.7177 249.050687)">Order 4</text>
    </g>
    <g id="line2d_10">
     <path d="M 162.48681 246.30264
-" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #185a5a; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #0072b2; stroke-width: 1.5; stroke-linecap: square"/>
     <defs>
-     <path id="m7f528a3d9e" d="M -0 4.101219
+     <path id="mf9d991fa78" d="M -0 4.101219
 L 4.101219 0
 L -0 -4.101219
 L -4.101219 0
 z
-" style="stroke: #185a5a; stroke-linejoin: miter"/>
+" style="stroke: #0072b2; stroke-linejoin: miter"/>
     </defs>
     <g clip-path="url(#p6b121b0230)">
-     <use xlink:href="#m7f528a3d9e" x="162.48681" y="246.30264" style="fill: #185a5a; stroke: #185a5a; stroke-linejoin: miter"/>
+     <use xlink:href="#mf9d991fa78" x="162.48681" y="246.30264" style="fill: #0072b2; stroke: #0072b2; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_14">
-    <text style="font-size: 10.3px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #17232a" x="231.63975" y="248.998343" transform="rotate(-0 231.63975 248.998343)">35.8 → 58.9%</text>
+    <text style="font-size: 10.3px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #1b1f24" x="231.63975" y="248.998343" transform="rotate(-0 231.63975 248.998343)">35.8 → 58.9%</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 10.5px; font-family: 'CountGuard Sans'; text-anchor: end; fill: #17232a" x="68.7177" y="272.20921" transform="rotate(-0 68.7177 272.20921)">Order 5</text>
+    <text style="font-size: 10.5px; font-family: 'CountGuard Sans'; text-anchor: end; fill: #1b1f24" x="68.7177" y="272.20921" transform="rotate(-0 68.7177 272.20921)">Order 5</text>
    </g>
    <g id="line2d_11">
     <path d="M 172.817064 269.461163
-" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #185a5a; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #0072b2; stroke-width: 1.5; stroke-linecap: square"/>
     <g clip-path="url(#p6b121b0230)">
-     <use xlink:href="#m7f528a3d9e" x="172.817064" y="269.461163" style="fill: #185a5a; stroke: #185a5a; stroke-linejoin: miter"/>
+     <use xlink:href="#mf9d991fa78" x="172.817064" y="269.461163" style="fill: #0072b2; stroke: #0072b2; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_16">
-    <text style="font-size: 10.3px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #17232a" x="231.63975" y="272.156866" transform="rotate(-0 231.63975 272.156866)">64.0 → 66.2%</text>
+    <text style="font-size: 10.3px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #1b1f24" x="231.63975" y="272.156866" transform="rotate(-0 231.63975 272.156866)">64.0 → 66.2%</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 10.5px; font-family: 'CountGuard Sans'; text-anchor: end; fill: #17232a" x="68.7177" y="295.367733" transform="rotate(-0 68.7177 295.367733)">Order 6</text>
+    <text style="font-size: 10.5px; font-family: 'CountGuard Sans'; text-anchor: end; fill: #1b1f24" x="68.7177" y="295.367733" transform="rotate(-0 68.7177 295.367733)">Order 6</text>
    </g>
    <g id="line2d_12">
     <path d="M 171.337248 292.619686
-" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #185a5a; stroke-width: 1.5; stroke-linecap: square"/>
+" clip-path="url(#p6b121b0230)" style="fill: none; stroke: #0072b2; stroke-width: 1.5; stroke-linecap: square"/>
     <g clip-path="url(#p6b121b0230)">
-     <use xlink:href="#m7f528a3d9e" x="171.337248" y="292.619686" style="fill: #185a5a; stroke: #185a5a; stroke-linejoin: miter"/>
+     <use xlink:href="#mf9d991fa78" x="171.337248" y="292.619686" style="fill: #0072b2; stroke: #0072b2; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_18">
-    <text style="font-size: 10.3px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #17232a" x="231.63975" y="295.315389" transform="rotate(-0 231.63975 295.315389)">63.5 → 65.1%</text>
+    <text style="font-size: 10.3px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #1b1f24" x="231.63975" y="295.315389" transform="rotate(-0 231.63975 295.315389)">63.5 → 65.1%</text>
    </g>
   </g>
   <g id="text_19">
-   <text style="font-weight: 600; font-size: 16px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #17232a" x="15.066" y="26.1792" transform="rotate(-0 15.066 26.1792)">Routine workload</text>
+   <text style="font-weight: 600; font-size: 16px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #1b1f24" x="15.066" y="26.1792" transform="rotate(-0 15.066 26.1792)">Routine workload</text>
   </g>
   <g id="text_20">
-   <text style="font-size: 10.7px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #4c585e" x="15.066" y="45.0864" transform="rotate(-0 15.066 45.0864)">50 sessions on one ledger</text>
+   <text style="font-size: 10.7px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #4a5260" x="15.066" y="45.0864" transform="rotate(-0 15.066 45.0864)">50 sessions on one ledger</text>
   </g>
   <g id="text_21">
-   <text style="font-weight: 600; font-size: 16px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #17232a" x="15.066" y="193.7988" transform="rotate(-0 15.066 193.7988)">Mixed workload</text>
+   <text style="font-weight: 600; font-size: 16px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #1b1f24" x="15.066" y="193.7988" transform="rotate(-0 15.066 193.7988)">Mixed workload</text>
   </g>
   <g id="text_22">
-   <text style="font-size: 10.7px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #4c585e" x="15.066" y="212.706" transform="rotate(-0 15.066 212.706)">1,194 sessions in three orders</text>
+   <text style="font-size: 10.7px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #4a5260" x="15.066" y="212.706" transform="rotate(-0 15.066 212.706)">1,194 sessions in three orders</text>
   </g>
   <g id="legend_1">
    <g id="line2d_13">
     <defs>
-     <path id="m58b82f8f34" d="M 0 3
+     <path id="m5a1c093c23" d="M 0 3
 C 0.795609 3 1.55874 2.683901 2.12132 2.12132
 C 2.683901 1.55874 3 0.795609 3 0
 C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
@@ -466,22 +466,22 @@ C -2.683901 -1.55874 -3 -0.795609 -3 0
 C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
 C -1.55874 2.683901 -0.795609 3 0 3
 z
-" style="stroke: #4c585e; stroke-width: 1.7"/>
+" style="stroke: #4a5260; stroke-width: 1.7"/>
     </defs>
     <g>
-     <use xlink:href="#m58b82f8f34" x="26.1356" y="346.161925" style="fill: #ffffff; stroke: #4c585e; stroke-width: 1.7"/>
+     <use xlink:href="#m5a1c093c23" x="26.1356" y="346.161925" style="fill: #ffffff; stroke: #4a5260; stroke-width: 1.7"/>
     </g>
    </g>
    <g id="text_23">
-    <text style="font-size: 10.4px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #17232a" x="39.6556" y="349.801925" transform="rotate(-0 39.6556 349.801925)">Totals only</text>
+    <text style="font-size: 10.4px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #1b1f24" x="39.6556" y="349.801925" transform="rotate(-0 39.6556 349.801925)">Totals only</text>
    </g>
    <g id="line2d_14">
     <g>
-     <use xlink:href="#m7f528a3d9e" x="115.365975" y="346.161925" style="fill: #185a5a; stroke: #185a5a; stroke-linejoin: miter"/>
+     <use xlink:href="#mf9d991fa78" x="115.365975" y="346.161925" style="fill: #0072b2; stroke: #0072b2; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_24">
-    <text style="font-size: 10.4px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #17232a" x="128.885975" y="349.801925" transform="rotate(-0 128.885975 349.801925)">With public strata</text>
+    <text style="font-size: 10.4px; font-family: 'CountGuard Sans'; text-anchor: start; fill: #1b1f24" x="128.885975" y="349.801925" transform="rotate(-0 128.885975 349.801925)">With public strata</text>
    </g>
   </g>
  </g>

@@ -61,14 +61,18 @@ def evidence_table(scene, lang, *, comparison=False):
     parts.append('</tr></thead><tbody>')
     for label, *values in rows:
         parts.append(f'<tr><th scope="row">{escape(label)}</th>')
-        for value in values:
+        for column, value in enumerate(values):
             shown = escape(value)
             if comparison and scene["id"] == "s1":
                 exposed = int(value.split()[0])
                 ticks = ''.join('<i class="exposed"></i>' if i < exposed else '<i></i>' for i in range(5))
                 shown = f'<span class="tally" aria-hidden="true">{ticks}</span><b>{shown}</b>'
             elif comparison and scene["id"] == "s3":
-                tone = "released" if value.isdecimal() else "protected"
+                # Q1 suppresses a small count. Only Q2 (the total) can be blocked.
+                if value.isdecimal():
+                    tone = "released"
+                else:
+                    tone = "blocked" if column == len(values) - 1 else "suppressed"
                 shown = f'<span class="cell-{tone}">{shown}</span>'
             parts.append(f'<td>{shown}</td>')
         parts.append('</tr>')

@@ -4,7 +4,7 @@ from io import BytesIO
 from pathlib import Path
 import subprocess
 
-from web_style import INK, PAPER as CREAM, MINT, INK as CHARCOAL, RULE, RUST, NIGHT_RULE
+from web_style import INK, PAPER as CREAM, ICE, NAVY as CHARCOAL, RULE, RUST, NIGHT_RULE
 
 import fitz
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -72,7 +72,7 @@ def film_stills():
     heading = font("InterDisplay-SemiBold.otf", 31)
     for i, (source, box, stamp, title) in enumerate(shots):
         x = 34 + i * 463
-        draw.text((x, 20), stamp, font=mono, fill=MINT)
+        draw.text((x, 20), stamp, font=mono, fill=ICE)
         draw.line((x, 64, x + 445, 64), fill=NIGHT_RULE, width=2)
         crop = ImageOps.fit(source.crop(box), (445, 272), method=Image.Resampling.LANCZOS)
         canvas.paste(crop, (x, 79))

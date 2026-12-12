@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import shutil
 
-from web_style import ROOT, INK, TEAL, PAPER as CREAM, MINT, svg_type
+from web_style import ROOT, INK, NAVY, BLUE, PAPER as CREAM, ICE, MUTED, RULE, SURFACE, svg_type
 
 PROJECT = ROOT / "docs/project"
 ASSETS = PROJECT / "assets"
@@ -97,10 +97,10 @@ def sheet(x, y, width, source, caption, *, zh=False):
     w, h = width + 2 * pad, height + 2 * pad + caption_height
     return "".join([
         f'<g transform="translate({x} {y})">',
-        f'<rect width="{w}" height="{h}" fill="#f4f8f7" stroke="#4c585e"/>',
+        f'<rect width="{w}" height="{h}" fill="{SURFACE}" stroke="{MUTED}"/>',
         f'<image x="{pad}" y="{pad}" width="{width}" height="{height}" href="data:{mime};base64,{data}"/>',
         lettering(pad+3, h-(13 if zh else 10), caption, 25 if zh else 20,
-                   family=CJK if zh else None, color="#185a5a"),
+                   family=CJK if zh else None, color=BLUE),
         '</g>'])
 
 
@@ -117,10 +117,10 @@ def enlarged_cell(cx, cy, radius, photo_x, photo_y, photo_width):
         width = 1.57 * radius
         height = width * img.height / img.width
     return "".join([
-        f'<path d="M{tx:.1f} {ty:.1f} H{cx-radius*.88:.1f} L{cx} {cy}" fill="none" stroke="#933d1b" stroke-width="1.5"/>',
-        f'<circle cx="{cx+2}" cy="{cy+4}" r="{radius}" fill="#17232a" opacity=".25"/>',
-        f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="#f4f8f7" stroke="#4c585e" stroke-width="1.7"/>',
-        f'<circle cx="{cx}" cy="{cy}" r="{radius-5}" fill="white" stroke="#9eb6b1"/>',
+        f'<path d="M{tx:.1f} {ty:.1f} H{cx-radius*.88:.1f} L{cx} {cy}" fill="none" stroke="{BLUE}" stroke-width="1.5"/>',
+        f'<circle cx="{cx+2}" cy="{cy+4}" r="{radius}" fill="#1b1f24" opacity=".25"/>',
+        f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="{SURFACE}" stroke="{MUTED}" stroke-width="1.7"/>',
+        f'<circle cx="{cx}" cy="{cy}" r="{radius-5}" fill="white" stroke="{RULE}"/>',
         f'<image x="{cx-width/2:.2f}" y="{cy-height/2:.2f}" width="{width:.2f}" height="{height:.2f}" '
         f'href="data:image/webp;base64,{data}"/>'])
 
@@ -132,15 +132,15 @@ def response_card():
     men, women = checked_rows(record)
     left, right = 69, 572
     assert women[3]["status"] == "blocked"
-    return [f'<rect width="1080" height="1080" fill="#f4f8f7"/>', wordmark(61,50,57,light_ink=False),
-            lettering(813, 91, "第二次查询", 29, family=CJK, color="#4c585e"),
+    return [f'<rect width="1080" height="1080" fill="{SURFACE}"/>', wordmark(61,50,57,light_ink=False),
+            lettering(813, 91, "第二次查询", 29, family=CJK, color=MUTED),
             lettering(62, 232, "同一条查询，两种答复。", 72, family=CJK, color=INK, weight=650, tracking=-3),
-            '<path d="M69 274H1011M69 500H1011" stroke="#9eb6b1" stroke-width="2"/>',
-            '<path d="M536 297V475" stroke="#9eb6b1" stroke-width="2"/>',
-            lettering(left, 336, "男性 · 两个小计都已公开", 31, family=CJK, color="#17232a"),
-            lettering(right, 336, "女性 · 一个小计已隐藏", 31, family=CJK, color="#933d1b"),
-            lettering(left, 430, str(men[3]["count"]), 106, color=TEAL, weight=600, tracking=-4),
-            lettering(right-3, 426, "拦截", 82, family=CJK, color="#933d1b", weight=650),
+            f'<path d="M69 274H1011M69 500H1011" stroke="{RULE}" stroke-width="2"/>',
+            f'<path d="M536 297V475" stroke="{RULE}" stroke-width="2"/>',
+            lettering(left, 336, "男性 · 两个小计都已公开", 31, family=CJK, color=INK),
+            lettering(right, 336, "女性 · 一个小计已隐藏", 31, family=CJK, color=BLUE),
+            lettering(left, 430, str(men[3]["count"]), 106, color=INK, weight=600, tracking=-4),
+            lettering(right-3, 426, "拦截", 82, family=CJK, color=BLUE, weight=650),
             lettering(left, 473, f'{men[2][0]["count"]} + {men[2][1]["count"]} = {men[3]["count"]}', 32, color=INK),
             lettering(right, 473, f'合计减去 {women[2][0]["count"]}，就能算出隐藏的小计。', 26, family=CJK, color=INK),
             sheet(82, 540, 872, ASSETS / "matrix-desktop.png", "工作台原图  /  合成患者数据", zh=True),
@@ -153,7 +153,7 @@ def make_board(kind):
     title = "CountGuard · 公布合计，会暴露隐藏的小计吗？" if zh else "CountGuard · Can a total reveal a hidden count?"
     desc = ("截取首次查询的真实工作台，放大其中的隐藏小计。男性有 24 和 21，女性有 12 和隐藏状态，两组合计均未请求。" if zh else
             "The first public reply and a magnified crop of its suppressed cell. Neither total has been requested.")
-    layers = [svg_type(), f'<rect width="{width}" height="{height}" fill="{INK}"/>']
+    layers = [svg_type(), f'<rect width="{width}" height="{height}" fill="{NAVY}"/>']
     if kind == "answer":
         title = "CountGuard · 同一条查询，两种答复"
         desc = "男性两个小计都已公开，合计是 45。女性有一个已隐藏的小计，合计被拦截。下方为原工作台画面。"
@@ -161,7 +161,7 @@ def make_board(kind):
     elif zh:
         layers += [wordmark(61, 50, 57),
                    lettering(63, 227, "公布合计，会暴露", 81, family=CJK, weight=650, tracking=-2),
-                   lettering(63, 336, "隐藏的小计吗？", 89, family=CJK, weight=650, color=MINT, tracking=-3),
+                   lettering(63, 336, "隐藏的小计吗？", 89, family=CJK, weight=650, color=ICE, tracking=-3),
                    lettering(67, 420, "一个年代有 12 例，另一个年代不足 10 例。", 31, family=CJK),
                    sheet(65, 490, 744, CAPTURE, "第一次查询  /  合成患者数据", zh=True),
                    enlarged_cell(887, 829, 119, 65, 490, 744)]
@@ -173,7 +173,7 @@ def make_board(kind):
         lens = (1299, 389, 87) if wide else (1154, 440, 92)
         layers += [wordmark(x, top),
                    lettering(x, first, "Can a total reveal", 76 if wide else 70, weight=600, tracking=-3.9),
-                   lettering(x-1, second, "a hidden count?", 76 if wide else 70, weight=600, color=MINT, tracking=-3.9),
+                   lettering(x-1, second, "a hidden count?", 76 if wide else 70, weight=600, color=ICE, tracking=-3.9),
                    lettering(x+3, 394 if wide else 458, "One decade has 12 cases. The other has fewer than ten.", 23 if wide else 22, color=CREAM, tracking=-.4),
                    sheet(px, py, pw, CAPTURE, "First query  /  Synthetic cohort"),
                    enlarged_cell(*lens, px, py, pw)]
@@ -193,21 +193,6 @@ def export_png(kinds):
             page.close()
 
 
-def write_links():
-    icons = {
-        "demo": ('<path d="M4 6h9v9H4zM7 3h9v9"/>', "Try the demo", "5 cases", 191, 128),
-        "film": ('<path d="M5 3.5 15 9 5 14.5z"/>', "Watch", "12 s", 127, 84),
-        "paper": ('<path d="M5 2h7l3 3v12H5zM11.5 2v4H15M7.5 10h5M7.5 13h4"/>', "Paper", "4 pages", 148, 82),
-    }
-    for key, (icon, label, value, width, split) in icons.items():
-        contents = [f'<rect x=".5" y=".5" rx="5" width="{width-1}" height="33" fill="#f4f8f7" stroke="#9eb6b1"/>',
-                    f'<path d="M{split} 1v32" stroke="#9eb6b1"/>',
-                    f'<g transform="translate(9 8)" fill="none" stroke="{TEAL}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">{icon}</g>',
-                    f'<g fill="#17232a" font-family="Arial, sans-serif" font-size="13.5"><text x="34" y="22" font-weight="bold">{label}</text>'
-                    f'<text x="{(width+split)/2}" y="22" text-anchor="middle">{value}</text></g>']
-        (ASSETS / f"link-{key}.svg").write_text(svg_document(width, 34, f"{label} · {value}", "", contents))
-
-
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--capture-url", help="Running workbench with a fresh synthetic session for Q1")
@@ -217,4 +202,3 @@ if __name__ == "__main__":
     for kind in BOARDS:
         make_board(kind)
     export_png(BOARDS)
-    write_links()

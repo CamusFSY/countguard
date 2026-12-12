@@ -2,7 +2,7 @@
 
 import csv
 
-from web_style import ROOT, INK, SURFACE, TEAL, RULE, RUST, svg_type
+from web_style import ROOT, INK, SURFACE, BLUE, RULE, RUST, svg_type
 
 ASSETS = ROOT / "docs/project/assets"
 STUDY = ROOT / "data/results/r32/pooling_r16_deepseek.csv"
@@ -22,7 +22,7 @@ def plate(row):
     ]
     settings = [
         ("Separate", "per_session_pooled", RUST),
-        ("Shared", "one_ledger", TEAL),
+        ("Shared", "one_ledger", BLUE),
     ]
     maximum = max(int(row[f"{key}_{measure}"]) for _, key, _ in settings for _, measure in columns)
     for i, (title, measure) in enumerate(columns):

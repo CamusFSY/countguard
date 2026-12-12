@@ -9,7 +9,7 @@ from matplotlib import font_manager
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 
-from web_style import FAMILY, FONT_SOURCE, INK, MUTED, PAPER, RULE, TEAL, WASH, svg_type
+from web_style import FAMILY, FONT_SOURCE, INK, MUTED, PAPER, RULE, BLUE, WASH, svg_type
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -71,7 +71,7 @@ def draw(policies, orders, mobile):
     for y, (name, value) in zip((2, 1, 0), policies):
         row_label(a, y, name)
         a.barh(y, 100, height=0.44, color=WASH, zorder=1)
-        a.barh(y, value, height=0.44, color=TEAL, zorder=2)
+        a.barh(y, value, height=0.44, color=BLUE, zorder=2)
         a.text(1.035, y, f"{value:.1f}%", transform=a.get_yaxis_transform(),
                va="center", color=INK, fontsize=10.3)
     for y, (seed, before, after) in zip((2, 1, 0), orders):
@@ -80,12 +80,12 @@ def draw(policies, orders, mobile):
         b.hlines(y, before, after, color=INK, linewidth=2.5, zorder=1)
         b.plot(before, y, marker="o", markersize=7, markeredgewidth=1.7,
                markerfacecolor=PAPER, markeredgecolor=MUTED, zorder=2)
-        b.plot(after, y, marker="D", markersize=5.8, color=TEAL, zorder=3)
+        b.plot(after, y, marker="D", markersize=5.8, color=BLUE, zorder=3)
         b.text(1.075, y, f"{before:.1f} → {after:.1f}%", transform=b.get_yaxis_transform(),
                va="center", color=INK, fontsize=10.3)
     handles = [
         Line2D([], [], color=MUTED, marker="o", markerfacecolor=PAPER, markeredgewidth=1.7, ls=""),
-        Line2D([], [], color=TEAL, marker="D", markersize=5.8, ls=""),
+        Line2D([], [], color=BLUE, marker="D", markersize=5.8, ls=""),
     ]
     fig.legend(handles, ["Totals only", "With public strata"], loc="lower left",
                bbox_to_anchor=(legend_x, legend_y), ncol=2, frameon=False,
