@@ -57,3 +57,9 @@
 @media(prefers-color-scheme:dark){
   body:not(.pub-page) .pub-nav{--pub-ink:#eff5f2;--pub-rule:#637e79}
 }
+
+.study .ledger-plate { padding: 0; border: 0; background: transparent; }
+.ledger-plate img { width: 100%; height: auto; display: block; }
+@media(prefers-color-scheme: light) {
+  .tour-main .case-intro h2 { color:#0d3231; }
+}

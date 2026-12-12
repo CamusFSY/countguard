@@ -9,7 +9,15 @@
   <nav class="links" aria-label="Project"><a href="index.html">Overview</a><a href="tour.html#s3">Try five cases</a><a href="watch.html">Research film</a><a href="evidence.html" aria-current="page">Evidence</a></nav></header>
 <main>
 <div class="intro"><h1>Behind the results</h1><p>What could the agent infer? How often could an analyst still get an exact answer? The paper measures these questions on different workloads.</p></div>
-<nav class="study-index" aria-label="Choose a result"><a href="#release-history">Disclosure &amp; utility</a><a href="#accuracy">Agent accuracy</a><a href="#cost">Query cost</a><a href="../../paper/icde/main.pdf">Read the paper <span aria-hidden="true">↗</span></a></nav>
+<nav class="study-index" aria-label="Choose a result"><a href="#ledger-replay">Shared histories</a><a href="#release-history">Disclosure &amp; utility</a><a href="#accuracy">Agent accuracy</a><a href="#cost">Query cost</a><a href="../../paper/icde/main.pdf">Read the paper <span aria-hidden="true">↗</span></a></nav>
+<section class="study" id="ledger-replay">
+  <header>
+    <div><p class="folio">Fixed-query replay · page 4</p><h2>Can one session undo another’s protection?</h2></div>
+    <p class="result-copy">Pooling releases from 146 separate histories recovered <strong>229</strong> withheld counts. On one ledger, replaying the same 2,135 queries gave one inference, which differed from the true value. Exact releases fell from <strong>508 to 227</strong>.</p>
+  </header>
+  <figure class="ledger-plate"><img src="assets/ledger-comparison.svg" width="1440" height="295" alt="Separate histories and a shared ledger yielded 229 and 0 exact matches, with 508 and 227 counts released exactly."></figure>
+  <p class="sources"><a href="index.html#shared">Switch histories</a><a href="../../data/results/r32/pooling_r16_deepseek.csv" download>Replay · CSV</a><a href="../../paper/icde/main.pdf#page=4">Paper · p. 4</a></p>
+</section>
 <section class="study" id="release-history"><header><div><p class="folio">Figure 3B &amp; Table I · page 3</p><h2>What stayed hidden? What stayed useful?</h2></div><p class="result-copy">Under primary rules, at least one withheld count was derivable in <strong>108 of 140</strong> fresh agent sessions. CG-standard and CG-strict each had <strong>0 of 140</strong>. Separately, 50 routine sessions shared one ledger. CG-strict returned <strong>69.5% of 5,487</strong> publishable cells exactly.</p></header>
 <figure><picture><source media="(max-width:640px)" srcset="../readme/policy-results-mobile.png"><img src="../readme/policy-results.png" width="1700" height="510" alt="Fresh sessions with a derivable count: 108, 0 and 0 of 140 under primary, standard and strict. Routine exact-return shares: 100%, 70.9% and 69.5%."></picture></figure>
 <p class="sources"><a href="../../data/results/r16_deepseek_agent_summary.csv" download>Agent sessions · CSV</a><a href="../../paper/icde/selected/table1-data.csv" download>Table I · CSV</a><a href="https://github.com/CamusFSY/countguard/blob/main/examples/results.ipynb">Recompute both measures · GitHub</a></p></section>
