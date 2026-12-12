@@ -27,6 +27,8 @@ In the agent summaries, `uc` denotes ulcerative colitis, `n` counts sessions, an
 
 ## Read the ledger replay
 
+[![In the fixed replay, recoveries fell from 229 to zero and exact releases from 508 to 227.](../../docs/project/assets/ledger-comparison.svg)](r32/pooling_r16_deepseek.csv)
+
 The [replay CSV](r32/pooling_r16_deepseek.csv) has one row for 2,135 queries from 146 sessions. The `per_session_pooled_` columns combine answers already released in separate sessions. The `one_ledger_` columns replay those same queries in order against one shared, seeded ledger. Both use CG-strict.
 
 | Suffix | What it counts | Separate | Shared |

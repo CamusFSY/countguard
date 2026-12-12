@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="148" height="34" viewBox="0 0 148 34" role="img" aria-labelledby="title desc">
 <title id="title">Paper · 4 pages</title><desc id="desc"></desc>
-<rect x=".5" y=".5" rx="5" width="147" height="33" fill="#f1f6f2" stroke="#9eb6b1"/>
-<path d="M82 1v32" stroke="#c5d3ce"/>
+<rect x=".5" y=".5" rx="5" width="147" height="33" fill="#f4f8f7" stroke="#9eb6b1"/>
+<path d="M82 1v32" stroke="#9eb6b1"/>
 <g transform="translate(9 8)" fill="none" stroke="#185a5a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h7l3 3v12H5zM11.5 2v4H15M7.5 10h5M7.5 13h4"/></g>
-<g fill="#17383a" font-family="Arial, sans-serif" font-size="13.5"><text x="34" y="22" font-weight="bold">Paper</text><text x="115.0" y="22" text-anchor="middle">4 pages</text></g>
+<g fill="#17232a" font-family="Arial, sans-serif" font-size="13.5"><text x="34" y="22" font-weight="bold">Paper</text><text x="115.0" y="22" text-anchor="middle">4 pages</text></g>
 </svg>

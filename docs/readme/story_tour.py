@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import shutil
 from threading import Thread
+from case_index import case_links
 from decision_room import INTERFACE, READING_ORDER, challenge, clue_image, evidence_table, native_choices
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,14 +23,14 @@ LANGS = {
         "screen": "See the source screen", "source_film": "Original research console", "source_workbench": "Current workbench",
         "role_film": "This role in the research film",
         "time": "Research film", "offline": "Download the step-by-step player", "paper": "Demo section, pp. 2–3",
-        "timestamps": "Film chapters", "instructions": "To open the offline player, extract the ZIP and open tour.html. Each example also works on GitHub below.",
+        "timestamps": "Film chapters", "instructions": "To open the offline player, extract the ZIP and open tour.html. You can also try each example here on GitHub.",
         "local": "Run the current workbench", "overview": "Overview", "cases": "Try five cases", "film": "Research film", "records": "Evidence",
     },
     "zh": {
         "tag": "zh-CN", "page": "tour.zh-CN.html", "guide": "scenarios.zh-CN.md", "other": "English",
         "title": "CountGuard · 五个隐私判断", "project": "项目首页",
-        "intro": "这里用的都是合成患者数据。演示会隐藏不足 10 人的精确患病人数，还会检查新回答能否泄露先前隐藏的信息。",
-        "guide_intro": "每道题都可以先作答，再看记录里发生了什么。五个场景都能在研究录像中看到。S3 和 S5 还可以在本地工作台亲手操作。",
+        "intro": "这五个例子都用合成数据。患病人数不足 10 人时，系统会隐藏具体人数，还会检查后续答复能否让人反推出这个数字。",
+        "guide_intro": "先选一个答案，再和演示结果对照。研究录像收录了全部五个场景，其中 S3 和 S5 也可以在本地工作台操作。",
         "menu": "选择场景", "back": "上一步", "all": "一次看完三步", "next": "下一步",
         "screen": "对照真实界面", "source_film": "原始研究控制台", "source_workbench": "当前工作台",
         "role_film": "研究录像中这个角色的出场时间",
@@ -95,6 +96,7 @@ def make_player(scenes, lang, other):
 <html lang="{words["tag"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(words["intro"], quote=True)}">
 <title>{ui["title"]}</title><link rel="icon" href="assets/countguard-mark.svg">
+<link rel="stylesheet" href="../../demo/web/static/palette.css">
 <link rel="stylesheet" href="assets/scenario-reader.css"><link rel="stylesheet" href="assets/decision-room.css">
 <link rel="stylesheet" href="assets/publication.css">
 <script defer src="assets/scenario-reader.js"></script></head><body><main class="tour-main">
@@ -127,6 +129,7 @@ def make_guide(scenes, lang, other):
              f'[{words["timestamps"]}](../../paper/video/README.md)', f'[{words["offline"]}](countguard-site.zip?raw=1)']
     parts = ["# " + words["title"], " · ".join(links), words["intro"] + " " + words["guide_intro"],
              " · ".join(f'[{s["id"].upper()} {s[lang]["short"]}](#{slug(s)})' for s in scenes)]
+    parts.insert(3, case_links(scenes, lang))
     for i, s in enumerate(scenes):
         data = s[lang]
         steps = "\n".join(f'{i}. **{label}**　{detail}' if lang == "zh" else f'{i}. **{label}.** {detail}'
@@ -147,9 +150,10 @@ def make_guide(scenes, lang, other):
 
 
 def make_home_section(scenes):
-    lines = ["## Walk through all five demos",
-             "Start with the analyst’s total (S3), then check the same request in the audit log (S5). The remaining cases compare rules and examine what an AI agent or a visitor can infer. "
+    lines = ["## Five cases from the paper",
+             "The numbers follow the paper. Start with the workbench request (S3) and its audit log (S5), then try the three cases from the research film. "
              "[English casebook](docs/project/scenarios.md) · [中文版](docs/project/scenarios.zh-CN.md)"]
+    lines.append(case_links(scenes, "en", "docs/project/"))
     for s in scenes:
         data = s["decision"]["en"]
         if s["id"] == "s3":
@@ -176,7 +180,7 @@ def export_figures(scenes):
 
     dest = PROJECT / "assets/walkthroughs"
     dest.mkdir(exist_ok=True)
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=PROJECT)) as server:
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=ROOT)) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as pw, pw.chromium.launch(executable_path=shutil.which("chromium")) as browser:
@@ -185,7 +189,7 @@ def export_figures(scenes):
                         page = browser.new_page(viewport={"width": width, "height": 850}, device_scale_factor=2,
                                                 color_scheme="light", reduced_motion="reduce")
                         page.route("**/scenario-reader.js", lambda route: route.fulfill(content_type="text/javascript", body=""))
-                        page.goto(f'http://127.0.0.1:{server.server_port}/{words["page"]}')
+                        page.goto(f'http://127.0.0.1:{server.server_port}/docs/project/{words["page"]}')
                         page.add_style_tag(content="main{max-width:none;padding:0} .scene{margin:0}")
                         page.evaluate("document.documentElement.classList.add('plate')")
                         page.locator(".explanation").evaluate_all("items => items.forEach(item => item.open = true)")

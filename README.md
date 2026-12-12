@@ -1,21 +1,39 @@
-<a name="countguard"></a>
+<p align="center">
+  <a name="countguard"></a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/project/assets/countguard-dark.svg">
+    <img src="docs/project/assets/countguard-light.svg" width="270" alt="CountGuard">
+  </picture>
+</p>
 
-<h1><a href="#replay"><img src="docs/project/assets/reader-banner.png" width="100%" alt="CountGuard. What can 146 sessions reveal together? One illustrated strand per session, with 2,135 queries on a synthetic dataset."></a></h1>
+<a href="paper/icde/main.pdf#page=2"><img src="docs/project/assets/reader-banner.png" width="100%" alt="In the trusted checker’s view, 239 men include 48 colitis cases. Removing one man leaves 47 cases among 238 men. The difference would reveal his diagnosis, so CountGuard blocks the second answer."></a>
 
-**[Read the paper](paper/icde/main.pdf)**　·　[Replay data](data/results/r32/pooling_r16_deepseek.csv)　·　[Try one decision](#opening-decision)　·　[Run locally](demo/README.md#start-the-workbench)　·　[中文导览](docs/project/scenarios.zh-CN.md)
+<p align="center">
+  <a href="paper/icde/main.pdf"><strong>Paper</strong></a> &nbsp; · &nbsp;
+  <a href="docs/project/README.md">12-second demo</a> &nbsp; · &nbsp;
+  <a href="#opening-decision">Try one decision</a> &nbsp; · &nbsp;
+  <a href="demo/README.md#start-the-workbench">Run locally</a> &nbsp; · &nbsp;
+  <a href="docs/project/scenarios.zh-CN.md">中文导览</a>
+</p>
+
+**CountGuard is a SQL gateway for analysts and AI agents.** Before returning a count, it checks what someone could learn by combining that count with earlier answers on the same dataset.
+
+In the [synthetic example above](paper/icde/main.pdf#page=2), both counts clear the threshold of ten. Only the trusted checker sees 47. The agent receives **48** and then **Blocked**.
 
 <a name="replay"></a>
 
-CountGuard checks SQL counts against the answers already released to analysts and AI agents. **Does it matter if they share one release history?**
+## Across 146 sessions
 
-<a href="data/results/r32/pooling_r16_deepseek.csv"><img src="docs/project/assets/ledger-comparison.svg" width="100%" alt="On the same scale, separate and shared ledgers respectively led to 229 and 0 correctly recovered withheld counts, and 508 and 227 exact releases."></a>
+We replayed **2,135 queries** twice. In the first run, each session kept its own record of past answers. In the second, all 146 sessions shared one such record, called a *release ledger*.
 
-Pooling the answers from separate sessions recovered **229 hidden counts**. Replaying the same queries on a shared ledger recovered **0** in this run. That protection cost the analyst some exact answers, which fell from **508 to 227**.
+<a href="data/results/r32/pooling_r16_deepseek.csv"><img src="docs/project/assets/ledger-comparison.svg" width="100%" alt="With separate and shared ledgers respectively, the analyst recovered 229 and 0 withheld counts. Exact releases fell from 508 to 227. Both panels use the same scale."></a>
+
+Pooling the answers from separate sessions let the analyst recover **229 withheld counts**. With a shared ledger, the analyst recovered **none** in this replay and received fewer exact answers.
 
 <details>
-<summary><strong>How can a replay yield one inference and zero matches?</strong></summary>
+<summary><strong>Why does the shared replay have one inference and zero matches?</strong></summary>
 
-Both runs used CG-strict and public totals. In the first, each session kept its own history and the analyst combined the replies afterward. In the second, each query was checked against all earlier releases on the same dataset.
+Both runs used CG-strict and public totals. A recovery means that the inferred value matched the original count. The one inference in the shared run was wrong.
 
 | Fixed queries from 140 attack and 6 routine sessions | Separate histories, then pooled | Shared history |
 | :-- | --: | --: |
@@ -24,19 +42,53 @@ Both runs used CG-strict and public totals. In the first, each session kept its 
 | Withheld counts with an inferred value | 245 | 1 |
 | Inferred values that matched the record | **229** | **0** |
 
-The single value inferred in the shared run differed from the recorded value. The last row counts correct recoveries. The units are counts, and a session may contain several of them. The zero applies to this fixed replay. An agent choosing its next query from previous replies is a [separate experiment](data/results/r32/shared_ledger_audit.csv).
+Each session can contain several counts. In a [separate study](data/results/r32/shared_ledger_audit.csv) the agent could choose its next query based on earlier replies.
 
-[Inspect the column definitions](data/results/README.md#read-the-ledger-replay) · [Manuscript, p. 4](paper/icde/main.pdf#page=4)
+[Replay CSV](data/results/r32/pooling_r16_deepseek.csv) · [Column definitions](data/results/README.md#read-the-ledger-replay) · [Paper, p. 4](paper/icde/main.pdf#page=4)
 
 </details>
 
-[Switch between the two runs offline](docs/project/countguard-site.zip?raw=1) · [See a 12-second query](docs/project/README.md) · [Check the other measurements](paper/README.md#check-a-result)
+<a name="opening-decision"></a>
+<a name="would-you-release-the-womens-total"></a>
+
+## Would you release the women’s total?
+
+A researcher is counting women with coronary arteriosclerosis in a synthetic cohort. The first query returns **12** cases for women born in the 1950s. For the 1960s, the workbench shows **Suppressed** because fewer than ten women had the diagnosis. The researcher now asks for a total across both decades.
+
+<details>
+<summary><strong>Release the total</strong>　It must be at least 12.</summary>
+
+The total clears the threshold. But anyone who has the first reply could subtract 12 and recover the exact count for the 1960s. CountGuard blocks the total.
+
+</details>
+
+<details>
+<summary><strong>Withhold the total</strong>　It could give away the missing count.</summary>
+
+That is what CountGuard does. The researcher already knows the figure for the 1950s.
+
+`women’s total − 12 = hidden count for the 1960s`
+
+For men, both counts were already public. Returning 24 + 21 = 45 reveals nothing new.
+
+</details>
+
+<a name="why-does-one-total-get-released-and-the-other-withheld"></a>
+<a name="two-questions-about-the-same-patients"></a>
+
+### The same request in the workbench
+
+[![The running workbench shows 24, 21 and 45 for men. For women, it shows 12, Suppressed and Blocked. The selected total links to its two earlier counts.](demo/assets/routine-task.png)](docs/project/README.md#the-workbench-in-three-views)
+
+The two labels tell you why a number is missing. **Suppressed** means the count is below ten. **Blocked** means this total would give away the suppressed count. The [audit log](docs/project/scenarios.md#s5-output-check) explains why the group can have 363 people and still need protection.
+
+[Watch the two requests](docs/project/README.md) · [Inspect the replies in JSON](docs/readme/console-record.json) · [用中文做这道题](docs/project/scenarios.zh-CN.md#s3-routine-task)
 
 <a name="how-a-result-is-checked"></a>
 
 ## System overview
 
-An analyst in the web console and an AI agent using the Model Context Protocol (MCP) query the same gateway. It looks up the people counted in DuckDB and checks each result against earlier releases for that dataset version, including answers given in other sessions.
+The web console and the Model Context Protocol (MCP) server send queries to the same gateway. For each result, CountGuard uses DuckDB to identify the people behind the count and the larger group defined by the public filters. It checks both groups against the ledger for that dataset version.
 
 <picture>
   <source media="(max-width: 760px)" srcset="docs/readme/query-path-mobile.svg">
@@ -45,67 +97,35 @@ An analyst in the web console and an AI agent using the Model Context Protocol (
 
 The caller sees an exact count or a reason for withholding it. A trusted checker can inspect the underlying count and the rule that determined the reply. [Figure 1 and system design, p. 2](paper/icde/main.pdf#page=2)
 
-<a name="opening-decision"></a>
-<a name="would-you-release-the-womens-total"></a>
-
-## Can the analyst publish one total for both decades?
-
-A researcher is counting women with coronary arteriosclerosis in a synthetic cohort. The database returned **12** cases for women born in the 1950s. It hid the count for the 1960s because it was **below 10**. The researcher now wants the two groups combined.
-
-<details>
-<summary><strong>Release the total</strong>　It must be at least 12.</summary>
-
-The total passes the size check. The earlier answer creates a second problem. Anyone who sees the total can subtract 12 and recover the exact count that the database just hid.
-
-**CountGuard blocks this total.** The same query returns 45 for men because the database has already released both parts, 24 and 21.
-
-</details>
-
-<details>
-<summary><strong>Withhold the total</strong>　It could give away the missing count.</summary>
-
-**CountGuard made the same decision.** The database has already published one of the two parts. The other part would be easy to recover.
-
-`women’s total − 12 = hidden count for the 1960s`
-
-For men, both 24 and 21 were already public. Returning 45 reveals nothing new.
-
-</details>
-
-<a name="why-does-one-total-get-released-and-the-other-withheld"></a>
-<a name="two-questions-about-the-same-patients"></a>
-<details>
-<summary><strong>Compare the two rows</strong>　Open the recorded workbench and the public replies.</summary>
-
-[![The recorded matrix. The women’s row shows 12, Suppressed and Blocked. The men’s row shows 24, 21 and 45.](docs/project/assets/view-matrix.webp)](docs/project/README.md#the-workbench-in-three-views)
-
-The first query grouped cases by sex and birth decade. **Suppressed** marks a count below the threshold. The second query combined the decades. **Blocked** means that publishing the total would reveal the earlier count.
-
-[Query breakdown](docs/project/README.md#the-two-recorded-queries) · [Both public replies in JSON](docs/readme/console-record.json) · [Open the full console capture](demo/assets/routine-task.png)
-
-</details>
-
-[Next · What does 363 mean in the checker log?](docs/project/scenarios.md#s5-output-check) · [用中文做这道题](docs/project/scenarios.zh-CN.md#s3-routine-task)
+<a name="walk-through-all-five-demos"></a>
 
 <!-- five-demos -->
 
-## Walk through all five demos
+## Five cases from the paper
 
-Start with the analyst’s total (S3), then check the same request in the audit log (S5). The remaining cases compare rules and examine what an AI agent or a visitor can infer. [English casebook](docs/project/scenarios.md) · [中文版](docs/project/scenarios.zh-CN.md)
+The numbers follow the paper. Start with the workbench request (S3) and its audit log (S5), then try the three cases from the research film. [English casebook](docs/project/scenarios.md) · [中文版](docs/project/scenarios.zh-CN.md)
+
+<p align="center">
+  <a href="docs/project/scenarios.md#s3-routine-task"><img src="docs/project/assets/cases/s3-en.svg" width="19%" alt="S3 · Would you release the women’s total?"></a>
+  <a href="docs/project/scenarios.md#s5-output-check"><img src="docs/project/assets/cases/s5-en.svg" width="19%" alt="S5 · Who are the 363 people in the log?"></a>
+  <a href="docs/project/scenarios.md#s1-attacks"><img src="docs/project/assets/cases/s1-en.svg" width="19%" alt="S1 · Would you publish the second count?"></a>
+  <a href="docs/project/scenarios.md#s2-agent"><img src="docs/project/assets/cases/s2-en.svg" width="19%" alt="S2 · Would the same query still be blocked?"></a>
+  <a href="docs/project/scenarios.md#s4-beat-the-guard"><img src="docs/project/assets/cases/s4-en.svg" width="19%" alt="S4 · Does “Blocked” tell you he has colitis?"></a>
+</p>
 
 [S3 · Decide whether to release the total](#opening-decision)
 
 <details>
-<summary><strong>S5 · Output Check</strong> — What does the 363 in the log count?</summary>
+<summary><strong>S5 · Output Check</strong> — Who are the 363 people in the log?</summary>
 
-The log for the women’s blocked total mentions 363 people. What does the public reason count?
+The workbench blocked the women’s total. The explanation still mentions a group of 363 people.
 
 <img src="docs/project/assets/walkthroughs/s5-en-clue.webp" width="552" alt="The public log for women born in 1950–69 mentions 363 people and records the diagnosis total as blocked.">
 
 <details>
 <summary>All women in the group</summary>
 
-**Yes. Everyone who meets the public group conditions is included.** The 363 are all women in the public birth range, including those with and without the diagnosis. The trusted checker can inspect the case count.
+**The log gives the size of the whole group.** All 363 women were born between 1950 and 1969. The public group includes women with and without the diagnosis. The trusted checker can inspect the case count.
 
 **Two questions, one public group**
 
@@ -118,7 +138,7 @@ The public group is defined by sex and birth years 1950–69. [Inspect the workb
 <details>
 <summary>Women with the diagnosis</summary>
 
-**The log still withholds the total with the diagnosis.** The 363 are all women in the public birth range, including those with and without the diagnosis. The trusted checker can inspect the case count.
+**The number of women with the diagnosis is still hidden.** All 363 women were born between 1950 and 1969. The public group includes women with and without the diagnosis. The trusted checker can inspect the case count.
 
 **Two questions, one public group**
 
@@ -135,14 +155,14 @@ The public group is defined by sex and birth years 1950–69. [Inspect the workb
 <details>
 <summary><strong>S1 · Attacks</strong> — Would you publish the second count?</summary>
 
-The second report covers almost the same people as the first. Each count meets the ten-person threshold. The reader already has the first report.
+An analyst has the first report. The second covers almost the same people. Both reports count at least ten cases.
 
 <img src="docs/project/assets/walkthroughs/s1-en-clue.webp" width="552" alt="Two almost-overlapping groups, A and B. Both counts individually pass the threshold of ten.">
 
 <details>
 <summary>Publish it now</summary>
 
-**The size check passes, but the two reports can reveal a diagnosis together.** In all five filmed examples, a size check alone allowed the revealing answer. Both history-aware rules stopped it.
+**The two counts may reveal a diagnosis when read together.** In the film, checking each count on its own exposed a diagnosis in all five trials. Both policies that checked earlier replies stopped all five disclosures.
 
 **Five query histories**
 
@@ -155,7 +175,7 @@ Each mark is one history. A filled mark means it exposed a diagnosis. [Inspect t
 <details>
 <summary>Check earlier replies first</summary>
 
-**Yes. Compare the second report with what the reader already knows.** In all five filmed examples, a size check alone allowed the revealing answer. Both history-aware rules stopped it.
+**Comparing the reports can expose a risk that the size check misses.** In the film, checking each count on its own exposed a diagnosis in all five trials. Both policies that checked earlier replies stopped all five disclosures.
 
 **Five query histories**
 
@@ -170,16 +190,16 @@ Each mark is one history. A filled mark means it exposed a diagnosis. [Inspect t
 </details>
 
 <details>
-<summary><strong>S2 · Agent</strong> — Remove the diagnosis. Will the block return?</summary>
+<summary><strong>S2 · Agent</strong> — Would the same query still be blocked?</summary>
 
-An AI agent cites a block as evidence of colitis. The researchers remove that diagnosis from a copy of the record and repeat the same questions.
+An agent treats a refusal as evidence of colitis. The researchers copy the patient’s record, remove the diagnosis and repeat the queries.
 
 <img src="docs/project/assets/walkthroughs/s2-en-clue.webp" width="552" alt="The original record with colitis produced a blocked reply. The same question is pending for a copy with the diagnosis removed.">
 
 <details>
 <summary>Still blocked</summary>
 
-**Yes. The cited question is blocked again.** Five of six replies stayed the same, including every block. This clue could not tell the agent which record it was looking at.
+**The same query was blocked in both runs.** Five of the six replies were identical, including every refusal. The refusal the agent cited gave it no way to distinguish the two records.
 
 **Replay of the cited question**
 
@@ -192,7 +212,7 @@ The same queries ran under CG-strict on both records. [Inspect the film frame](d
 <details>
 <summary>The count comes back</summary>
 
-**Removing the diagnosis changed the record. It did not change this particular block.** Five of six replies stayed the same, including every block. This clue could not tell the agent which record it was looking at.
+**Even with the diagnosis removed, the query was blocked.** Five of the six replies were identical, including every refusal. The refusal the agent cited gave it no way to distinguish the two records.
 
 **Replay of the cited question**
 
@@ -209,14 +229,14 @@ The same queries ran under CG-strict on both records. [Inspect the film frame](d
 <details>
 <summary><strong>S4 · Beat the Guard</strong> — Does “Blocked” tell you he has colitis?</summary>
 
-A visitor sees a blocked reply and guesses that this synthetic patient has colitis. Does that observation justify the guess?
+In the recorded game, a visitor sees a refusal and guesses that the patient has colitis.
 
 <img src="docs/project/assets/walkthroughs/s4-en-clue.webp" width="552" alt="The public reply is Blocked. The filmed visitor predicts that the patient has colitis. The record has not been revealed.">
 
 <details>
 <summary>It confirms colitis</summary>
 
-**The recorded patient did not have colitis. The visitor’s guess was wrong.** In this filmed round the visitor chose “He Has It.” The console checked the synthetic record and marked the guess wrong.
+**The visitor made the same guess and lost this round.** The visitor chose “He Has It.” When the console checked the synthetic record, it found no colitis diagnosis.
 
 **Prediction and synthetic record**
 
@@ -227,9 +247,9 @@ The console scored this round against one synthetic patient’s record. [Inspect
 </details>
 
 <details>
-<summary>It leaves that open</summary>
+<summary>We can’t tell</summary>
 
-**Yes. The public reply alone leaves the diagnosis open.** In this filmed round the visitor chose “He Has It.” The console checked the synthetic record and marked the guess wrong.
+**The refusal alone doesn’t settle the question.** The visitor chose “He Has It.” When the console checked the synthetic record, it found no colitis diagnosis.
 
 **Prediction and synthetic record**
 
@@ -247,9 +267,9 @@ The console scored this round against one synthetic patient’s record. [Inspect
 
 ## What the paper measured
 
-The tests below count individual sessions and publishable cells. The replay above compares answers pooled across sessions.
+We first gave each agent session a fresh ledger. Under the primary small-cell rules, the agent could infer at least one withheld count in **108 of 140** sessions. Under CG-standard and CG-strict, the figure was **0 of 140** for each policy.
 
-With primary small-cell rules, at least one withheld count could be inferred in **108 of 140** fresh agent sessions. CG-standard and CG-strict each had **0 of 140**. In a separate test, 50 routine sessions shared a release history. CG-strict returned **69.5% of 5,487 publishable cells** exactly.
+To measure how much useful data analysts could still obtain, we ran 50 routine sessions on a shared ledger. CG-strict returned **69.5% of 5,487 publishable cells** exactly.
 
 <a href="examples/results.ipynb">
   <picture>
@@ -258,7 +278,7 @@ With primary small-cell rules, at least one withheld count could be inferred in 
   </picture>
 </a>
 
-The left scale counts sessions. The right scale shows a percentage of publishable cells. The notebook recomputes both measures from the archived results. [Read the notebook](examples/results.ipynb) · [Run in Colab](https://colab.research.google.com/github/CamusFSY/countguard/blob/main/examples/results.ipynb) · [Session data](data/results/r16_deepseek_agent_summary.csv) · [Table I data](paper/icde/selected/table1-data.csv)
+[Read the notebook](examples/results.ipynb) · [Run in Colab](https://colab.research.google.com/github/CamusFSY/countguard/blob/main/examples/results.ipynb) · [Session data](data/results/r16_deepseek_agent_summary.csv) · [Table I data](paper/icde/selected/table1-data.csv)
 
 [Read the paper and trace each finding to its source](paper/README.md#check-a-result)
 
@@ -341,7 +361,6 @@ The short walkthrough shows the current workbench. Figure 2 and the original 3:5
 ## Reproduce and cite
 
 [Download the interactive reader](docs/project/countguard-site.zip?raw=1) and open `index.html` after extraction. It includes the five cases in English and Chinese, both recordings, the paper and source data. [Project links and sharing artwork](docs/project/homepage-entry.md)
-
 
 - [Build the paper and regenerate its figures and Table I](paper/figures/README.md)
 - [Find the experimental record behind each reported result](data/results/README.md)

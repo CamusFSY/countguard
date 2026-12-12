@@ -1,6 +1,20 @@
 (() => {
   const feature = document.querySelector(".feature");
-  const control = document.querySelector(".ledger-choice");
+  const control = document.getElementById("history-controls");
+  const roles = document.getElementById("role-controls");
+
+  function showRole() {
+    const agentView = document.getElementById("role-agent").checked;
+    for (const part of ["plot", "caption"]) {
+      document.getElementById("checker-" + part).hidden = agentView;
+      document.getElementById("agent-" + part).hidden = !agentView;
+    }
+  }
+  roles.addEventListener("change", showRole);
+  window.addEventListener("pageshow", showRole);
+  showRole();
+  roles.hidden = false;
+
   const modeText = document.getElementById("comparison-context");
   const messages = {
     separate: modeText.textContent,

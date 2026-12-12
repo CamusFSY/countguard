@@ -1,7 +1,7 @@
 /* Generated from the recorded workbench by docs/readme/render.py. */
-.poster { aspect-ratio: 1612 / 730; }
-.poster .cell-link.men { left:65.8809%; top:44.1096%; width:30.8933%; height:20.5479%; }
-.poster .cell-link.women { left:65.8809%; top:64.6575%; width:30.8933%; height:20.5479%; }
+.poster { aspect-ratio: 1612 / 733; }
+.poster .cell-link.men { left:65.8809%; top:44.0655%; width:30.8933%; height:20.3274%; }
+.poster .cell-link.women { left:65.8809%; top:64.3929%; width:30.8933%; height:20.4638%; }
 @media (max-width:600px) {
   .poster { aspect-ratio: 716 / 580; }
   .poster .cell-link.men { left:67.8771%; top:46.0345%; width:29.1899%; height:21.0345%; }

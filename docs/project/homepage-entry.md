@@ -6,7 +6,7 @@
 
 **[CountGuard — disclosure control for aggregate SQL](https://github.com/CamusFSY/countguard)**
 
-Can answers from different sessions expose a count a database hid? CountGuard checks a new SQL count against earlier releases. Compare 2,135 queries across 146 sessions using separate histories and one shared ledger.
+An agent asks how many men have colitis, then asks again with one man left out. The difference could reveal his diagnosis. CountGuard checks each SQL count against earlier answers, even across sessions.
 
 [Would you release this total? Try the case](https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.md#s3-routine-task) · [12-second demo](https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md) · [Paper](https://github.com/CamusFSY/countguard/blob/main/paper/icde/main.pdf) · [Code](https://github.com/CamusFSY/countguard)
 
@@ -14,7 +14,7 @@ Can answers from different sessions expose a count a database hid? CountGuard ch
 
 **[CountGuard · 聚合 SQL 查询的披露控制](https://github.com/CamusFSY/countguard)**
 
-分开看都没有暴露小计的查询，放在一起还能保密吗？CountGuard 在返回精确计数前，会对照同一数据集已发布的结果。用 146 次会话中的同一组 2,135 条查询，比较独立记录与共享账本。
+一组人中有 48 例结肠炎。排除一人再查，如果答案变成 47，就能推断出他的诊断。CountGuard 在返回 SQL 计数前会核对同一数据集上已经公开的答复，哪怕两次查询来自不同会话。
 
 [女性患病合计，能公开吗？点开做这道题](https://github.com/CamusFSY/countguard/blob/main/docs/project/scenarios.zh-CN.md#s3-routine-task) · [12 秒实机演示](https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md) · [论文](https://github.com/CamusFSY/countguard/blob/main/paper/icde/main.pdf) · [代码](https://github.com/CamusFSY/countguard)
 
@@ -35,7 +35,7 @@ Extract [the offline edition](countguard-site.zip?raw=1) into one directory and 
 
 | Link from a personal site to… | What the visitor can do |
 | --- | --- |
-| `index.html` | Compare the same 2,135 queries under two ledger settings. |
+| `index.html` | Switch between the trusted checker and the agent in the paper’s opening example, then compare two replays of 2,135 queries. |
 | `index.html#separate` or `index.html#shared` | Start with one setting. `index.html#replay` shows both columns and the CSV. |
 | `tour.html#s3` or `tour.zh-CN.html#s3` | Play the same five cases in English or Chinese. |
 | `watch.html#s3` or `watch.html#s5` | Begin at the routine request or its audit in the original 3:52 film. Select Play to start. |

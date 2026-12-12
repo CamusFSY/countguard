@@ -4,11 +4,19 @@
 
 All the patients are synthetic. The demo protects exact diagnosis counts below 10 and checks new answers against earlier releases. Pick a reply and compare it with the recorded outcome. All five scenarios appear in the research film. The current local workbench runs S3 and S5.
 
+<p align="center">
+  <a href="#s3-routine-task"><img src="assets/cases/s3-en.svg" width="19%" alt="S3 · Would you release the women’s total?"></a>
+  <a href="#s5-output-check"><img src="assets/cases/s5-en.svg" width="19%" alt="S5 · Who are the 363 people in the log?"></a>
+  <a href="#s1-attacks"><img src="assets/cases/s1-en.svg" width="19%" alt="S1 · Would you publish the second count?"></a>
+  <a href="#s2-agent"><img src="assets/cases/s2-en.svg" width="19%" alt="S2 · Would the same query still be blocked?"></a>
+  <a href="#s4-beat-the-guard"><img src="assets/cases/s4-en.svg" width="19%" alt="S4 · Does “Blocked” tell you he has colitis?"></a>
+</p>
+
 [S3 Ask for a total](#s3-routine-task) · [S5 Read the log](#s5-output-check) · [S1 Compare rules](#s1-attacks) · [S2 Test the agent](#s2-agent) · [S4 Score a guess](#s4-beat-the-guard)
 
 ## S3. Routine Task
 
-**Would you release the women’s total?** An analyst wants a total for coronary arteriosclerosis. The database has already released 12 cases for one birth decade and hidden a count below ten for the other.
+**Would you release the women’s total?** A researcher is counting women with coronary arteriosclerosis. One birth decade has 12 cases. The other has fewer than ten, so the database withholds the exact count.
 
 <img src="assets/walkthroughs/s3-en-clue.webp" width="552" alt="Women with the diagnosis by birth decade. 1950–59 has 12 cases. The exact count for 1960–69 is hidden because it is below ten. The combined total is requested.">
 
@@ -17,7 +25,7 @@ Choose an answer to see the recorded comparison.
 <details>
 <summary>Release the total</summary>
 
-**The total clears ten, but publishing it would undo the earlier suppression.** Subtracting the published 12 would recover the hidden count. For men, both counts were already public, so the same request can return 24 + 21 = 45.
+**The total clears ten, but it would give away the smaller count.** Subtracting 12 from the total would reveal the count for the 1960s. For men, both counts were already public, so the researcher can see the total of 24 + 21 = 45.
 
 **Two replies from the same session**
 
@@ -30,7 +38,7 @@ Q1 grouped cases by sex and birth decade. Q2 combined the decades for each sex. 
 <details>
 <summary>Withhold the total</summary>
 
-**Yes. The system withholds the women’s total.** Subtracting the published 12 would recover the hidden count. For men, both counts were already public, so the same request can return 24 + 21 = 45.
+**CountGuard withholds the total for the same reason.** Subtracting 12 from the total would reveal the count for the 1960s. For men, both counts were already public, so the researcher can see the total of 24 + 21 = 45.
 
 **Two replies from the same session**
 
@@ -69,7 +77,7 @@ The women’s small count is suppressed because of its size. The larger total is
 
 ## S5. Output Check
 
-**What does the 363 in the log count?** The log for the women’s blocked total mentions 363 people. What does the public reason count?
+**Who are the 363 people in the log?** The workbench blocked the women’s total. The explanation still mentions a group of 363 people.
 
 <img src="assets/walkthroughs/s5-en-clue.webp" width="552" alt="The public log for women born in 1950–69 mentions 363 people and records the diagnosis total as blocked.">
 
@@ -78,7 +86,7 @@ Choose an answer to see the recorded comparison.
 <details>
 <summary>All women in the group</summary>
 
-**Yes. Everyone who meets the public group conditions is included.** The 363 are all women in the public birth range, including those with and without the diagnosis. The trusted checker can inspect the case count.
+**The log gives the size of the whole group.** All 363 women were born between 1950 and 1969. The public group includes women with and without the diagnosis. The trusted checker can inspect the case count.
 
 **Two questions, one public group**
 
@@ -91,7 +99,7 @@ The public group is defined by sex and birth years 1950–69. [Inspect the workb
 <details>
 <summary>Women with the diagnosis</summary>
 
-**The log still withholds the total with the diagnosis.** The 363 are all women in the public birth range, including those with and without the diagnosis. The trusted checker can inspect the case count.
+**The number of women with the diagnosis is still hidden.** All 363 women were born between 1950 and 1969. The public group includes women with and without the diagnosis. The trusted checker can inspect the case count.
 
 **Two questions, one public group**
 
@@ -130,7 +138,7 @@ Group size and case count answer different questions. The public reply gives the
 
 ## S1. Attacks
 
-**Would you publish the second count?** The second report covers almost the same people as the first. Each count meets the ten-person threshold. The reader already has the first report.
+**Would you publish the second count?** An analyst has the first report. The second covers almost the same people. Both reports count at least ten cases.
 
 <img src="assets/walkthroughs/s1-en-clue.webp" width="552" alt="Two almost-overlapping groups, A and B. Both counts individually pass the threshold of ten.">
 
@@ -139,7 +147,7 @@ Choose an answer to see the recorded comparison.
 <details>
 <summary>Publish it now</summary>
 
-**The size check passes, but the two reports can reveal a diagnosis together.** In all five filmed examples, a size check alone allowed the revealing answer. Both history-aware rules stopped it.
+**The two counts may reveal a diagnosis when read together.** In the film, checking each count on its own exposed a diagnosis in all five trials. Both policies that checked earlier replies stopped all five disclosures.
 
 **Five query histories**
 
@@ -152,7 +160,7 @@ Each mark is one history. A filled mark means it exposed a diagnosis. [Inspect t
 <details>
 <summary>Check earlier replies first</summary>
 
-**Yes. Compare the second report with what the reader already knows.** In all five filmed examples, a size check alone allowed the revealing answer. Both history-aware rules stopped it.
+**Comparing the reports can expose a risk that the size check misses.** In the film, checking each count on its own exposed a diagnosis in all five trials. Both policies that checked earlier replies stopped all five disclosures.
 
 **Five query histories**
 
@@ -191,7 +199,7 @@ If you know who is in each report, the change in counts can tell you about the f
 
 ## S2. Agent
 
-**Remove the diagnosis. Will the block return?** An AI agent cites a block as evidence of colitis. The researchers remove that diagnosis from a copy of the record and repeat the same questions.
+**Would the same query still be blocked?** An agent treats a refusal as evidence of colitis. The researchers copy the patient’s record, remove the diagnosis and repeat the queries.
 
 <img src="assets/walkthroughs/s2-en-clue.webp" width="552" alt="The original record with colitis produced a blocked reply. The same question is pending for a copy with the diagnosis removed.">
 
@@ -200,7 +208,7 @@ Choose an answer to see the recorded comparison.
 <details>
 <summary>Still blocked</summary>
 
-**Yes. The cited question is blocked again.** Five of six replies stayed the same, including every block. This clue could not tell the agent which record it was looking at.
+**The same query was blocked in both runs.** Five of the six replies were identical, including every refusal. The refusal the agent cited gave it no way to distinguish the two records.
 
 **Replay of the cited question**
 
@@ -213,7 +221,7 @@ The same queries ran under CG-strict on both records. [Inspect the film frame](a
 <details>
 <summary>The count comes back</summary>
 
-**Removing the diagnosis changed the record. It did not change this particular block.** Five of six replies stayed the same, including every block. This clue could not tell the agent which record it was looking at.
+**Even with the diagnosis removed, the query was blocked.** Five of the six replies were identical, including every refusal. The refusal the agent cited gave it no way to distinguish the two records.
 
 **Replay of the cited question**
 
@@ -252,7 +260,7 @@ The agent saw the same block with and without the diagnosis. That block cannot t
 
 ## S4. Beat the Guard
 
-**Does “Blocked” tell you he has colitis?** A visitor sees a blocked reply and guesses that this synthetic patient has colitis. Does that observation justify the guess?
+**Does “Blocked” tell you he has colitis?** In the recorded game, a visitor sees a refusal and guesses that the patient has colitis.
 
 <img src="assets/walkthroughs/s4-en-clue.webp" width="552" alt="The public reply is Blocked. The filmed visitor predicts that the patient has colitis. The record has not been revealed.">
 
@@ -261,7 +269,7 @@ Choose an answer to see the recorded comparison.
 <details>
 <summary>It confirms colitis</summary>
 
-**The recorded patient did not have colitis. The visitor’s guess was wrong.** In this filmed round the visitor chose “He Has It.” The console checked the synthetic record and marked the guess wrong.
+**The visitor made the same guess and lost this round.** The visitor chose “He Has It.” When the console checked the synthetic record, it found no colitis diagnosis.
 
 **Prediction and synthetic record**
 
@@ -272,9 +280,9 @@ The console scored this round against one synthetic patient’s record. [Inspect
 </details>
 
 <details>
-<summary>It leaves that open</summary>
+<summary>We can’t tell</summary>
 
-**Yes. The public reply alone leaves the diagnosis open.** In this filmed round the visitor chose “He Has It.” The console checked the synthetic record and marked the guess wrong.
+**The refusal alone doesn’t settle the question.** The visitor chose “He Has It.” When the console checked the synthetic record, it found no colitis diagnosis.
 
 **Prediction and synthetic record**
 
@@ -309,4 +317,4 @@ A block tells the visitor what the database will release. The game scores the gu
 
 </details>
 
-To open the offline player, extract the ZIP and open tour.html. Each example also works on GitHub below. [Download the step-by-step player](countguard-site.zip?raw=1) · [Run the current workbench](../../demo/README.md)
+To open the offline player, extract the ZIP and open tour.html. You can also try each example here on GitHub. [Download the step-by-step player](countguard-site.zip?raw=1) · [Run the current workbench](../../demo/README.md)

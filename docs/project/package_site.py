@@ -34,13 +34,14 @@ LINKED_FILES = {
     "../readme/overhead-mobile.svg": "assets/overhead-mobile.svg",
 }
 VISUALS = (
+    *(f"assets/cases/s{i}-en.svg" for i in range(1, 6)),
     "reader-share.png",
     "assets/reader-banner.png",
     "assets/reader.css",
     "assets/ledger-reader.js",
     "assets/ledger-comparison.svg",
-    "assets/history-separate.svg",
-    "assets/history-shared.svg",
+    "assets/cohort-checker.svg",
+    "assets/cohort-agent.svg",
     "assets/countguard-mark.svg", "social-preview.zh-CN.png", "social-answer.zh-CN.png",
     "assets/publication.css", "assets/film-player.js", "assets/film-poster.webp",
     "social-preview.png", "assets/scenario-reader.css", "assets/decision-room.css", "assets/scenario-reader.js",

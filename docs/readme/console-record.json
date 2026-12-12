@@ -8,18 +8,18 @@
         "height": 752
       },
       "device_scale_factor": 2,
-      "sha256": "def292f9719499ea5a849215c52795c6df242c09de44e8c07e1d9dd4c01af5f6",
+      "sha256": "4bf344559371958c62fb3b6dca9716c928b2fb4132e37dcef1b352862effcdf3",
       "matrix": {
         "crop": [
           661,
           471,
           2273,
-          1201
+          1204
         ],
         "totals": {
           "men": [
             1723,
-            793,
+            794,
             2221,
             943
           ],
@@ -38,7 +38,7 @@
         "height": 752
       },
       "device_scale_factor": 2,
-      "sha256": "bd48d84047762fdca255448ea8cc8ef1bcaaaf3e6308565a90340a507469e696"
+      "sha256": "a18eebc1361289e89983a98f7df123c6c6e6f5c927fb990fb61637d3242835b5"
     },
     "routine-task-mobile.png": {
       "viewport": {
@@ -46,7 +46,7 @@
         "height": 844
       },
       "device_scale_factor": 2,
-      "sha256": "cb396e5a602381bdb446037acc3293c592bf62f3128c45cc2e4799053e2e1692",
+      "sha256": "6095adc074ce5812d7b7c9a92e4c9ffb9b7ef23a74b6da82ad1940dd39103002",
       "matrix": {
         "crop": [
           32,

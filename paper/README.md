@@ -6,6 +6,10 @@
 
 [![Detail of Figure 3B enlarged from the manuscript PDF, with its location marked on page 3. The lower row counts sessions with a derivable withheld count.](../docs/project/assets/paper-detail.webp)](icde/main.pdf#page=3)
 
+## Two counts and one diagnosis
+
+[Figure 1](icde/main.pdf#page=2) follows two requests for men born between 1933 and 1949. The first group has 48 cases of colitis. Leaving one man out reduces that count to 47. The [repository cover](../README.md#countguard) shows the checker’s view. The agent receives 48 and then **Blocked**.
+
 ## Check a result
 
 | Question | What the paper measures | Open the record |
