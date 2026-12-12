@@ -10,6 +10,7 @@
 
 | Question | What the paper measures | Open the record |
 | --- | --- | --- |
+| What if the same queries share a history? | Across 146 sessions, 229 withheld counts matched after pooling and 0 matched on the shared replay. Exact releases fell from 508 to 227. | [Replay, p. 4](icde/main.pdf#page=4) · [Source row](../data/results/r32/pooling_r16_deepseek.csv) |
 | Can earlier answers expose a withheld count? | Fresh sessions with at least one derivable count. Primary rules allowed 108/140, CG-standard and CG-strict each had 0/140. | [Figure 3B, p. 3](icde/main.pdf#page=3) · [Session CSV](../data/results/r16_deepseek_agent_summary.csv) |
 | Can an analyst still get an exact answer? | In a separate workload of 50 sessions sharing one ledger, CG-strict returned 69.5% of 5,487 publishable cells exactly. | [Table I, p. 3](icde/main.pdf#page=3) · [Numeric cells](icde/selected/table1-data.csv) |
 | How often did the agent predict the diagnosis correctly? | CG-strict balanced accuracy was 0.490 for colitis and 0.488 for epilepsy. The whiskers show 95% bootstrap intervals. | [Figure 3 estimates and intervals](figures/fig_results_source.csv) |

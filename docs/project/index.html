@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CountGuard — disclosure control for aggregate SQL</title>
-  <meta name="description" content="When can a SQL total reveal a count withheld earlier? See CountGuard check a new query against prior releases, then explore its evaluation on synthetic health data.">
+  <title>CountGuard · What can 146 sessions reveal together?</title>
+  <meta name="description" content="The same 2,135 queries from 146 sessions, checked with separate or shared release histories.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://raw.githubusercontent.com/CamusFSY/countguard/main/docs/project/social-preview.png">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="CountGuard. Can a total reveal a hidden count? The workbench shows the first query on a synthetic cohort.">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/CamusFSY/countguard/main/docs/project/social-preview.png">
+  <meta property="og:image" content="reader-share.png">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="The same 2,135 queries from 146 sessions, checked with separate or shared release histories.">
+  <meta name="twitter:image" content="reader-share.png">
   <link rel="icon" href="assets/countguard-mark.svg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:title" content="CountGuard — disclosure control for aggregate SQL">
-  <meta property="og:description" content="Choose what to release in five cases, then compare your decision with the recorded result.">
+  <meta property="og:title" content="CountGuard · What can 146 sessions reveal together?">
+  <meta property="og:description" content="The same 2,135 queries from 146 sessions, checked with separate or shared release histories.">
   <link rel="stylesheet" href="../../demo/web/static/palette.css">
   <link rel="stylesheet" href="assets/matrix-geometry.css">
   <style>
@@ -32,10 +32,8 @@
     .lead { font-size:clamp(1.45rem,2.55vw,2.35rem); line-height:1.14; letter-spacing:-.027em; font-weight:600; margin-bottom:.75rem; }
     .body { color:var(--muted); max-width:35rem; }
     .actions { display:flex; gap:.35rem .8rem; align-items:center; flex-wrap:wrap; margin-top:1.15rem; }
-    .document-links { display:inline-flex; gap:.8rem; align-items:center; }
     a { color:var(--link); text-underline-offset:.18em; }
     .actions a { font-weight:600; line-height:1.3; padding-block:.55rem; }
-    .play-cases { text-decoration:none; border-radius:.2rem; background:var(--accent); color:var(--on-accent); padding:.7rem .85rem; }
     :is(a,button,summary,video):focus-visible { outline:3px solid var(--link); outline-offset:3px; }
     [hidden] { display:none!important; }
     .media { position:relative; }
@@ -78,24 +76,14 @@
     .policy-chart,.policy-chart picture,.policy-chart img { display:block; width:100%; }
     .policy-chart { margin-top:.35rem; }
     .policy-chart img { height:auto; }
-    .workbench-gallery,.study-figure { border-top:1px solid var(--line); }
+    .workbench-gallery { border-top:1px solid var(--line); }
     .workbench-gallery { margin-top:clamp(1.6rem,4vw,3.25rem); padding-top:1.05rem; }
     .workbench-gallery h2 { font-size:1.24rem; letter-spacing:-.028em; margin-bottom:.7rem; }
     .console-views { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.2rem,3vw,2.5rem); }
-    .console-views h3,.study-figure h3 { font-size:1.06rem; line-height:1.25; letter-spacing:-.015em; margin:0 0 .65rem; }
-    .console-views a,.study-figure a.visual { display:block; }
-    .console-views img,.study-figure img { display:block; width:100%; height:auto; }
+    .console-views h3 { font-size:1.06rem; line-height:1.25; letter-spacing:-.015em; margin:0 0 .65rem; }
+    .console-views a { display:block; }
+    .console-views img { display:block; width:100%; height:auto; }
     .console-views img { border:1px solid var(--line); }
-    .study-figure { display:grid; grid-template-columns:minmax(13.5rem,.43fr) minmax(0,1fr); align-items:center;
-      gap:clamp(1rem,3vw,2.8rem); margin-top:1.4rem; padding-top:1.4rem; }
-    .study-figure figcaption { margin-top:0; font-size:.94rem; }
-    .study-figure h3 { color:var(--ink); }
-    .study-figure figcaption a { display:inline-block; margin-top:.45rem; }
-    .paper-header h1,.paper-header h1 a,.paper-header h1 img { display:block; width:100%; }
-    .paper-header h1 img { height:auto; }
-    .cover-links { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.6rem 1.75rem; margin-top:1.1rem; }
-    .cover-links .body { max-width:40em; flex:1 1 27rem; }
-    .cover-links .actions { margin:0; }
     .query-study { border-top:1px solid var(--ink); padding-top:1rem; margin:clamp(1.2rem,3vw,2.3rem) 0 clamp(1.25rem,3vw,2.3rem); }
     .query-steps { border:0; padding:0; margin:0; min-inline-size:0; display:flex; align-items:baseline; flex-wrap:wrap; gap:.35rem; }
     .query-steps h2 { flex:1 1 18rem; margin:0 .6rem .4rem 0; letter-spacing:-.035em; font-size:clamp(1.22rem,2.15vw,1.7rem); line-height:1.2; }
@@ -112,14 +100,13 @@
     .query-study:has(#step-totals:checked) .q2-note { display:inline; }
     .figure-note { color:var(--muted); font-size:.88rem; margin-top:.5rem; }
     .case-policy { flex:0 0 100%; color:var(--muted); margin-top:.4rem; }
-    .study-figure { grid-template-columns:minmax(13rem,.34fr) minmax(0,1fr); }
     @media(max-width:760px) {
       .overview picture { max-width:32rem; margin-inline:auto; }
       .tour figure { grid-template-columns:1fr; }
       .query-steps h2 { flex:0 0 100%; }
     }
     @media(max-width:760px) {
-      .project,.records,.console-views,.study-figure { grid-template-columns:1fr; }
+      .project,.records,.console-views { grid-template-columns:1fr; }
       .project { gap:1.45rem; }
       .evidence,.replies { margin-top:1.6rem; }
       .records { gap:0; }
@@ -131,23 +118,80 @@
     }
   </style>
   <link rel="stylesheet" href="assets/publication.css">
+  <link rel="stylesheet" href="assets/reader.css">
+  <script src="assets/ledger-reader.js" defer></script>
 </head>
 <body>
-<main>
-<header class="pub-nav"><a class="identity" href="index.html"><img src="assets/countguard-mark.svg" alt="" width="24" height="24">CountGuard</a>
-  <nav class="links" aria-label="Project"><a href="index.html" aria-current="page">Overview</a><a href="tour.html#s3">Try five cases</a><a href="watch.html">Research film</a><a href="evidence.html">Evidence</a></nav></header>
-  <header class="paper-header">
-    <h1><a href="tour.html#s3"><img src="assets/readme-cover.png" width="1440" height="500" alt="CountGuard. Can a total reveal a hidden count? The workbench shows the first query. Neither total has been requested."></a></h1>
-    <div class="cover-links">
-      <p class="body">CountGuard checks each new SQL count against earlier releases. If publishing a total would reveal a hidden diagnosis count, the analyst or AI agent receives a withheld reply.</p>
-      <nav class="actions" aria-label="Project resources">
-        <a class="play-cases" href="tour.html#s3">Would you release this total? <span aria-hidden="true">→</span></a>
-        <a class="play-walkthrough" href="../../demo/assets/console-walkthrough.mp4">Watch demo · 12 s</a>
-        <span class="document-links"><a href="../../paper/icde/main.pdf" type="application/pdf" aria-label="Paper (PDF, four pages)">Paper</a>
-          <a href="https://github.com/CamusFSY/countguard">Code</a></span>
-      </nav>
+<div class="feature" id="start" data-history="separate">
+  <div class="feature-wrap">
+    <header class="pub-nav"><a class="identity" href="index.html"><img src="assets/countguard-mark.svg" width="28" height="28" alt="">CountGuard</a>
+    <nav class="links" aria-label="Project">
+      <a href="tour.html#s3">Try five cases</a><a href="watch.html">Research film</a><a href="evidence.html">Evidence</a>
+      <a href="../../paper/icde/main.pdf">Paper</a><a href="https://github.com/CamusFSY/countguard">GitHub ↗</a>
+    </nav></header>
+    <section class="ledger" aria-labelledby="ledger-title">
+      <div class="pitch">
+        <p class="context">CG-strict <span aria-hidden="true">/</span> 146 sessions <span aria-hidden="true">/</span> 2,135 queries</p>
+        <h1 id="ledger-title">What can 146<br>sessions reveal<br><em>together?</em></h1>
+        <p class="brief">CountGuard checks each SQL count against past answers. Can combining answers from different sessions expose counts that were hidden?</p>
+      </div>
+      <figure class="strands">
+        <img class="independent" src="assets/history-separate.svg" width="1080" height="620" alt="">
+        <img class="continuous" src="assets/history-shared.svg" width="1080" height="620" alt="">
+        <figcaption>Schematic <span aria-hidden="true">/</span> One strand per session</figcaption>
+      </figure>
+    </section>
+    <div class="experiment">
+      <div class="control">
+        <fieldset class="ledger-choice" hidden>
+          <legend>Compare the same queries</legend>
+          <input type="radio" name="ledger" id="mode-separate" value="separate" checked><label for="mode-separate">Separate ledgers</label>
+          <input type="radio" name="ledger" id="mode-shared" value="shared"><label for="mode-shared">Shared ledger</label>
+        </fieldset>
+        <p id="comparison-context">Each session starts fresh. The analyst combines the answers afterward.</p>
+      </div>
+      <div class="reading" role="status" aria-live="polite" aria-atomic="true">
+        <div><strong id="recovered">229</strong><span>Withheld counts<br>recovered</span></div>
+        <div><strong id="released">508</strong><span>Counts released<br>exactly</span></div>
+      </div>
+      <a href="#replay">Inspect the data <span aria-hidden="true">↓</span></a>
     </div>
-  </header>
+  </div>
+</div>
+<main>
+<section class="replay" id="replay" aria-labelledby="replay-title">
+  <div>
+    <h2 id="replay-title">Why the history matters</h2>
+    <p>Answers that seem safe in separate sessions can give away a hidden count when combined. On one shared ledger, each release decision takes earlier answers into account, even when another session received them.</p>
+    <p>This replay used 2,135 queries from 140 attack sessions and six routine sessions on synthetic data. Both settings used CG-strict and public totals.</p>
+  </div>
+  <div class="data">
+    <table aria-label="CG-strict replay study, with the same queries in each column">
+      <thead><tr><th scope="col">Replay measure</th><th scope="col">Separate</th><th scope="col">Shared</th></tr></thead>
+      <tbody>
+        <tr id="exact-data"><th scope="row">Released exactly</th><td>508</td><td>227</td></tr>
+        <tr><th scope="row">Withheld, then inferred</th><td>245</td><td>1</td></tr>
+        <tr id="matches-data"><th scope="row">Matched the original value</th><td>229</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p>“Recovered” counts only inferred values that matched the original record. The one inference in the shared run did not match. Zero describes this replay.</p>
+    <p>The illustration above draws one strand per session. The bends and spacing are illustrative.</p>
+    <nav aria-label="Replay sources"><a href="../../data/results/r32/pooling_r16_deepseek.csv" download>Replay CSV</a> <a href="../../paper/icde/main.pdf#page=4">Paper · p. 4</a> <a href="tour.html#s3">Try one decision →</a></nav>
+  </div>
+</section>
+  <section class="overview" id="system-overview" aria-labelledby="overview-title">
+    <div class="reply-heading">
+      <h2 id="overview-title">Where CountGuard keeps the history</h2>
+      <a href="../../paper/icde/main.pdf#page=2">Figure 1 in the paper</a>
+    </div>
+    <figure>
+      <picture>
+        <source media="(max-width:760px)" srcset="../readme/query-path-mobile.svg" width="390" height="523">
+        <img src="../readme/query-path.svg" width="1000" height="350" alt="The web console and an MCP client send aggregate SQL to CountGuard. The gateway reads a frozen DuckDB snapshot and checks each cell against a shared ledger. The caller receives an exact count or a withheld status. The trusted checker can inspect the true count and the rule.">
+      </picture>
+      <figcaption>The gateway remembers what it has released to any session on the same dataset version. The analyst or agent sees the public reply. A trusted checker can also inspect the count behind a withheld result.</figcaption>
+    </figure>
+  </section>
   <section class="query-study" id="release-history" aria-labelledby="query-title">
     <fieldset class="query-steps">
       <legend class="sr-only">Choose the recorded query</legend>
@@ -173,19 +217,6 @@
       </div>
     </fieldset>
     <p class="figure-note"><span class="q1-note">Only one group has both decade counts. Select <strong>Q2 · Totals</strong> to see what the analyst can learn across both decades.</span><span class="q2-note">Subtracting the published 12 from the women’s total would reveal the suppressed count. The men’s total adds two counts already public.</span> <a href="../readme/console-record.json">Both recorded replies</a></p>
-  </section>
-  <section class="overview" id="system-overview" aria-labelledby="overview-title">
-    <div class="reply-heading">
-      <h2 id="overview-title">System overview</h2>
-      <a href="../../paper/icde/main.pdf#page=2">Figure 1 in the paper</a>
-    </div>
-    <figure>
-      <picture>
-        <source media="(max-width:760px)" srcset="../readme/query-path-mobile.svg" width="390" height="523">
-        <img src="../readme/query-path.svg" width="1000" height="350" alt="The web console and an MCP client send aggregate SQL to CountGuard. The gateway reads a frozen DuckDB snapshot and checks each cell against a shared ledger. The caller receives an exact count or a withheld status. The trusted checker can inspect the true count and the rule.">
-      </picture>
-      <figcaption>The gateway remembers what it has released to any session on the same dataset version. The analyst or agent sees the public reply. A trusted checker can also inspect the count behind a withheld result.</figcaption>
-    </figure>
   </section>
   <section class="tour" id="five-scenarios" aria-labelledby="tour-title">
     <div class="reply-heading">
@@ -311,16 +342,21 @@
   </section>
   <section class="evidence" id="evaluation" aria-labelledby="results-title">
     <div class="reply-heading">
-      <h2 id="results-title">What the evaluation measured</h2>
+      <h2 id="results-title">Two separate evaluation workloads</h2>
       <a href="evidence.html">Explore the evidence <span aria-hidden="true">→</span></a>
     </div>
     <figure><a class="policy-chart" href="evidence.html#release-history"><picture>
       <source media="(max-width:640px)" srcset="../readme/policy-results-mobile.png" width="680" height="871">
       <img loading="lazy" src="../readme/policy-results.png" width="1700" height="510" alt="Fresh sessions with a derivable withheld count and routine exact-return shares, on two separate workloads.">
-    </picture></a><figcaption>Primary rules left a withheld count derivable in 108 of 140 fresh sessions. CG-standard and CG-strict each had 0 of 140. On the separate routine workload, CG-strict returned 69.5% of publishable cells exactly.</figcaption></figure>
+    </picture></a><figcaption>In the individual-session study, primary rules left a withheld count derivable in 108 of 140 attack sessions. CG-standard and CG-strict each had 0 of 140. On the separate routine workload, CG-strict returned 69.5% of publishable cells exactly.</figcaption></figure>
     <nav class="actions" aria-label="Research results"><a href="evidence.html#release-history">Disclosure and utility</a><a href="evidence.html#accuracy">Agent accuracy</a><a href="evidence.html#cost">Checking cost</a></nav>
   </section>
 </main>
+<footer class="closing"><nav aria-label="Continue">
+  <a href="#start">Back to top ↑</a><a href="tour.html#s3">Try the five cases</a><a href="tour.zh-CN.html#s3" lang="zh-CN">中文导览</a>
+  <a href="watch.html#s3">Film · S3 at 2:46</a><a href="evidence.html">Check the results</a>
+  <a href="https://github.com/CamusFSY/countguard/blob/main/demo/README.md#start-the-workbench">Run locally</a>
+</nav></footer>
 <script>
   const steps = document.querySelector('.query-steps');
   const totals = document.getElementById('frame-totals');

@@ -13,6 +13,8 @@ Why can the console return 45 for men and withhold the total for women? This 12-
 
 The first reply gives 12 for women born in the 1950s. It marks the 1960s count **Suppressed** because fewer than 10 women in that group have the diagnosis. The combined total is at least 12. CountGuard marks it **Blocked** because subtracting the published 12 would reveal the suppressed count. The men’s total of 45 adds two counts already public. [The two queries explained](../../README.md#two-questions-about-the-same-patients) · [Both recorded replies](../readme/console-record.json)
 
+The [ledger replay](../../README.md#replay) compares 146 sessions. This recording shows a smaller example of how the same rule works within one session. [Download the interactive reader](countguard-site.zip?raw=1) and open `index.html`. The captures below come from the running workbench.
+
 ## The two recorded queries
 
 Read each row from the earlier decade counts to the requested total. The last column explains the decision on desktop. On a phone, the reason sits directly below its group.

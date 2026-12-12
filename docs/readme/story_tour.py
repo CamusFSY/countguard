@@ -153,7 +153,7 @@ def make_home_section(scenes):
     for s in scenes:
         data = s["decision"]["en"]
         if s["id"] == "s3":
-            lines.append('[S3 · Return to the opening decision](#opening-decision)')
+            lines.append('[S3 · Decide whether to release the total](#opening-decision)')
             continue
         lines.append(f'<details>\n<summary><strong>{s["id"].upper()} · {escape(s["name"])}</strong> — {escape(data["title"])}</summary>\n\n'
                      + data["setup"] + "\n\n" + clue_image(s, "en", "docs/project/") + "\n\n" + native_choices(s, "en", "docs/project/")
@@ -162,14 +162,7 @@ def make_home_section(scenes):
     start, end = "<!-- five-demos -->", "<!-- /five-demos -->"
     before, rest = f.read_text(encoding="utf-8").split(start)
     _, after = rest.split(end)
-    old, rest = before.split("<!-- first-decision -->")
-    _, tail = rest.split("<!-- /first-decision -->")
-    first = next(scene for scene in scenes if scene["id"] == "s3")
-    data = first["decision"]["en"]
-    cover = ['<a name="opening-decision"></a>', f'## {data["title"]}', data["setup"] + " All patients in the demo are synthetic.",
-             INTERFACE["en"]["start"], native_choices(first, "en", "docs/project/"),
-             "[Next · Read the audit entry for the same request](docs/project/scenarios.md#s5-output-check) · [用中文做这道题](docs/project/scenarios.zh-CN.md#s3-routine-task)"]
-    before = old + "<!-- first-decision -->\n\n" + "\n\n".join(cover) + "\n\n<!-- /first-decision -->" + tail
+    # The introductory question and original capture are edited with the cover.
     f.write_text(before + start + "\n\n" + "\n\n".join(lines) + "\n\n" + end + after, encoding="utf-8")
 
 

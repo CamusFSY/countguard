@@ -11,6 +11,7 @@ from film_index import sync_chapters
 PROJECT = Path(__file__).resolve().parent
 PAGES = ("index.html", "tour.html", "tour.zh-CN.html", "watch.html", "evidence.html")
 LINKED_FILES = {
+    "../../data/results/r32/pooling_r16_deepseek.csv": "assets/ledger-replay.csv",
     "../../paper/video/countguard_demo.mp4": "assets/countguard-film.mp4",
     "../../data/results/r16_deepseek_agent_summary.csv": "assets/agent-sessions.csv",
     "../../paper/icde/selected/table1-data.csv": "assets/table1-data.csv",
@@ -33,7 +34,14 @@ LINKED_FILES = {
     "../readme/overhead-mobile.svg": "assets/overhead-mobile.svg",
 }
 VISUALS = (
-    "assets/readme-cover.png", "assets/countguard-mark.svg", "social-preview.zh-CN.png", "social-answer.zh-CN.png",
+    "reader-share.png",
+    "assets/reader-banner.png",
+    "assets/reader.css",
+    "assets/ledger-reader.js",
+    "assets/ledger-comparison.svg",
+    "assets/history-separate.svg",
+    "assets/history-shared.svg",
+    "assets/countguard-mark.svg", "social-preview.zh-CN.png", "social-answer.zh-CN.png",
     "assets/publication.css", "assets/film-player.js", "assets/film-poster.webp",
     "social-preview.png", "assets/scenario-reader.css", "assets/decision-room.css", "assets/scenario-reader.js",
     "assets/matrix-geometry.css", "assets/matrix-detail.png", "assets/matrix-desktop.png",
