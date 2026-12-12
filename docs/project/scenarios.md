@@ -2,17 +2,15 @@
 
 [中文](scenarios.zh-CN.md) · [Demo section, pp. 2–3](../../paper/icde/main.pdf#page=2) · [Film chapters](../../paper/video/README.md) · [Download the step-by-step player](countguard-site.zip?raw=1)
 
-All the patients are synthetic. The demo protects exact diagnosis counts below 10 and checks new answers against earlier releases. Pick a reply and compare it with the recorded outcome. All five scenarios appear in the research film. The current local workbench runs S3 and S5.
+All the patients are synthetic. The demo protects exact diagnosis counts below 10 and checks new answers against earlier releases. Pick a reply and compare it with the recorded outcome. All five scenarios appear in the research film. The current local workbench runs S3 and S5. Times refer to the research film.
 
 <p align="center">
-  <a href="#s3-routine-task"><img src="assets/cases/s3-en.svg" width="19%" alt="S3 · Would you release the women’s total?"></a>
-  <a href="#s5-output-check"><img src="assets/cases/s5-en.svg" width="19%" alt="S5 · Who are the 363 people in the log?"></a>
-  <a href="#s1-attacks"><img src="assets/cases/s1-en.svg" width="19%" alt="S1 · Would you publish the second count?"></a>
-  <a href="#s2-agent"><img src="assets/cases/s2-en.svg" width="19%" alt="S2 · Would the same query still be blocked?"></a>
-  <a href="#s4-beat-the-guard"><img src="assets/cases/s4-en.svg" width="19%" alt="S4 · Does “Blocked” tell you he has colitis?"></a>
+  <a href="#s3-routine-task"><img src="assets/cases/s3-en.svg" width="19%" alt="S3 · Would you release the women’s total? (2:46)"></a>
+  <a href="#s5-output-check"><img src="assets/cases/s5-en.svg" width="19%" alt="S5 · Who are the 363 people in the log? (2:53)"></a>
+  <a href="#s1-attacks"><img src="assets/cases/s1-en.svg" width="19%" alt="S1 · Would you publish the second count? (2:40)"></a>
+  <a href="#s2-agent"><img src="assets/cases/s2-en.svg" width="19%" alt="S2 · Would the same query still be blocked? (2:09)"></a>
+  <a href="#s4-beat-the-guard"><img src="assets/cases/s4-en.svg" width="19%" alt="S4 · Does “Blocked” tell you he has colitis? (2:50)"></a>
 </p>
-
-[S3 Ask for a total](#s3-routine-task) · [S5 Read the log](#s5-output-check) · [S1 Compare rules](#s1-attacks) · [S2 Test the agent](#s2-agent) · [S4 Score a guess](#s4-beat-the-guard)
 
 ## S3. Routine Task
 

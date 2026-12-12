@@ -127,9 +127,10 @@ def make_guide(scenes, lang, other):
     words = LANGS[lang]
     links = [f'[{words["other"]}]({other["guide"]})', f'[{words["paper"]}](../../paper/icde/main.pdf#page=2)',
              f'[{words["timestamps"]}](../../paper/video/README.md)', f'[{words["offline"]}](countguard-site.zip?raw=1)']
-    parts = ["# " + words["title"], " · ".join(links), words["intro"] + " " + words["guide_intro"],
-             " · ".join(f'[{s["id"].upper()} {s[lang]["short"]}](#{slug(s)})' for s in scenes)]
-    parts.insert(3, case_links(scenes, lang))
+    times = "Times refer to the research film." if lang == "en" else "下列时间对应演示视频中的片段。"
+    intro = (" " if lang == "en" else "").join((words["intro"], words["guide_intro"], times))
+    parts = ["# " + words["title"], " · ".join(links),
+             intro, case_links(scenes, lang)]
     for i, s in enumerate(scenes):
         data = s[lang]
         steps = "\n".join(f'{i}. **{label}**　{detail}' if lang == "zh" else f'{i}. **{label}.** {detail}'
@@ -151,13 +152,13 @@ def make_guide(scenes, lang, other):
 
 def make_home_section(scenes):
     lines = ["## Five cases from the paper",
-             "The numbers follow the paper. Start with the workbench request (S3) and its audit log (S5), then try the three cases from the research film. "
-             "[English casebook](docs/project/scenarios.md) · [中文版](docs/project/scenarios.zh-CN.md)"]
+             "Start with the [two-decade total](#opening-decision) and follow it into the audit log. "
+             "The labels match the paper’s scenarios. Times refer to the [research film](paper/video/README.md). "
+             "[English guide](docs/project/scenarios.md) · [中文导览](docs/project/scenarios.zh-CN.md)"]
     lines.append(case_links(scenes, "en", "docs/project/"))
     for s in scenes:
         data = s["decision"]["en"]
         if s["id"] == "s3":
-            lines.append('[S3 · Decide whether to release the total](#opening-decision)')
             continue
         lines.append(f'<details>\n<summary><strong>{s["id"].upper()} · {escape(s["name"])}</strong> — {escape(data["title"])}</summary>\n\n'
                      + data["setup"] + "\n\n" + clue_image(s, "en", "docs/project/") + "\n\n" + native_choices(s, "en", "docs/project/")

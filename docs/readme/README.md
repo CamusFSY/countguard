@@ -27,9 +27,9 @@ The workbench and the web figures follow the [film’s colour scheme](../../vide
 
 [Figure 1](../../paper/icde/main.pdf#page=2) plots everyone in the two cohorts. The [cover](../project/assets/reader-banner.png) uses the same two queries but plots **one dot per colitis case**. The [drawing script](cohort_figure.py) reads the cohorts and counts from the [figure source](../../paper/figures/draw_overview.py). The checker sees both counts. The agent sees 48 and a refusal. Both illustrations explain a published example with synthetic records.
 
-The [editable layout](frontispiece.html) supplies the README banner and the [landscape sharing image](../project/reader-share.png). [The replay chart](ledger_comparison.py) reads the [replay CSV](../../data/results/r32/pooling_r16_deepseek.csv) and draws [both measures](../project/assets/ledger-comparison.svg) on the same scale. The interactive reader uses its HTML table for the ledger switch. The [five case links](case_index.py) lead into the English and Chinese guides.
+The [editable layout](frontispiece.html) supplies the README banner and the [landscape sharing image](../project/reader-share.png). [The replay chart](ledger_comparison.py) reads the [replay CSV](../../data/results/r32/pooling_r16_deepseek.csv) and draws [both measures](../project/assets/ledger-comparison.svg) on the same scale. The interactive reader uses its HTML table for the ledger switch. The [five case links](case_index.py) open the English and Chinese guides. Their times come from the story records and are checked against the [film chapter track](../../paper/video/chapters.vtt).
 
-The five [entry cards](entry_cards.py) are separate GitHub links. Each spans one fifth of the README column. Keep the links adjacent so the browser adds no spaces between them. The project reader uses the same icons in its navigation.
+The five [resource links](entry_cards.py) use their natural widths at 26 px high. Paper format and recording length are part of the links. Each SVG has a dark theme and an accessible label in the README. In the [interactive reader](../project/index.html) these links are HTML with keyboard focus and offline playback. The local setup link opens GitHub.
 
 Run these commands with Python, Pillow, FontTools, Playwright and Chromium.
 

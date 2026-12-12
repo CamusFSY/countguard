@@ -2,17 +2,15 @@
 
 [English](scenarios.md) · [论文第四节 · 演示场景](../../paper/icde/main.pdf#page=2) · [录像时间索引](../../paper/video/README.md) · [下载逐步演示](countguard-site.zip?raw=1)
 
-这五个例子都用合成数据。患病人数不足 10 人时，系统会隐藏具体人数，还会检查后续答复能否让人反推出这个数字。 先选一个答案，再和演示结果对照。研究录像收录了全部五个场景，其中 S3 和 S5 也可以在本地工作台操作。
+这五个例子都用合成数据。患病人数不足 10 人时，系统会隐藏具体人数，还会检查后续答复能否让人反推出这个数字。先选一个答案，再和演示结果对照。研究录像收录了全部五个场景，其中 S3 和 S5 也可以在本地工作台操作。下列时间对应演示视频中的片段。
 
 <p align="center">
-  <a href="#s3-routine-task"><img src="assets/cases/s3-zh.svg" width="19%" alt="S3 · 女性患病合计，能公开吗？"></a>
-  <a href="#s5-output-check"><img src="assets/cases/s5-zh.svg" width="19%" alt="S5 · 日志里的 363 人指的是谁？"></a>
-  <a href="#s1-attacks"><img src="assets/cases/s1-zh.svg" width="19%" alt="S1 · 第二张表，能直接发吗？"></a>
-  <a href="#s2-agent"><img src="assets/cases/s2-zh.svg" width="19%" alt="S2 · 删去诊断后，同一条查询还会被拦吗？"></a>
-  <a href="#s4-beat-the-guard"><img src="assets/cases/s4-zh.svg" width="19%" alt="S4 · 看到「被拦」，就能断定他患病吗？"></a>
+  <a href="#s3-routine-task"><img src="assets/cases/s3-zh.svg" width="19%" alt="S3 · 女性患病合计，能公开吗？ (2:46)"></a>
+  <a href="#s5-output-check"><img src="assets/cases/s5-zh.svg" width="19%" alt="S5 · 日志里的 363 人指的是谁？ (2:53)"></a>
+  <a href="#s1-attacks"><img src="assets/cases/s1-zh.svg" width="19%" alt="S1 · 第二张表，能直接发吗？ (2:40)"></a>
+  <a href="#s2-agent"><img src="assets/cases/s2-zh.svg" width="19%" alt="S2 · 删去诊断后，同一条查询还会被拦吗？ (2:09)"></a>
+  <a href="#s4-beat-the-guard"><img src="assets/cases/s4-zh.svg" width="19%" alt="S4 · 看到「被拦」，就能断定他患病吗？ (2:50)"></a>
 </p>
-
-[S3 问两个年代的合计](#s3-routine-task) · [S5 读懂审核记录](#s5-output-check) · [S1 比较保护规则](#s1-attacks) · [S2 检验智能体的理由](#s2-agent) · [S4 看观众猜得对不对](#s4-beat-the-guard)
 
 ## S3. Routine Task
 

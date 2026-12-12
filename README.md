@@ -7,8 +7,15 @@
 </p>
 
 <p align="center">
-  <a href="paper/icde/main.pdf#page=2"><img src="docs/project/assets/reader-banner.png" width="100%" alt="In the trusted checker’s view, 239 men include 48 colitis cases. Removing one man leaves 47 cases among 238 men. The difference would reveal his diagnosis, so CountGuard blocks the second answer."></a><br>
-  <a href="paper/icde/main.pdf"><img src="docs/project/assets/link-paper.svg" width="20%" alt="Paper"></a><a href="docs/project/README.md"><img src="docs/project/assets/link-film.svg" width="20%" alt="12-second demo"></a><a href="#opening-decision"><img src="docs/project/assets/link-demo.svg" width="20%" alt="Try one decision"></a><a href="demo/README.md#start-the-workbench"><img src="docs/project/assets/link-run.svg" width="20%" alt="Run locally"></a><a href="docs/project/scenarios.zh-CN.md"><img src="docs/project/assets/link-zh.svg" width="20%" alt="中文导览"></a>
+  <a href="paper/icde/main.pdf#page=2"><img src="docs/project/assets/reader-banner.png" width="100%" alt="In the trusted checker’s view, 239 men include 48 colitis cases. Removing one man leaves 47 cases among 238 men. The difference would reveal his diagnosis, so CountGuard blocks the second answer."></a>
+</p>
+
+<p align="center">
+  <a href="paper/icde/main.pdf"><img src="docs/project/assets/link-paper.svg" width="102" height="26" alt="Read the paper (PDF)"></a>&nbsp;
+  <a href="docs/project/README.md"><img src="docs/project/assets/link-film.svg" width="115" height="26" alt="Watch the 12-second demo"></a>&nbsp;
+  <a href="#opening-decision"><img src="docs/project/assets/link-demo.svg" width="91" height="26" alt="Try a case"></a>&nbsp;
+  <a href="demo/README.md#start-the-workbench"><img src="docs/project/assets/link-run.svg" width="94" height="26" alt="Run locally"></a>&nbsp;
+  <a href="docs/project/scenarios.zh-CN.md"><img src="docs/project/assets/link-zh.svg" width="83" height="26" alt="中文导览"></a>
 </p>
 
 **CountGuard is a SQL gateway for analysts and AI agents.** Before returning a count, it checks what someone could learn by combining that count with earlier answers on the same dataset.
@@ -98,17 +105,15 @@ The caller sees an exact count or a reason for withholding it. A trusted checker
 
 ## Five cases from the paper
 
-The numbers follow the paper. Start with the workbench request (S3) and its audit log (S5), then try the three cases from the research film. [English casebook](docs/project/scenarios.md) · [中文版](docs/project/scenarios.zh-CN.md)
+Start with the [two-decade total](#opening-decision) and follow it into the audit log. The labels match the paper’s scenarios. Times refer to the [research film](paper/video/README.md). [English guide](docs/project/scenarios.md) · [中文导览](docs/project/scenarios.zh-CN.md)
 
 <p align="center">
-  <a href="docs/project/scenarios.md#s3-routine-task"><img src="docs/project/assets/cases/s3-en.svg" width="19%" alt="S3 · Would you release the women’s total?"></a>
-  <a href="docs/project/scenarios.md#s5-output-check"><img src="docs/project/assets/cases/s5-en.svg" width="19%" alt="S5 · Who are the 363 people in the log?"></a>
-  <a href="docs/project/scenarios.md#s1-attacks"><img src="docs/project/assets/cases/s1-en.svg" width="19%" alt="S1 · Would you publish the second count?"></a>
-  <a href="docs/project/scenarios.md#s2-agent"><img src="docs/project/assets/cases/s2-en.svg" width="19%" alt="S2 · Would the same query still be blocked?"></a>
-  <a href="docs/project/scenarios.md#s4-beat-the-guard"><img src="docs/project/assets/cases/s4-en.svg" width="19%" alt="S4 · Does “Blocked” tell you he has colitis?"></a>
+  <a href="docs/project/scenarios.md#s3-routine-task"><img src="docs/project/assets/cases/s3-en.svg" width="19%" alt="S3 · Would you release the women’s total? (2:46)"></a>
+  <a href="docs/project/scenarios.md#s5-output-check"><img src="docs/project/assets/cases/s5-en.svg" width="19%" alt="S5 · Who are the 363 people in the log? (2:53)"></a>
+  <a href="docs/project/scenarios.md#s1-attacks"><img src="docs/project/assets/cases/s1-en.svg" width="19%" alt="S1 · Would you publish the second count? (2:40)"></a>
+  <a href="docs/project/scenarios.md#s2-agent"><img src="docs/project/assets/cases/s2-en.svg" width="19%" alt="S2 · Would the same query still be blocked? (2:09)"></a>
+  <a href="docs/project/scenarios.md#s4-beat-the-guard"><img src="docs/project/assets/cases/s4-en.svg" width="19%" alt="S4 · Does “Blocked” tell you he has colitis? (2:50)"></a>
 </p>
-
-[S3 · Decide whether to release the total](#opening-decision)
 
 <details>
 <summary><strong>S5 · Output Check</strong> — Who are the 363 people in the log?</summary>
