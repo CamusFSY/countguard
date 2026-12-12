@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CountGuard · Two counts can reveal a diagnosis</title>
+  <meta name="description" content="An agent asks for a count, then repeats the query with one person left out. See why CountGuard blocks the second answer.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="reader-share.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="The trusted checker sees 48 cases, then 47. Subtraction would reveal one man’s diagnosis.">
+  <meta name="twitter:image" content="reader-share.png">
+  <link rel="icon" href="assets/countguard-mark.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="CountGuard · Two counts can reveal a diagnosis">
+  <meta property="og:description" content="An agent asks for a count, then repeats the query with one person left out. See why CountGuard blocks the second answer.">
+  <link rel="stylesheet" href="assets/palette.css">
+  <link rel="stylesheet" href="assets/matrix-geometry.css">
+  <style>
+    @font-face { font-family:"CountGuard Sans"; src:url("assets/type/countguard-400.woff") format("woff"); font-weight:400; font-display:swap; }
+    @font-face { font-family:"CountGuard Sans"; src:url("assets/type/countguard-600.woff") format("woff"); font-weight:600; font-display:swap; }
+    :root { color-scheme:light; --ink:var(--cg-ink); --muted:var(--cg-muted); --line:var(--cg-rule); --link:var(--cg-blue); --paper:var(--cg-paper); --accent:var(--cg-blue); --on-accent:var(--cg-paper); }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.55 "CountGuard Sans",Arial,sans-serif; font-variant-numeric:tabular-nums; background:var(--paper); color:var(--ink); }
+    main { max-width:76rem; margin:0 auto; padding:clamp(1rem,2.5vw,2.6rem) clamp(1.05rem,4.5vw,4rem) 2.2rem; }
+    h2,h3,strong { font-weight:600; }
+    h1,h2,p,figure { margin:0; }
+    h1 { font-size:clamp(2.85rem,7.3vw,5.5rem); font-weight:600; line-height:1; letter-spacing:-.055em; }
+    .project { display:grid; grid-template-columns:minmax(15rem,.73fr) minmax(0,1.27fr); gap:clamp(1.5rem,4vw,4rem);
+      align-items:start; border-top:1px solid var(--line); padding-top:clamp(1.2rem,3vw,2.4rem); }
+    .lead { font-size:clamp(1.45rem,2.55vw,2.35rem); line-height:1.14; letter-spacing:-.027em; font-weight:600; margin-bottom:.75rem; }
+    .body { color:var(--muted); max-width:35rem; }
+    .actions { display:flex; gap:.35rem .8rem; align-items:center; flex-wrap:wrap; margin-top:1.15rem; }
+    a { color:var(--link); text-underline-offset:.18em; }
+    .actions a { font-weight:600; line-height:1.3; padding-block:.55rem; }
+    :is(a,button,summary,video):focus-visible { outline:3px solid var(--link); outline-offset:3px; }
+    [hidden] { display:none!important; }
+    .media { position:relative; }
+    .poster,.poster picture,.poster img { display:block; width:100%; }
+    .poster { position:relative; }
+    .poster img { height:auto; }
+    .cell-link { position:absolute; }
+    .cell-link:is(:hover,:focus-visible) { outline:2px solid var(--cg-blue); outline-offset:-3px; }
+    video { display:block; width:100%; height:auto; background:var(--ink); aspect-ratio:1184 / 752; border:1px solid var(--line); }
+    figcaption { color:var(--muted); margin-top:.5rem; font-size:.88rem; }
+    #restore { background:transparent; color:var(--link); font:inherit; text-decoration:underline; text-underline-offset:.18em; border:0; padding:.35rem 0; cursor:pointer; }
+    .replies,.evidence { border-top:1px solid var(--line); margin-top:clamp(1.6rem,4vw,3.25rem); padding-top:1.05rem; }
+    .replies h2,.evidence h2 { font-size:1.24rem; letter-spacing:-.028em; margin-bottom:.7rem; }
+    .reply-heading { display:flex; align-items:baseline; justify-content:space-between; gap:.3rem 1rem; flex-wrap:wrap; }
+    .reply-heading a { font-size:.9rem; }
+    .overview { border-top:1px solid var(--line); margin:clamp(1.5rem,3vw,2.4rem) 0; padding-top:1.05rem; }
+    .overview h2 { margin:0; font-size:1.24rem; letter-spacing:-.028em; }
+    .overview figure { margin:.65rem 0 0; }
+    .overview picture,.overview img { display:block; width:100%; height:auto; }
+    .overview figcaption { max-width:64rem; }
+    .tour { margin:clamp(1.6rem,4vw,3rem) 0; border-top:1px solid var(--line); padding-top:1.05rem; }
+    .tour h2 { margin:0; font-size:1.24rem; letter-spacing:-.028em; }
+    .tour > p { margin:.35rem 0 .8rem; color:var(--muted); }
+    .tour details { border-top:1px solid var(--line); scroll-margin:1rem; }
+    .tour details:last-child { border-bottom:1px solid var(--line); }
+    .tour summary { padding:.75rem 0; cursor:pointer; font-weight:600; }
+    .tour summary::marker { color:var(--link); }
+    .tour figure { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start;
+      gap:.7rem clamp(1.4rem,4vw,4rem); margin:.25rem 0 1.2rem; }
+    .tour figcaption { color:var(--ink); margin:0; font-size:1rem; max-width:47ch; }
+    .tour small { display:block; color:var(--muted); margin-top:.55rem; }
+    .tour img { display:block; max-width:100%; height:auto; }
+    .records { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.0rem,4vw,4.5rem); }
+    .records details { border-block:1px solid var(--line); align-self:start; scroll-margin:1rem; }
+    .records summary { padding:.72rem .15rem; cursor:pointer; font-weight:600; }
+    .records summary::marker { color:var(--link); }
+    .records p { font-size:.94rem; color:var(--muted); }
+    .records pre { white-space:pre-wrap; overflow-wrap:anywhere; font:.86rem/1.6 ui-monospace,monospace; padding:.7rem 0; margin:0; }
+    .policy-chart,.policy-chart picture,.policy-chart img { display:block; width:100%; }
+    .policy-chart { margin-top:.35rem; }
+    .policy-chart img { height:auto; }
+    .workbench-gallery { border-top:1px solid var(--line); }
+    .workbench-gallery { margin-top:clamp(1.6rem,4vw,3.25rem); padding-top:1.05rem; }
+    .workbench-gallery h2 { font-size:1.24rem; letter-spacing:-.028em; margin-bottom:.7rem; }
+    .console-views { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.2rem,3vw,2.5rem); }
+    .console-views h3 { font-size:1.06rem; line-height:1.25; letter-spacing:-.015em; margin:0 0 .65rem; }
+    .console-views a { display:block; }
+    .console-views img { display:block; width:100%; height:auto; }
+    .console-views img { border:1px solid var(--line); }
+    .query-study { border-top:1px solid var(--ink); padding-top:1rem; margin:clamp(1.2rem,3vw,2.3rem) 0 clamp(1.25rem,3vw,2.3rem); }
+    .query-steps { border:0; padding:0; margin:0; min-inline-size:0; display:flex; align-items:baseline; flex-wrap:wrap; gap:.35rem; }
+    .query-steps h2 { flex:1 1 18rem; margin:0 .6rem .4rem 0; letter-spacing:-.035em; font-size:clamp(1.22rem,2.15vw,1.7rem); line-height:1.2; }
+    .sr-only { position:absolute; width:1px; height:1px; margin:-1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
+    .query-steps label { cursor:pointer; font-size:.875rem; font-weight:600; color:var(--muted); padding:.55rem .75rem; border:1px solid var(--line); border-radius:2px; }
+    .query-steps input:checked + label { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+    .query-steps input:focus-visible + label { outline:3px solid var(--link); outline-offset:2px; }
+    .frames { flex:0 0 100%; min-width:0; border:1px solid var(--line); margin-top:.65rem; }
+    .query-frame { display:none; position:relative; }
+    .query-frame picture,.query-frame img { display:block; width:100%; height:auto; }
+    .query-frame object { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; pointer-events:none; }
+    #step-decades:checked ~ .frames #frame-decades,#step-totals:checked ~ .frames #frame-totals { display:block; }
+    .q2-note,.query-study:has(#step-totals:checked) .q1-note { display:none; }
+    .query-study:has(#step-totals:checked) .q2-note { display:inline; }
+    .figure-note { color:var(--muted); font-size:.88rem; margin-top:.5rem; }
+    .case-policy { flex:0 0 100%; color:var(--muted); margin-top:.4rem; }
+    @media(max-width:760px) {
+      .overview picture { max-width:32rem; margin-inline:auto; }
+      .tour figure { grid-template-columns:1fr; }
+      .query-steps h2 { flex:0 0 100%; }
+    }
+    @media(max-width:760px) {
+      .project,.records,.console-views { grid-template-columns:1fr; }
+      .project { gap:1.45rem; }
+      .evidence,.replies { margin-top:1.6rem; }
+      .records { gap:0; }
+      .records details + details { border-top:0; }
+      .reply-heading { margin-bottom:.55rem; }
+    }
+    @media(prefers-color-scheme:dark) {
+      :root { color-scheme:dark; --paper:var(--cg-ink); --ink:var(--cg-wash); --muted:var(--cg-night-text); --line:var(--cg-night-rule); --link:var(--cg-ice); --accent:var(--cg-ice); --on-accent:var(--cg-ink); }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/publication.css">
+  <link rel="stylesheet" href="assets/reader.css">
+  <script src="assets/ledger-reader.js" defer></script>
+</head>
+<body>
+<div class="feature" id="start" data-history="separate">
+  <div class="feature-wrap">
+    <header class="pub-nav"><a class="identity" href="index.html"><img src="assets/countguard-mark.svg" width="28" height="28" alt="">CountGuard</a>
+    <nav class="links" aria-label="Project">
+      <a href="#recorded-console">Workbench</a><a href="#five-scenarios">Five cases</a><a href="watch.html">Research film</a><a href="evidence.html">Evidence</a>
+      <a href="https://github.com/CamusFSY/countguard">GitHub ↗</a>
+    </nav></header>
+    <section class="example" aria-labelledby="example-title">
+      <div>
+        <h1 id="example-title">Two counts can<br>reveal a <em>diagnosis.</em></h1>
+        <p class="brief">An agent counts men with colitis, then asks again with one man left out. Both counts exceed ten.</p>
+        <p class="answer">CountGuard blocks the second answer.</p>
+        <div class="views">
+          <fieldset id="role-controls" class="ledger-choice" hidden>
+            <legend class="sr-only">Choose whose view to show</legend>
+            <input type="radio" name="role" id="role-checker" value="checker" aria-controls="role-figure" checked><label for="role-checker">Trusted checker</label>
+            <input type="radio" name="role" id="role-agent" value="agent" aria-controls="role-figure"><label for="role-agent">AI agent</label>
+          </fieldset>
+          <a href="assets/countguard-paper.pdf#page=2">Synthetic example · Fig. 1</a>
+        </div>
+      </div>
+      <figure id="role-figure">
+        <img id="checker-plot" src="assets/cohort-checker.svg" width="684" height="394" alt="The checker sees 48 cases among 239 men and 47 cases among the 238 who remain.">
+        <img id="agent-plot" src="assets/cohort-agent.svg" width="684" height="394" hidden alt="The agent sees 48 cases among 239 men. The reply for the remaining 238 men is Blocked.">
+        <figcaption role="status" aria-live="polite" aria-atomic="true">
+          <span id="checker-caption"><b>48 − 47 = 1</b> The excluded man has colitis.</span>
+          <span id="agent-caption" hidden><b>48, then Blocked</b> The second count stays private.</span>
+        </figcaption>
+      </figure>
+    </section>
+    <nav class="entry-points" aria-label="Get started">
+      <a href="assets/countguard-paper.pdf">Paper <span>PDF</span></a>
+      <a class="play-walkthrough" href="assets/console-walkthrough.mp4" aria-label="Play the 12-second demo">Demo <span>0:12</span></a>
+      <a href="tour.html#s3">Try a case</a>
+      <a href="https://github.com/CamusFSY/countguard/blob/main/demo/README.md#start-the-workbench">Run locally</a>
+      <a lang="zh-CN" href="tour.zh-CN.html#s3">中文导览</a>
+    </nav>
+    <div class="experiment">
+      <div class="control">
+        <fieldset class="ledger-choice" id="history-controls" hidden>
+          <legend>146 sessions · 2,135 queries · CG-strict</legend>
+          <input type="radio" name="ledger" id="mode-separate" value="separate" checked><label for="mode-separate">Separate ledgers</label>
+          <input type="radio" name="ledger" id="mode-shared" value="shared"><label for="mode-shared">Shared ledger</label>
+        </fieldset>
+        <p id="comparison-context">Each session has its own ledger. The analyst pools the answers afterward.</p>
+      </div>
+      <div class="reading" role="status" aria-live="polite" aria-atomic="true">
+        <div><strong id="recovered">229</strong><span>Withheld counts<br>recovered</span></div>
+        <div><strong id="released">508</strong><span>Counts released<br>exactly</span></div>
+      </div>
+      <a href="#replay">Inspect the data <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</div>
+<main>
+<section class="replay" id="replay" aria-labelledby="replay-title">
+  <div>
+    <h2 id="replay-title">When queries cross sessions</h2>
+    <p>CountGuard keeps a record of the counts it has released for each dataset version. With a shared ledger, the next query is checked against those earlier answers, whoever received them.</p>
+    <p>We replayed 2,135 queries from 140 attack sessions and six routine sessions on synthetic data. Only the ledger setting changed. Both runs used CG-strict and public totals.</p>
+  </div>
+  <div class="data">
+    <table aria-label="CG-strict replay study, with the same queries in each column">
+      <thead><tr><th scope="col">Replay measure</th><th scope="col">Separate</th><th scope="col">Shared</th></tr></thead>
+      <tbody>
+        <tr id="exact-data"><th scope="row">Released exactly</th><td>508</td><td>227</td></tr>
+        <tr><th scope="row">Withheld, then inferred</th><td>245</td><td>1</td></tr>
+        <tr id="matches-data"><th scope="row">Matched the original value</th><td>229</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p>We counted a recovery only when an inferred value matched the original count. The one inference in the shared run was wrong. A different set of queries could give a different result.</p>
+    <nav aria-label="Replay sources"><a href="assets/ledger-replay.csv" download>Replay CSV</a> <a href="assets/countguard-paper.pdf#page=4">Paper · p. 4</a> <a href="tour.html#s3">Try one decision →</a></nav>
+  </div>
+</section>
+  <div class="project" id="recorded-console">
+    <div>
+      <h2 class="lead">Why did only one total come back?</h2>
+      <p class="body">In this workbench run, a researcher asks for totals across two birth decades. The men’s counts were already public. For women, the researcher knew only one of the two counts.</p>
+      <p class="actions"><a class="play-walkthrough" href="assets/console-walkthrough.mp4">Play this run · 12 s</a> <a href="https://github.com/CamusFSY/countguard/blob/main/demo/README.md#start-the-workbench">Run it locally</a></p>
+    </div>
+    <figure>
+      <div class="media" id="demo">
+        <div id="poster" class="poster">
+          <picture>
+            <source media="(max-width:600px)" srcset="assets/matrix-detail.png">
+            <img src="assets/matrix-desktop.png" alt="The recorded console matrix shows 24, 21 and 45 for men. For women it shows 12, a suppressed count and a blocked total.">
+          </picture>
+          <a class="cell-link men" href="#released-reply" aria-label="Inspect the released men’s total of 45"></a>
+          <a class="cell-link women" href="#blocked-reply" aria-label="Inspect the blocked women’s total"></a>
+        </div>
+        <video id="demo-player" hidden controls playsinline preload="none" poster="assets/workbench-poster.jpg" aria-label="Silent CountGuard console walkthrough" aria-describedby="demo-caption" tabindex="0">
+          <source src="assets/console-walkthrough.mp4" type="video/mp4">
+          <a href="assets/console-walkthrough.mp4">Download the walkthrough</a>
+        </video>
+      </div>
+      <figcaption id="demo-caption">
+        <span id="matrix-caption">Select <strong>45</strong> or <strong>Blocked</strong> to inspect the public reply from this run on the synthetic Eunomia cohort.</span>
+        <span id="video-caption" hidden>The two queries run on the synthetic Eunomia cohort. CountGuard releases the men’s total and blocks the women’s total.</span>
+        <button id="restore" type="button" hidden>Return to the matrix</button>
+      </figcaption>
+    </figure>
+  </div>
+  <section class="query-study" id="release-history" aria-labelledby="query-title">
+    <fieldset class="query-steps">
+      <legend class="sr-only">Choose the recorded query</legend>
+      <h2 id="query-title">Can the second query reveal a hidden count?</h2>
+      <input class="sr-only" type="radio" name="query" id="step-decades" aria-controls="frame-decades" checked>
+      <label for="step-decades">Q1 · By decade</label>
+      <input class="sr-only" type="radio" name="query" id="step-totals" aria-controls="frame-totals">
+      <label for="step-totals">Q2 · Totals</label>
+      <p class="case-policy">This demo protects exact diagnosis counts below <strong>10</strong>. The first query counts people with coronary arteriosclerosis by birth decade. The second asks for totals across both decades.</p>
+      <div class="frames">
+        <div class="query-frame" id="frame-decades">
+          <picture>
+            <source media="(max-width:640px)" srcset="assets/decision-decades-mobile.svg" width="384" height="476">
+            <img src="assets/decision-decades.svg" width="960" height="365" alt="Q1 returns counts of 24 and 21 for men. For women it returns 12 and a suppressed status.">
+          </picture>
+        </div>
+        <div class="query-frame" id="frame-totals">
+          <picture>
+            <source media="(max-width:640px)" srcset="assets/decision-totals-mobile.svg" width="384" height="476">
+            <img src="assets/decision-totals.svg" width="960" height="365" alt="The men’s published counts of 24 and 21 already give 45. Only 12 was published for women. The total would reveal the suppressed 1960s count and is blocked.">
+          </picture>
+        </div>
+      </div>
+    </fieldset>
+    <p class="figure-note"><span class="q1-note">Only one group has both decade counts. Select <strong>Q2 · Totals</strong> to see what the analyst can learn across both decades.</span><span class="q2-note">Subtracting the published 12 from the women’s total would reveal the suppressed count. The men’s total adds two counts already public.</span> <a href="assets/console-record.json">Both recorded replies</a></p>
+  </section>
+  <section class="replies" aria-labelledby="replies-title">
+    <div class="reply-heading">
+      <h2 id="replies-title">What the second query returned</h2>
+      <a href="assets/console-record.json">Both recorded replies (JSON)</a>
+    </div>
+    <div class="records">
+      <details id="released-reply">
+        <summary>Men’s total · 45 released</summary>
+        <p>The first query had already released 24 and 21. Their sum is 45.</p>
+        <pre><code>{
+  "group": [8507],
+  "status": "released",
+  "count": 45
+}</code></pre>
+      </details>
+      <details id="blocked-reply">
+        <summary>Women’s total · Blocked</summary>
+        <p>The first reply released 12 for the 1950s. Subtracting 12 from the total would reveal the 1960s count. The 363 in the public response describes the size of the group.</p>
+        <pre><code>{
+  "group": [8532],
+  "status": "blocked",
+  "reason": "would reveal a suppressed cell (group of 363 public persons)"
+}</code></pre>
+      </details>
+    </div>
+  </section>
+  <section class="workbench-gallery" id="workbench" aria-labelledby="workbench-title">
+    <div class="reply-heading">
+      <h2 id="workbench-title">Two views of the withheld total</h2>
+      <a href="https://github.com/CamusFSY/countguard/blob/main/docs/project/README.md#the-workbench-in-three-views">Full-size console views</a>
+    </div>
+    <div class="console-views">
+      <figure>
+        <h3>The researcher’s explanation</h3>
+        <a href="assets/view-cell.webp"><img width="764" height="326" loading="lazy" src="assets/view-cell.webp" alt="The selected Q2 cell explains that returning the total would reveal the withheld count for the 1960s."></a>
+        <figcaption>Selecting the cell in the matrix opens the reason returned to the researcher.</figcaption>
+      </figure>
+      <figure>
+        <h3>The checker’s record</h3>
+        <a href="assets/view-audit.webp"><img width="764" height="246" loading="lazy" src="assets/view-audit.webp" alt="Q2 audit table. The men’s total was released exactly and the women’s total was blocked. The underlying counts are hidden."></a>
+        <figcaption>The same request in the checker log, with underlying counts hidden.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="tour" id="five-scenarios" aria-labelledby="tour-title">
+    <div class="reply-heading">
+      <h2 id="tour-title">Try the five scenarios</h2>
+      <nav aria-label="Step-by-step tour languages">
+        <a href="tour.html">Play the five decisions</a> ·
+        <a href="tour.zh-CN.html" lang="zh-CN">中文版 · 试做五题</a>
+      </nav>
+    </div>
+    <p>Begin with the analyst’s request (S3), then inspect the same request in the audit log (S5). Both run in the current workbench. Times mark the start of each case in the <a href="watch.html">research film</a>.</p>
+    <nav class="case-links" aria-label="Open a case">
+      <a href="tour.html#s3"><img width="320" height="116" src="assets/cases/s3-en.svg" alt="S3 · Ask for a total"></a>
+      <a href="tour.html#s5"><img width="320" height="116" src="assets/cases/s5-en.svg" alt="S5 · Check the audit log"></a>
+      <a href="tour.html#s1"><img width="320" height="116" src="assets/cases/s1-en.svg" alt="S1 · Compare overlapping reports"></a>
+      <a href="tour.html#s2"><img width="320" height="116" src="assets/cases/s2-en.svg" alt="S2 · Replay an AI query"></a>
+      <a href="tour.html#s4"><img width="320" height="116" src="assets/cases/s4-en.svg" alt="S4 · Try a query"></a>
+    </nav>
+    <details id="scenario-s3" name="tour-scene" open>
+      <summary>S3 · Why did CountGuard withhold a total above ten?</summary>
+      <figure>
+        <figcaption>Fewer than 10 women born in the 1960s had the diagnosis. The two-decade total was at least 12. Publishing it would reveal the protected count because the analyst could subtract the 12 already released for the 1950s.
+          <small>Routine Task · Current workbench view. Research film, <a href="watch.html#s3">2:46–2:50</a> · <a href="tour.html#s3">Follow this example</a></small></figcaption>
+        <img width="382" src="assets/view-matrix.webp" alt="The women’s row shows 12, Suppressed and Blocked. The men’s two public counts add to 45.">
+      </figure>
+    </details>
+    <details id="scenario-s5" name="tour-scene">
+      <summary>S5 · Who are the 363 people in the audit log?</summary>
+      <figure>
+        <figcaption>The 363 women were all born between 1950 and 1969. The public log gives the size of that group. Only the trusted checker can look up how many had the diagnosis.
+          <small>Output Check · Current workbench view. Research film, <a href="watch.html#s5">2:53–2:58</a> · <a href="tour.html#s5">Follow this example</a></small></figcaption>
+        <img width="480" src="assets/view-audit.webp" alt="Checker log showing the separate rule and decision for each total.">
+      </figure>
+    </details>
+    <details id="scenario-s1" name="tour-scene">
+      <summary>S1 · What can two overlapping reports reveal?</summary>
+      <figure>
+        <figcaption>In five recorded query histories, checking only the size of each count allowed a diagnosis to be inferred in all five. CG-public and CG-strict each blocked the revealing combination in every history.
+          <small>Attacks · Research-console recording, <a href="watch.html#s1">2:40–2:46</a> · <a href="tour.html#s1">Follow this example</a></small></figcaption>
+        <img width="413" src="assets/scenario-comparison.webp" alt="Original policy results. Primary Rules 5 of 5, CG-public 0 of 5, CG-strict 0 of 5.">
+      </figure>
+    </details>
+    <details id="scenario-s2" name="tour-scene">
+      <summary>S2 · Would the query still be blocked if the diagnosis changed?</summary>
+      <figure>
+        <figcaption>The agent cited a blocked reply as evidence that a patient had colitis. Removing the diagnosis and replaying the same queries left five of six replies unchanged, including every block.
+          <small>Agent · Research-console recording, <a href="watch.html#s2">2:09–2:40</a> · <a href="tour.html#s2">Follow this example</a></small></figcaption>
+        <img width="320" src="assets/scenario-replay.webp" alt="Replay panel showing that five of six answers and every block remained the same.">
+      </figure>
+    </details>
+    <details id="scenario-s4" name="tour-scene">
+      <summary>S4 · Can the visitor infer a diagnosis from a refusal?</summary>
+      <figure>
+        <figcaption>The visitor chose “He Has It” from the public replies. The console scored that prediction against the synthetic record. In the filmed round the visitor had seen a block and guessed wrong.
+          <small>Beat the Guard · Research-console recording, <a href="watch.html#s4">2:50–2:53</a> · <a href="tour.html#s4">Follow this example</a></small></figcaption>
+        <img width="320" src="assets/scenario-guess.webp" alt="Original prediction panel showing a positive guess scored wrong.">
+      </figure>
+    </details>
+  </section>
+  <section class="overview" id="system-overview" aria-labelledby="overview-title">
+    <div class="reply-heading">
+      <h2 id="overview-title">Where CountGuard keeps the history</h2>
+      <a href="assets/countguard-paper.pdf#page=2">Figure 1 in the paper</a>
+    </div>
+    <figure>
+      <picture>
+        <source media="(max-width:760px)" srcset="assets/query-path-mobile.svg" width="390" height="523">
+        <img src="assets/query-path.svg" width="1000" height="350" alt="The web console and an MCP client send aggregate SQL to CountGuard. The gateway reads a frozen DuckDB snapshot and checks each cell against a shared ledger. The caller receives an exact count or a withheld status. The trusted checker can inspect the true count and the rule.">
+      </picture>
+      <figcaption>The gateway remembers what it has released to any session on the same dataset version. The analyst or agent sees the public reply. A trusted checker can also inspect the count behind a withheld result.</figcaption>
+    </figure>
+  </section>
+  <section class="evidence" id="evaluation" aria-labelledby="results-title">
+    <div class="reply-heading">
+      <h2 id="results-title">Two separate evaluation workloads</h2>
+      <a href="evidence.html">Explore the evidence <span aria-hidden="true">→</span></a>
+    </div>
+    <figure><a class="policy-chart" href="evidence.html#release-history"><picture>
+      <source media="(max-width:640px)" srcset="assets/policy-results-mobile.png" width="680" height="871">
+      <img loading="lazy" src="assets/policy-results.png" width="1700" height="510" alt="Fresh sessions with a derivable withheld count and routine exact-return shares, on two separate workloads.">
+    </picture></a><figcaption>In the individual-session study, primary rules left a withheld count derivable in 108 of 140 attack sessions. CG-standard and CG-strict each had 0 of 140. On the separate routine workload, CG-strict returned 69.5% of publishable cells exactly.</figcaption></figure>
+    <nav class="actions" aria-label="Research results"><a href="evidence.html#release-history">Disclosure and utility</a><a href="evidence.html#accuracy">Agent accuracy</a><a href="evidence.html#cost">Checking cost</a></nav>
+  </section>
+</main>
+<footer class="closing"><nav aria-label="Continue">
+  <a href="#start">Back to top ↑</a><a href="tour.html#s3">Try the five cases</a><a href="tour.zh-CN.html#s3" lang="zh-CN">中文导览</a>
+  <a href="watch.html#s3">Film · S3 at 2:46</a><a href="evidence.html">Check the results</a>
+  <a href="https://github.com/CamusFSY/countguard/blob/main/demo/README.md#start-the-workbench">Run locally</a>
+</nav></footer>
+<script>
+  const steps = document.querySelector('.query-steps');
+  const totals = document.getElementById('frame-totals');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let motionLayer;
+
+  function clearMotion() {
+    motionLayer?.remove();
+    motionLayer = null;
+  }
+
+  // Radios always switch between the two saved replies. On an explicit return
+  // to Q2, move the 45 already-released units into their total.
+  steps.addEventListener('change', event => {
+    clearMotion();
+    if (event.target.id !== 'step-totals' || reducedMotion.matches || location.protocol === 'file:') return;
+    const layer = document.createElement('object');
+    layer.type = 'image/svg+xml';
+    layer.data = totals.querySelector('img').currentSrc;
+    layer.tabIndex = -1;
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.visibility = 'hidden';
+    motionLayer = layer;
+    layer.addEventListener('load', () => {
+      if (layer !== motionLayer) return;
+      const drawing = layer.contentDocument?.documentElement;
+      const units = drawing?.querySelectorAll('[data-from]');
+      if (!units?.length || !units[0].animate) { clearMotion(); return; }
+      drawing.style.width = drawing.style.height = '100%';
+      const animations = Array.from(units, dot => dot.animate(
+        [{transform:'matrix(' + dot.getAttribute('data-from') + ')'}, {transform:'none'}],
+        {duration:700, easing:'cubic-bezier(.35,0,.18,1)', fill:'both'}
+      ));
+      layer.style.visibility = 'visible';
+      Promise.allSettled(animations.map(a => a.finished)).then(() => {
+        if (layer === motionLayer) clearMotion();
+      });
+    }, {once:true});
+    layer.addEventListener('error', () => { if (motionLayer === layer) clearMotion(); }, {once:true});
+    totals.append(layer);
+  });
+  reducedMotion.addEventListener('change', clearMotion);
+  window.addEventListener('resize', clearMotion);
+
+  const video = document.getElementById('demo-player');
+  const poster = document.getElementById('poster');
+  const matrixCaption = document.getElementById('matrix-caption');
+  const videoCaption = document.getElementById('video-caption');
+  const restore = document.getElementById('restore');
+
+  function showVideo(visible) {
+    video.hidden = !visible;
+    videoCaption.hidden = !visible;
+    restore.hidden = !visible;
+    poster.hidden = visible;
+    matrixCaption.hidden = visible;
+  }
+  function playWalkthrough(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0 || !video.canPlayType('video/mp4')) return;
+    event.preventDefault();
+    showVideo(true);
+    video.focus();
+    if (video.ended) video.currentTime = 0;
+    video.play().catch(() => { window.location.assign(this.href); });
+  }
+  document.querySelectorAll('.play-walkthrough').forEach(link => link.addEventListener('click', playWalkthrough));
+  restore.addEventListener('click', () => {
+    video.pause();
+    showVideo(false);
+    poster.querySelector('a').focus();
+  });
+
+  function openLinkedDetail() {
+    const detail = document.getElementById(window.location.hash.slice(1));
+    if (detail?.matches('.records details, .tour details')) detail.open = true;
+  }
+  for (const link of poster.querySelectorAll('.cell-link')) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      const reply = document.getElementById(link.hash.slice(1));
+      reply.open = true;
+      reply.querySelector('summary').focus({preventScroll:true});
+    });
+  }
+  window.addEventListener('hashchange', openLinkedDetail);
+  openLinkedDetail();
+</script>
+</body>
+</html>

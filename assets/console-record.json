@@ -1,0 +1,132 @@
+{
+  "diagnosis": "Coronary arteriosclerosis",
+  "policy": "CG-strict",
+  "screenshots": {
+    "routine-task.png": {
+      "viewport": {
+        "width": 1184,
+        "height": 752
+      },
+      "device_scale_factor": 2,
+      "sha256": "add49cc5036f4487959655f8eec94db2d7644ea25aabdf381e192b703f46cda8",
+      "matrix": {
+        "crop": [
+          661,
+          471,
+          2273,
+          1204
+        ],
+        "totals": {
+          "men": [
+            1723,
+            794,
+            2221,
+            943
+          ],
+          "women": [
+            1723,
+            943,
+            2221,
+            1093
+          ]
+        }
+      }
+    },
+    "output-check.png": {
+      "viewport": {
+        "width": 1184,
+        "height": 752
+      },
+      "device_scale_factor": 2,
+      "sha256": "7acafcb4a56c740ecba2881785818997f832ca47be0b0a512e8da795c0e0039d"
+    },
+    "routine-task-mobile.png": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "device_scale_factor": 2,
+      "sha256": "a77a620fd05690c7d2385b334e137f7ecc2a92f42033440f406aa986085e8d39",
+      "matrix": {
+        "crop": [
+          32,
+          736,
+          748,
+          1316
+        ],
+        "totals": {
+          "men": [
+            518,
+            1003,
+            727,
+            1125
+          ],
+          "women": [
+            518,
+            1125,
+            727,
+            1246
+          ]
+        }
+      }
+    }
+  },
+  "requests": [
+    {
+      "query": 1,
+      "rows": [
+        {
+          "group": [
+            8507,
+            1950
+          ],
+          "status": "released",
+          "count": 24
+        },
+        {
+          "group": [
+            8507,
+            1960
+          ],
+          "status": "released",
+          "count": 21
+        },
+        {
+          "group": [
+            8532,
+            1950
+          ],
+          "status": "released",
+          "count": 12
+        },
+        {
+          "group": [
+            8532,
+            1960
+          ],
+          "status": "suppressed",
+          "reason": "n<10"
+        }
+      ]
+    },
+    {
+      "query": 2,
+      "rows": [
+        {
+          "group": [
+            8507
+          ],
+          "status": "released",
+          "count": 45
+        },
+        {
+          "group": [
+            8532
+          ],
+          "status": "blocked",
+          "reason": "would reveal a suppressed cell (group of 363 public persons)"
+        }
+      ]
+    }
+  ]
+}
